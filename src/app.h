@@ -1,0 +1,23 @@
+#ifndef CXVOLKOLAK_APP_H
+#define CXVOLKOLAK_APP_H
+
+#include <stddef.h>
+
+const char *cxvolkolak_version(void);
+
+/* Return 0 on success, 1 for an invalid or too-small buffer. */
+int cxvolkolak_library_info(char *buffer, size_t capacity);
+
+/* Return -1 for no options, otherwise print the requested information or
+ * an argument error and return the process exit status. */
+int cxvolkolak_cli_option(int argc, char **argv, const char *program_name);
+
+typedef void (*cxvolkolak_report)(void *context, const char *line);
+typedef struct cxvolkolak_request {
+    const char *program, *input, *database, *scripts, *output_dir;
+    int unpack, debug_emul;
+} cxvolkolak_request;
+
+int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, void *context);
+
+#endif

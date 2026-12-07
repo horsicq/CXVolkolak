@@ -1,0 +1,56 @@
+#include <xxdebugscript/xxdebugscript_die.h>
+
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    static const struct {
+        const char *detection;
+        xxdebugscript_die_variant variant;
+        const char *path;
+    } cases[] = {
+        {"PE: UPX(4.22)[NRV]", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_UPX_win.ds"},
+        {"PE32: Packer: (Win)Upack (0.39)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_WinUpack_win.ds"},
+        {"ELF: UPX [NRV]", XXDEBUGSCRIPT_DIE_FREEBSD, "ELF/packer_UPX_freebsd.ds"},
+        {"ELF64: UPX", XXDEBUGSCRIPT_DIE_ELF_SHARED, "ELF/packer_UPX_linux_so.ds"},
+        {"COM: Packer: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, "COM/packer_UPX_com.ds"},
+        {"MSDOS: SFX: Squeeze It", XXDEBUGSCRIPT_DIE_DEFAULT, "MSDOS/sfx_Squeeze.ds"},
+        {"MSDOS: SFX: CHZ SFX (ChSFX) (1.1)", XXDEBUGSCRIPT_DIE_DEFAULT, "MSDOS/sfx_ChSFX.ds"},
+        {"MSDOS: SFX: PKZIP-SFX (1.1(1989-90))", XXDEBUGSCRIPT_DIE_DEFAULT, "MSDOS/sfx_PKZIP-SFX.ds"},
+        {"MSDOS: SFX: PKSFX [ARC]", XXDEBUGSCRIPT_DIE_DEFAULT, "MSDOS/sfx_PKARC.ds"},
+        {"MSDOS: SFX: PKSFX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"MSDOS: SFX: ARC SFX [1988-89 by NoGate Consulting]", XXDEBUGSCRIPT_DIE_DEFAULT, "MSDOS/sfx_NoGate_PAK.ds"},
+        {"MSDOS: SFX: ARC SFX (7.1) [1990 by System Enhancement Associates (SEA), Inc.]", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE: Installer: Inno Setup Module (6.2) [with stub]", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/installer_Inno_Setup.ds"},
+        {"PE: Installer: Inno Setup Module (6.2) [uninstall, unicode]", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE: Installer: Nullsoft Scriptable Install System (3.10)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/installer_Nullsoft_Scriptable_Install_System.ds"},
+        {"PE: SFX: 7-Zip", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/sfx_7z.ds"},
+        {"PE: Installer: InstallShield (12.0)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/installer_InstallShield_12.ds"},
+        {"PE: Installer: InstallShield (2.02.001)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE: Installer: Eschalon Installer (3.1)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/sfx_Eschalon_EPSF.ds"},
+        {"NE: Installer: InstallShield (3.x) [16-bit SFX, descriptor 4]", XXDEBUGSCRIPT_DIE_DEFAULT, "NE/installer_InstallShield_3_SFX.ds"},
+        {"NE: Installer: ARC v2 [F-MACROW]", XXDEBUGSCRIPT_DIE_DEFAULT, "NE/installer_ARC_v2.ds"},
+        {"NE: Installer: ARC v2", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"NE: Installer: Knowledge Dynamics RED (1.00) [WWF In Your House]", XXDEBUGSCRIPT_DIE_DEFAULT, "NE/installer_RED_WWF_In_Your_House.ds"},
+        {"NE: Installer: Knowledge Dynamics RED", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE: Installer: PackageForTheWeb (2.02.001) [NHL 99 Roster Update II]", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/installer_PackageForTheWeb_NHL99.ds"},
+        {"PE: Installer: PackageForTheWeb (2.02.001) [InstallShield]", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE: SFX: PowerArchiver SFX Maker", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/sfx_PowerArchiver_SFX_Maker.ds"},
+        {"PE: SFX: PowerArchiver Workshop", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/sfx_PowerArchiver_Workshop.ds"},
+        {"PE: Compiler: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE: ../UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"ZIP: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE:   ", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+    };
+    for (size_t i = 0; i < sizeof(cases) / sizeof(*cases); ++i) {
+        const xxdebugscript_die_route *route = xxdebugscript_die_lookup_text(cases[i].detection, cases[i].variant);
+        const char *actual = route ? route->script : NULL;
+        if ((actual == NULL) != (cases[i].path == NULL) ||
+            (actual && strcmp(actual, cases[i].path) != 0)) {
+            fprintf(stderr, "Unexpected route for %s: %s\n", cases[i].detection, actual ? actual : "(none)");
+            return 1;
+        }
+    }
+    return 0;
+}

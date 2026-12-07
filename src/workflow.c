@@ -1,0 +1,324 @@
+#include "app.h"
+
+#include <xxdebugscript/xxdebugscript_die.h>
+#include <xxdebugscript/xxdebugscript_xxdebug.h>
+#include <xxdebugscript/xxdebugscript_xxemul.h>
+#include <xxfclib/die_engine/die_engine.h>
+#include <xxfclib/fs/xx_fs.h>
+#include <xxfclib/io/xx_io.h>
+#include <xxfclib/memory/xx_memory.h>
+
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifdef _WIN32
+#include <windows.h>
+#elif defined(__APPLE__)
+#include <mach-o/dyld.h>
+#elif defined(__linux__)
+#include <unistd.h>
+#endif
+
+static void emit(cxvolkolak_report report, void *context, const char *format, ...)
+{
+    char text[4096];
+    va_list arguments;
+    va_start(arguments, format);
+    vsnprintf(text, sizeof(text), format, arguments);
+    va_end(arguments);
+    report(context, text);
+}
+
+static char *asset_root(const char *program, const char *override, const char *name, const char *source)
+{
+    if (override && *override) return xx_fs_path_native(override);
+    char executable[4096];
+#ifdef _WIN32
+    wchar_t wide[4096];
+    DWORD length = GetModuleFileNameW(NULL, wide, 4096);
+    if (length && length < 4096 &&
+        WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide, -1, executable, sizeof(executable), NULL, NULL))
+        program = executable;
+#elif defined(__APPLE__)
+    uint32_t length = sizeof(executable);
+    if (_NSGetExecutablePath(executable, &length) == 0) program = executable;
+#elif defined(__linux__)
+    ssize_t length = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
+    if (length > 0) {
+        executable[length] = 0;
+        program = executable;
+    }
+#else
+    (void)executable;
+#endif
+    char *directory = xx_fs_path_dir(program);
+    /* A macOS app has two additional directories under its bundle. */
+    for (unsigned i = 0; directory && *directory && i < 5; ++i) {
+        char *data = xx_fs_path_join(directory, CXVOLKOLAK_DATA_DIR);
+        char *path = xx_fs_path_join(data, name);
+        xx_mem_free(data);
+        if (path && xx_fs_is_dir(path)) {
+            xx_mem_free(directory);
+            return path;
+        }
+        xx_mem_free(path);
+        char *parent = xx_fs_path_dir(directory);
+        xx_mem_free(directory);
+        directory = parent;
+    }
+    xx_mem_free(directory);
+    return xx_fs_path_native(source);
+}
+
+static xxdebugscript_format guest_format(XFileType type, const unsigned char *header)
+{
+    switch (type) {
+    case XFT_COM: return XXDEBUGSCRIPT_FORMAT_COM;
+    case XFT_MSDOS: return XXDEBUGSCRIPT_FORMAT_MZ;
+    case XFT_PE32: return XXDEBUGSCRIPT_FORMAT_PE32;
+    case XFT_PE64: return XXDEBUGSCRIPT_FORMAT_PE64;
+    case XFT_ELF32: return XXDEBUGSCRIPT_FORMAT_ELF32;
+    case XFT_ELF64: return XXDEBUGSCRIPT_FORMAT_ELF64;
+    case XFT_ELF: return header[4] == 2 ? XXDEBUGSCRIPT_FORMAT_ELF64 : XXDEBUGSCRIPT_FORMAT_ELF32;
+    default: return XXDEBUGSCRIPT_FORMAT_AUTO;
+    }
+}
+
+static xxdebugscript_die_variant elf_variant(const char *input, const unsigned char *header)
+{
+    if (memcmp(header, "\177ELF", 4) != 0) return XXDEBUGSCRIPT_DIE_DEFAULT;
+    if (header[7] == 9) return XXDEBUGSCRIPT_DIE_FREEBSD;
+    /* ET_DYN also covers PIE. Use the shared script for named libraries. */
+    const char *base = input;
+    for (const char *p = input; *p; ++p)
+        if (xx_fs_is_separator(*p)) base = p + 1;
+    const char *suffix = strstr(base, ".so");
+    if (suffix && (suffix[3] == 0 || suffix[3] == '.') &&
+        ((header[5] == 1 && header[16] == 3 && header[17] == 0) ||
+         (header[5] == 2 && header[16] == 0 && header[17] == 3)))
+        return XXDEBUGSCRIPT_DIE_ELF_SHARED;
+    return XXDEBUGSCRIPT_DIE_DEFAULT;
+}
+
+static char *output_options(const char *file)
+{
+    size_t size = strlen(file);
+    if (size > 32000) return NULL;
+    char *options = malloc(size * 2 + 16);
+    if (!options) return NULL;
+    char *p = options + sizeof("OUTFILE=\"") - 1;
+    memcpy(options, "OUTFILE=\"", sizeof("OUTFILE=\"") - 1);
+    for (; *file; ++file) {
+        if (*file == '\\' || *file == '"') *p++ = '\\';
+        *p++ = *file;
+    }
+    memcpy(p, "\";", sizeof("\";"));
+    return options;
+}
+
+static int copy_input(const char *source, const char *destination)
+{
+    xx_io_device *in = xx_io_file_open(source, "rb");
+    if (!in) return 0;
+    xx_io_device *out = xx_io_file_open(destination, "wb");
+    unsigned char buffer[32768];
+    ssize_t count = -1;
+    if (out) {
+        while ((count = xx_io_read(in, buffer, sizeof(buffer))) > 0)
+            if (xx_io_write(out, buffer, (size_t)count) != count) break;
+        if (xx_io_close(out) != 0) count = -1;
+    }
+    xx_io_close(in);
+    return count == 0;
+}
+
+static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_route *route,
+                  xxdebugscript_format format, cxvolkolak_report report, void *context)
+{
+    int status = 1;
+    const char *error = NULL;
+    char *work = NULL, *destination = NULL, *options = NULL, *carrier = NULL;
+    xxdebug_script *runner = NULL;
+    xxdebug *debugger = NULL;
+    char *scripts = asset_root(request->program, request->scripts, "debugscripts", CXVOLKOLAK_SOURCE_SCRIPTS);
+    char *script = xx_fs_path_join(scripts, route->script);
+    if (!script || !xx_fs_is_file(script)) {
+        emit(report, context, "Cannot find script %s", route->script);
+        goto done;
+    }
+    if (route->runner == XXDEBUGSCRIPT_DIE_WINDOWS_UI) {
+        emit(report, context, "Run with CXWindowsEmulator --ui-script \"%s\"", script);
+        status = 3;
+        goto done;
+    }
+    if (route->runner == XXDEBUGSCRIPT_DIE_WINDOWS_SCRIPT || route->runner == XXDEBUGSCRIPT_DIE_WIN16_SCRIPT) {
+        emit(report, context, "Run with %s --script \"%s\"%s%s",
+             route->runner == XXDEBUGSCRIPT_DIE_WIN16_SCRIPT ? "CXWindows16Emulator" : "CXWindowsEmulator",
+             script, route->argument ? " and pass " : "", route->argument ? route->argument : "");
+        status = 3;
+        goto done;
+    }
+    if (route->runner == XXDEBUGSCRIPT_DIE_DOS_SCRIPT) {
+        emit(report, context, "Run with CXMSDOSEmulator --script \"%s\" and a working directory containing the existing SWAG files", script);
+        status = 3;
+        goto done;
+    }
+
+    char *cwd = xx_fs_current_dir();
+    const char *requested = request->output_dir;
+    char *default_dir = NULL;
+    if (!requested || !*requested) {
+        size_t length = strlen(request->input);
+        default_dir = malloc(length + sizeof(".unpacked"));
+        if (default_dir) {
+            memcpy(default_dir, request->input, length);
+            memcpy(default_dir + length, ".unpacked", sizeof(".unpacked"));
+        }
+        requested = default_dir;
+    }
+    if (requested) {
+        if (xx_fs_is_separator(requested[0]) || (requested[0] && requested[1] == ':'))
+            work = xx_fs_path_native(requested);
+        else
+            work = xx_fs_path_join(cwd, requested);
+    }
+    free(default_dir);
+    xx_mem_free(cwd);
+    if (!work || !xx_fs_make_dir(work)) {
+        emit(report, context, "Cannot create a new output directory: %s", work ? work : "(unavailable)");
+        goto done;
+    }
+
+    const char *target = request->input;
+    const char *args[2] = {target, NULL};
+    int argc = 1;
+    if (route->runner == XXDEBUGSCRIPT_DIE_DOS_SFX) {
+        carrier = xx_fs_path_join(work, "INPUT.EXE");
+        if (!carrier || !copy_input(target, carrier)) {
+            emit(report, context, "Cannot stage the DOS self-extractor");
+            goto done;
+        }
+        target = carrier;
+        args[0] = carrier;
+        if (route->argument) args[argc++] = route->argument;
+    } else {
+        destination = xx_fs_path_join(work, route->output_name);
+        if (!destination || !(options = output_options(destination))) {
+            emit(report, context, "Cannot prepare the script output path");
+            goto done;
+        }
+    }
+
+    if (request->debug_emul && route->runner != XXDEBUGSCRIPT_DIE_DOS_SFX) {
+        if (xxdebug_create(xxdebug_backend_emul(), NULL, &debugger) == XXDEBUG_OK)
+            runner = xxdebug_script_new(debugger, target);
+    } else {
+        runner = xxdebug_script_new_emul_limited(target, UINT64_C(1000000000));
+    }
+    if (!runner) {
+        emit(report, context, "Cannot initialize xxdebugscript with xxemul");
+        goto done;
+    }
+    xxdebug_script_set_launch(runner, format, XXDEBUGSCRIPT_LAUNCH_CAPTURE_OUTPUT, argc, args, work);
+    if (!xxdebug_script_set_options(runner, options ? options : route->options, &error) ||
+        !xxdebug_script_run_file(runner, script, &error)) {
+        emit(report, context, "Unpack failed: %s", error ? error : "script error");
+        goto done;
+    }
+    if ((destination && !xx_fs_is_file(destination)) ||
+        (!destination && xxdebug_script_exit_code(runner) != 0)) {
+        emit(report, context, "The script finished without a successful unpack");
+        goto done;
+    }
+    emit(report, context, "Unpacked to %s", destination ? destination : work);
+    status = 0;
+done:
+    if (runner) xxdebug_script_free(runner);
+    if (debugger) xxdebug_destroy(debugger);
+    if (carrier) xx_fs_remove_tree(carrier);
+    if (status && work && xx_fs_is_dir(work)) emit(report, context, "Output directory: %s", work);
+    free(options);
+    xx_mem_free(carrier);
+    xx_mem_free(destination);
+    xx_mem_free(work);
+    xx_mem_free(script);
+    xx_mem_free(scripts);
+    return status;
+}
+
+int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, void *context)
+{
+    if (!request->input || !xx_fs_is_file(request->input)) {
+        emit(report, context, "Select a readable input file");
+        return 2;
+    }
+    char *database_path = asset_root(request->program, request->database, "db", CXVOLKOLAK_SOURCE_DB);
+    DBase database = {0};
+    xx_scan_options options;
+    xx_scan_result result = {0};
+    xx_scan_options_init(&options);
+    options.use_custom_database = false;
+    int status = 1;
+    if (!database_path || !db_load(&database, database_path, DB_MAIN)) {
+        emit(report, context, "Cannot load the DIE database: %s", database_path ? database_path : "(unavailable)");
+        goto done;
+    }
+    db_sort(&database);
+    if (!die_engine_scan_file(request->input, &database, &options, &result)) {
+        emit(report, context, "DIE could not scan %s", request->input);
+        goto done;
+    }
+    XFileType type = die_engine_result_file_type(&result);
+    const char *format = xft_to_string(type);
+    emit(report, context, "%s", format);
+    unsigned char header[18] = {0};
+    xx_io_device *file = xx_io_file_open(request->input, "rb");
+    if (file) {
+        (void)xx_io_read_at(file, 0, header, sizeof(header));
+        xx_io_close(file);
+    }
+    xxdebugscript_die_variant variant = elf_variant(request->input, header);
+    const xxdebugscript_die_route *route = NULL;
+    int ambiguous = 0;
+    for (int i = 0; i < result.nCount; ++i) {
+        const xx_scan_record *hit = &result.pRecords[i];
+        if (!hit->name || !hit->type || hit->is_unknown) continue;
+        const char *version = hit->version && *hit->version ? hit->version : NULL;
+        const char *info = hit->info && *hit->info ? hit->info : NULL;
+        emit(report, context, "%s: %s%s%s%s%s%s%s", hit->type, hit->name,
+             version ? " (" : "", version ? version : "", version ? ")" : "",
+             info ? " [" : "", info ? info : "", info ? "]" : "");
+        if (hit->parent_id || hit->scan_part != XX_SCAN_PART_INPUT || hit->offset ||
+            hit->is_heuristic || hit->is_aggressive_heuristic) continue;
+        const xxdebugscript_die_route *candidate =
+            xxdebugscript_die_lookup_result(format, hit->type, hit->name, version, info, variant);
+        if (!candidate) continue;
+        if (route && candidate->output_name == NULL && route->output_name != NULL) {
+            route = candidate;
+            ambiguous = 0;
+        } else if (route && !route->output_name && candidate->output_name) {
+            continue;
+        } else if (route && strcmp(route->script, candidate->script) != 0 &&
+                   (!!route->output_name == !!candidate->output_name)) {
+            ambiguous = 1;
+        } else if (!route) route = candidate;
+    }
+    if (ambiguous) {
+        emit(report, context, "DIE matched more than one unpacking script");
+        status = request->unpack ? 3 : 0;
+    } else if (!route) {
+        emit(report, context, "No automatic unpacking script is registered for this detection");
+        status = request->unpack ? 3 : 0;
+    } else {
+        emit(report, context, "Script: %s", route->script);
+        status = request->unpack ? unpack(request, route, guest_format(type, header), report, context) : 0;
+    }
+done:
+    xx_scan_result_free(&result);
+    xx_scan_options_free(&options);
+    db_free(&database);
+    xx_mem_free(database_path);
+    return status;
+}
