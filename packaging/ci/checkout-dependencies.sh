@@ -14,8 +14,13 @@ while read -r repo commit; do
     fi
     mkdir -- "$repo"
     git -C "$repo" init --quiet
+    git -C "$repo" config core.autocrlf false
     git -C "$repo" remote add origin "https://github.com/horsicq/$repo.git"
     git -C "$repo" fetch --no-tags --depth=1 origin "$commit"
     git -C "$repo" checkout --quiet --detach "$commit"
     git -C "$repo" submodule update --init --recursive --depth=1
+    patch="$script_dir/patches/$repo.patch"
+    if [[ -f "$patch" ]]; then
+        git -C "$repo" apply --whitespace=nowarn "$patch"
+    fi
 done < "$script_dir/dependencies.txt"

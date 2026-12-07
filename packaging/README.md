@@ -24,3 +24,6 @@ the console, GUI, TUI, DiE database, and debug scripts.
 Update [the dependency commits](ci/dependencies.txt) when publishing a build
 with newer library or database changes. CI fetches these revisions into fresh
 sibling directories before configuring CMake.
+The patches in `ci/patches` carry the five installer/SFX routes, their
+signature corrections, and the Fish PE route until the pinned dependencies
+include those changes.

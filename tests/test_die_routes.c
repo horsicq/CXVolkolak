@@ -12,6 +12,8 @@ int main(void)
     } cases[] = {
         {"PE: UPX(4.22)[NRV]", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_UPX_win.ds"},
         {"PE32: Packer: (Win)Upack (0.39)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_WinUpack_win.ds"},
+        {"PE: Protector: Fish PE (1.4)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_Fish_PE_Packer_win.ds"},
+        {"PE: Protector: FishPE Shield (1.12/1.16)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"ELF: UPX [NRV]", XXDEBUGSCRIPT_DIE_FREEBSD, "ELF/packer_UPX_freebsd.ds"},
         {"ELF64: UPX", XXDEBUGSCRIPT_DIE_ELF_SHARED, "ELF/packer_UPX_linux_so.ds"},
         {"COM: Packer: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, "COM/packer_UPX_com.ds"},
