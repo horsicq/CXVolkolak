@@ -1,7 +1,8 @@
 diff --git a/db/NE/installer_ARC_v2.1.sg b/db/NE/installer_ARC_v2.1.sg
+index e09064d..2b88562 100644
 --- a/db/NE/installer_ARC_v2.1.sg
 +++ b/db/NE/installer_ARC_v2.1.sg
-@@ -12,6 +12,9 @@
+@@ -12,6 +12,9 @@ function detect() {
      var nOffset = nArchive + 14;
      var bSetup = false, bExecutable = false, bSettings = false;
      for (var i = 0; i < 128 && nOffset <= nSize - 46; ++i) {
@@ -11,7 +12,7 @@ diff --git a/db/NE/installer_ARC_v2.1.sg b/db/NE/installer_ARC_v2.1.sg
          if (!NE.compare("'BLCK'0002", nOffset)) break;
          var nHeader = NE.readWord(nOffset + 6);
          var nPacked = NE.readDword(nOffset + 12);
-@@ -20,10 +23,10 @@
+@@ -20,10 +23,10 @@ function detect() {
              nPacked < 0 || nPacked > nSize - nOffset - nHeader) break;
  
          bDetected = true;
@@ -27,9 +28,10 @@ diff --git a/db/NE/installer_ARC_v2.1.sg b/db/NE/installer_ARC_v2.1.sg
              sOptions = "F-MACROW";
              break;
 diff --git a/db/NE/installer_Knowledge_Dynamics_RED.1.sg b/db/NE/installer_Knowledge_Dynamics_RED.1.sg
+index f17047c..3a642c9 100644
 --- a/db/NE/installer_Knowledge_Dynamics_RED.1.sg
 +++ b/db/NE/installer_Knowledge_Dynamics_RED.1.sg
-@@ -5,8 +5,10 @@
+@@ -5,8 +5,10 @@ meta("installer", "Knowledge Dynamics RED");
  
  function detect() {
      var nSize = NE.getSize();
@@ -42,10 +44,107 @@ diff --git a/db/NE/installer_Knowledge_Dynamics_RED.1.sg b/db/NE/installer_Knowl
  
      bDetected = true;
      // The verified WWF 1.00 package has this pair of member sizes and plaintext CRCs.
+diff --git a/db/PE/packer_ASmdead.2.sg b/db/PE/packer_ASmdead.2.sg
+index 5de646f..879108c 100644
+--- a/db/PE/packer_ASmdead.2.sg
++++ b/db/PE/packer_ASmdead.2.sg
+@@ -13,5 +13,13 @@ function detect() {
+         bDetected = true;
+     }
+ 
++    if (!bDetected && lastSection && lastSection.FileSize > 0x110 &&
++        PE.getEntryPointOffset() === lastSection.FileOffset + 0x110 &&
++        PE.compare("EFBEADDE00000000", lastSection.FileOffset) &&
++        PE.compare("1FBB31CFFBF0BF5F970F2C38", lastSection.FileOffset + 0x28) &&
++        PE.getNumberOfImports() === 0) {
++        bDetected = true;
++    }
++
+     return result();
+-}
+\ No newline at end of file
++}
+diff --git a/db/PE/packer_AlushPacker.2.sg b/db/PE/packer_AlushPacker.2.sg
+index e3c1c63..24f25f3 100644
+--- a/db/PE/packer_AlushPacker.2.sg
++++ b/db/PE/packer_AlushPacker.2.sg
+@@ -20,16 +20,18 @@ function detect() {
+         )) {
+         var packedLatestSection = PE.section[".packed"];
+ 
+-        if (!packedLatestSection) {
++        if (packedLatestSection && packedLatestSection.FileSize >= 24) {
++            var nUnpacked = PE.readDword(packedLatestSection.FileOffset);
++            var nPacked = PE.readDword(packedLatestSection.FileOffset + 4);
++            bDetected = nUnpacked >= 0x40 && nUnpacked <= 0x10000000 &&
++                nPacked >= 8 && nPacked <= packedLatestSection.FileSize - 16;
++        } else if (!packedLatestSection) {
+             packedLatestSection = PE.section[PE.getNumberOfSections() - 1];
+             sOptions = "modified";
+-        }
+-
+-        if (PE.compare("00 ** ?? 00", packedLatestSection.FileOffset)) {
+-            bDetected = true;
++            bDetected = packedLatestSection && PE.compare("00 ** ?? 00", packedLatestSection.FileOffset);
+         }
+ 
+     }
+ 
+     return result();
+-}
+\ No newline at end of file
++}
+diff --git a/db/PE/packer_Chameleos.2.sg b/db/PE/packer_Chameleos.2.sg
+index 1650ec2..dc5bb71 100644
+--- a/db/PE/packer_Chameleos.2.sg
++++ b/db/PE/packer_Chameleos.2.sg
+@@ -9,10 +9,19 @@ function detect() {
+ 
+     var lastSection = PE.section[PE.getNumberOfSections() - 1];
+ 
+-    if (PE.is32() && PE.compareEP("81EC10") && /^\.(data|pdata|rdata|text|reloc)[0-9]$/.test(lastSection.Name) && lastSection.IsReadWriteExecute && PE.isSignaturePresent(lastSection.FileOffset, lastSection.FileSize, "..9090........................90")) {
++    if (!lastSection || !lastSection.IsReadWriteExecute ||
++        !/^\.(data|pdata|rdata|text|reloc)[0-9]$/.test(lastSection.Name)) return result();
++
++    if (PE.is32() && PE.compareEP("81EC10") && PE.isSignaturePresent(lastSection.FileOffset, lastSection.FileSize, "..9090........................90")) {
++        sVersion = "1.0.0";
++        bDetected = true;
++    } else if (PE.is64() && PE.getEntryPointOffset() >= lastSection.FileOffset &&
++               PE.getEntryPointOffset() < lastSection.FileOffset + lastSection.FileSize &&
++               PE.isSignaturePresent(lastSection.FileOffset, lastSection.FileSize, "65488B042560000000") &&
++               PE.isSignaturePresent(lastSection.FileOffset, lastSection.FileSize, "4B8D040FFFE0")) {
+         sVersion = "1.0.0";
+         bDetected = true;
+     }
+ 
+     return result();
+-}
+\ No newline at end of file
++}
+diff --git a/db/PE/packer_PE_File_Packer.2.sg b/db/PE/packer_PE_File_Packer.2.sg
+index 20574e8..6398357 100644
+--- a/db/PE/packer_PE_File_Packer.2.sg
++++ b/db/PE/packer_PE_File_Packer.2.sg
+@@ -9,7 +9,12 @@ function detect() {
+ 
+     if (araaraSection) {
+         bDetected = (PE.findSignature(araaraSection.FileOffset, araaraSection.FileSize, "..C0EDFE00DAEDFE00DAEDFECCCCCCCC") !== -1);
++        if (!bDetected && PE.is32() && araaraSection.FileSize >= 0x21d &&
++            PE.getEntryPointOffset() === araaraSection.FileOffset + 0x200 &&
++            PE.compareEP("E80000000058662500F056518B70048B480880740EFF55E2F9595EFF20")) {
++            bDetected = true;
++        }
+     }
+ 
+     return result();
+-}
+\ No newline at end of file
++}
 diff --git a/db/PE/sfx_PowerArchiver_SFX_Maker.1.sg b/db/PE/sfx_PowerArchiver_SFX_Maker.1.sg
+index 10edbcc..c6f3b4f 100644
 --- a/db/PE/sfx_PowerArchiver_SFX_Maker.1.sg
 +++ b/db/PE/sfx_PowerArchiver_SFX_Maker.1.sg
-@@ -9,7 +9,7 @@
+@@ -9,7 +9,7 @@ function detect() {
  
      var nOverlay = PE.getOverlayOffset();
      // The SFX configuration marker precedes the ZIP payload in each tested layout.
