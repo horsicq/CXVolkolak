@@ -1,0 +1,56 @@
+diff --git a/db/NE/installer_ARC_v2.1.sg b/db/NE/installer_ARC_v2.1.sg
+--- a/db/NE/installer_ARC_v2.1.sg
++++ b/db/NE/installer_ARC_v2.1.sg
+@@ -12,6 +12,9 @@
+     var nOffset = nArchive + 14;
+     var bSetup = false, bExecutable = false, bSettings = false;
+     for (var i = 0; i < 128 && nOffset <= nSize - 46; ++i) {
++        // Some installers append a separate ARCV stream for the product files.
++        if (NE.compare("'ARCV'00020e00............'BLCK'0002", nOffset)) nOffset += 14;
++        if (nOffset > nSize - 46) break;
+         if (!NE.compare("'BLCK'0002", nOffset)) break;
+         var nHeader = NE.readWord(nOffset + 6);
+         var nPacked = NE.readDword(nOffset + 12);
+@@ -20,10 +23,10 @@
+             nPacked < 0 || nPacked > nSize - nOffset - nHeader) break;
+ 
+         bDetected = true;
+-        var sMember = NE.getString(nOffset + 17, nName).toLowerCase();
+-        if (sMember == "setup.stx") bSetup = true;
+-        if (sMember == "f-macrow.exe") bExecutable = true;
+-        if (sMember == "f-macrow.ini") bSettings = true;
++        var nMember = nOffset + 17;
++        if (nName == 9 && NE.compare("'setup.stx'", nMember)) bSetup = true;
++        if (nName == 12 && NE.compare("'f-macrow.exe'", nMember)) bExecutable = true;
++        if (nName == 12 && NE.compare("'f-macrow.ini'", nMember)) bSettings = true;
+         if (bSetup && bExecutable && bSettings) {
+             sOptions = "F-MACROW";
+             break;
+diff --git a/db/NE/installer_Knowledge_Dynamics_RED.1.sg b/db/NE/installer_Knowledge_Dynamics_RED.1.sg
+--- a/db/NE/installer_Knowledge_Dynamics_RED.1.sg
++++ b/db/NE/installer_Knowledge_Dynamics_RED.1.sg
+@@ -5,8 +5,10 @@
+ 
+ function detect() {
+     var nSize = NE.getSize();
+-    if (NE.findString(0, Math.min(nSize, 0x10000), "WinSFX - Loader for wINSTALL") == -1 ||
+-        NE.findSignature(0, Math.min(nSize, 0x20000), "'RR'01(27|28|29)") == -1) return result();
++    if (NE.findString(0, Math.min(nSize, 0x10000), "WinSFX - Loader for wINSTALL") == -1)
++        return result();
++    var nArchive = NE.findSignature(0, Math.min(nSize, 0x20000), "'RR'0129");
++    if (nArchive == -1) return result();
+ 
+     bDetected = true;
+     // The verified WWF 1.00 package has this pair of member sizes and plaintext CRCs.
+diff --git a/db/PE/sfx_PowerArchiver_SFX_Maker.1.sg b/db/PE/sfx_PowerArchiver_SFX_Maker.1.sg
+--- a/db/PE/sfx_PowerArchiver_SFX_Maker.1.sg
++++ b/db/PE/sfx_PowerArchiver_SFX_Maker.1.sg
+@@ -9,7 +9,7 @@
+ 
+     var nOverlay = PE.getOverlayOffset();
+     // The SFX configuration marker precedes the ZIP payload in each tested layout.
+-    bDetected = PE.compare("'{SLF}'", nOverlay + 31) &&
++    bDetected = PE.compare("'{SLF}'", nOverlay + 32) &&
+         PE.findSignature(nOverlay + 40, Math.min(nSize - 40, 0x1000), "504b0304") != -1;
+     return result();
+ }
