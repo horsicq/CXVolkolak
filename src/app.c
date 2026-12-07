@@ -32,12 +32,13 @@ int cxvolkolak_library_info(char *buffer, size_t capacity)
 static void print_help(const char *program_name)
 {
     printf("CXVolkolak %s\n", cxvolkolak_version());
-    printf("Usage: %s [--scan | --unpack] [--debug-emul] [--db PATH] [--scripts DIR] [--output-dir DIR] FILE\n", program_name);
+    printf("Usage: %s [--scan | --unpack] [--debug-emul] [--db PATH] [--scripts DIR] [--script-options OPTIONS] [--output-dir DIR] FILE\n", program_name);
     puts("  --unpack     Run the matching script in xxemul (default)");
     puts("  --scan       Identify the file and show the selected script");
     puts("  --debug-emul Run the script through xxdebug's emulator backend");
     puts("  --db         Use a different DIE signature database");
     puts("  --scripts    Use a different script directory");
+    puts("  --script-options Set semicolon-separated NAME=value options for the matching script");
     puts("  --output-dir Create this directory for unpacked files (default: FILE.unpacked)");
     puts("  --help       Show this help");
     puts("  --version    Show the application version");
@@ -82,6 +83,7 @@ int cxvolkolak_cli_option(int argc, char **argv, const char *program_name)
         else if (options && !strcmp(arg, "--debug-emul")) request.debug_emul = 1;
         else if (options && !strcmp(arg, "--db") && i + 1 < argc) request.database = argv[++i];
         else if (options && !strcmp(arg, "--scripts") && i + 1 < argc) request.scripts = argv[++i];
+        else if (options && !strcmp(arg, "--script-options") && i + 1 < argc) request.script_options = argv[++i];
         else if (options && !strcmp(arg, "--output-dir") && i + 1 < argc) request.output_dir = argv[++i];
         else if (!(options && arg[0] == '-') && !request.input) request.input = arg;
         else {

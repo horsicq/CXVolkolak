@@ -14,7 +14,7 @@ int cxvolkolak_cli_option(int argc, char **argv, const char *program_name);
 
 typedef void (*cxvolkolak_report)(void *context, const char *line);
 typedef struct cxvolkolak_request {
-    const char *program, *input, *database, *scripts, *output_dir;
+    const char *program, *input, *database, *scripts, *output_dir, *script_options;
     int unpack, debug_emul;
 } cxvolkolak_request;
 

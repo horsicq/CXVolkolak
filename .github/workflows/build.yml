@@ -1,0 +1,147 @@
+name: Build and publish Beta
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: github.event.deleted != true
+    runs-on: windows-2022
+    steps:
+      - name: Check out CXVolkolak
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: CXVolkolak
+          persist-credentials: false
+
+      - name: Check out the build dependencies
+        shell: bash
+        run: bash CXVolkolak/packaging/ci/checkout-dependencies.sh
+
+      - name: Configure and build
+        working-directory: CXVolkolak
+        run: |
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build --config Release --parallel 4
+          exit $LASTEXITCODE
+
+      - name: Run tests
+        working-directory: CXVolkolak
+        run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
+
+      - name: Package console, GUI and TUI
+        working-directory: CXVolkolak
+        run: cpack --config build/CPackConfig.cmake -C Release -B release -D CPACK_PACKAGE_FILE_NAME=CXVolkolak-Beta-windows-x64
+
+      - name: Verify the portable ZIP
+        working-directory: CXVolkolak
+        run: |
+          $package = 'CXVolkolak-Beta-windows-x64'
+          $entries = cmake -E tar tf "release/$package.zip"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $required = @(
+            'bin/CXVolkolak.exe'
+            'bin/CXVolkolakGUI.exe'
+            'bin/CXVolkolakTUI.exe'
+            'share/CXVolkolak/db/PE/packer_UPX.2.sg'
+            'share/CXVolkolak/debugscripts/PE/packer_UPX_win.ds'
+          )
+          foreach ($file in $required) {
+            if ($entries -cnotcontains "$package/$file") {
+              throw "Missing from the portable ZIP: $file"
+            }
+          }
+
+      - name: Save the Windows package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: CXVolkolak-Beta-windows-x64
+          path: CXVolkolak/release/CXVolkolak-Beta-windows-x64.zip
+          if-no-files-found: error
+
+  publish-beta:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: windows
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: cxvolkolak-beta-publish
+      cancel-in-progress: false
+    steps:
+      - name: Download the tested package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: CXVolkolak-Beta-windows-x64
+          path: release-assets
+
+      - name: Verify the package is present
+        run: test -s release-assets/CXVolkolak-Beta-windows-x64.zip
+
+      - name: Publish the Beta package
+        uses: actions/github-script@373c709c69115d41ff229c7e5df9f8788daa9553 # v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            const { owner, repo } = context.repo;
+            const branch = context.payload.repository.default_branch;
+            const isCurrent = async () => {
+              const { data } = await github.rest.git.getRef({ owner, repo, ref: `heads/${branch}` });
+              return data.object.sha === context.sha;
+            };
+            if (!(await isCurrent())) {
+              core.notice('Beta skipped because the default branch has advanced.');
+              return;
+            }
+
+            const tagName = 'Beta';
+            const releases = await github.paginate(github.rest.repos.listReleases, { owner, repo });
+            let release = releases.find(({ tag_name }) => tag_name === tagName);
+            if (!release) {
+              ({ data: release } = await github.rest.repos.createRelease({
+                owner, repo, tag_name: tagName, name: tagName, target_commitish: context.sha,
+                draft: true, prerelease: true, make_latest: 'false',
+              }));
+            }
+
+            const packageBytes = fs.readFileSync('release-assets/CXVolkolak-Beta-windows-x64.zip');
+            const prefix = 'CXVolkolak-Beta-windows-x64-';
+            const name = `${prefix}${context.sha.slice(0, 12)}-${context.runId}-${process.env.GITHUB_RUN_ATTEMPT}.zip`;
+            const { data: asset } = await github.rest.repos.uploadReleaseAsset({
+              owner, repo, release_id: release.id, name, data: packageBytes,
+              headers: { 'content-type': 'application/zip', 'content-length': packageBytes.length },
+            });
+
+            if (!(await isCurrent())) {
+              await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: asset.id });
+              core.notice('Beta skipped because the default branch advanced during upload.');
+              return;
+            }
+            try {
+              const ref = `tags/${tagName}`;
+              const { data: tag } = await github.rest.git.getRef({ owner, repo, ref });
+              if (tag.object.sha !== context.sha) {
+                await github.rest.git.updateRef({ owner, repo, ref, sha: context.sha, force: true });
+              }
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.git.createRef({ owner, repo, ref: `refs/tags/${tagName}`, sha: context.sha });
+            }
+
+            await github.rest.repos.updateRelease({
+              owner, repo, release_id: release.id, name: tagName,
+              body: `Windows x64 portable build from commit ${context.sha}.\n\n[Download the build](${asset.browser_download_url})`,
+              draft: false, prerelease: true, make_latest: 'false',
+            });
+
+            for (const previous of release.assets) {
+              if (!/^CXVolkolak-Beta-windows-x64-[0-9a-f]{12}-\d+-\d+\.zip$/.test(previous.name)) continue;
+              await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: previous.id });
+            }

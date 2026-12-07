@@ -27,24 +27,28 @@ packer families, and DOS Squeeze It. Other detections are shown as scan results 
 return status 3 when unpacking is requested.
 
 `--db` and `--scripts` override the default bundled or source directories.
+`--script-options` passes semicolon-separated `NAME=value` overrides to the
+selected script. For a troglodyte9 file whose original `DYNAMIC_BASE` flag is
+known to be clear, pass `--script-options DYNAMIC_BASE=false`.
 The default emulator run has a guest instruction limit. `--debug-emul`
 uses the xxdebug emulator adapter and its own execution limits for packers.
 DOS self-extractors use the direct adapter for guest keyboard input.
 
 ## Build and package
 
-For a standalone build, place `cdisasm`, `xxfclib`, `xxbyte`, `xxemul`,
-`xxdebug`, `xxdebugscript`, and `Detect-It-Easy` beside the CXVolkolak
-checkout. The GUI and TUI also use `xxwidgets`. CMake accepts explicit
-checkout paths through the `CXVOLKOLAK_*_SOURCE_DIR` options and
-`CXVOLKOLAK_DIE_DB`.
+Clone the project, prepare the pinned dependencies in `dep/`, and build:
 
-```text
-F:\owncloud_build\CXVolkolak\build.bat
+```sh
+git clone https://github.com/horsicq/CXVolkolak.git
+cd CXVolkolak
+bash packaging/ci/checkout-dependencies.sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
 ```
 
-The thin project keeps build files outside the source checkout. The build
-produces `CXVolkolak`, `CXVolkolakGUI`, and `CXVolkolakTUI`. Each frontend
-can be enabled or disabled with its `CXVOLKOLAK_BUILD_*` CMake option.
+On Windows, run the dependency command in Git Bash. On Linux, the GUI needs
+GTK 3 development libraries. Use `-DCXVOLKOLAK_BUILD_GUI=OFF` for a build without
+the desktop frontend. See [packaging](packaging/README.md) for portable ZIPs.
 
-See [packaging](packaging/README.md) for portable builds.
+The ownCloud source tree uses the adjacent `_mylibs` folder. Set
+`CXVOLKOLAK_*_SOURCE_DIR` and `CXVOLKOLAK_DIE_DB` to override dependency paths.

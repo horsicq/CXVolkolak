@@ -1,0 +1,24 @@
+[submodule "dep/cdisasm"]
+	path = dep/cdisasm
+	url = https://github.com/horsicq/cdisasm.git
+[submodule "dep/xxfclib"]
+	path = dep/xxfclib
+	url = https://github.com/horsicq/xxfclib.git
+[submodule "dep/xxbyte"]
+	path = dep/xxbyte
+	url = https://github.com/horsicq/xxbyte.git
+[submodule "dep/xxemul"]
+	path = dep/xxemul
+	url = https://github.com/horsicq/xxemul.git
+[submodule "dep/xxdebug"]
+	path = dep/xxdebug
+	url = https://github.com/horsicq/xxdebug.git
+[submodule "dep/xxdebugscript"]
+	path = dep/xxdebugscript
+	url = https://github.com/horsicq/xxdebugscript.git
+[submodule "dep/xxwidgets"]
+	path = dep/xxwidgets
+	url = https://github.com/horsicq/xxwidgets.git
+[submodule "dep/Detect-It-Easy"]
+	path = dep/Detect-It-Easy
+	url = https://github.com/horsicq/Detect-It-Easy.git

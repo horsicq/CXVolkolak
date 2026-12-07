@@ -21,8 +21,7 @@ Windows x64 on branch pushes and pull requests. A successful build of the
 current default-branch commit updates the `Beta` prerelease. The ZIP includes
 the console, GUI, TUI, DiE database, and debug scripts.
 
-Update [the dependency commits](ci/dependencies.txt) when publishing a build
-with newer library or database changes. CI fetches these revisions into fresh
-sibling directories before configuring CMake.
+CI checks out the pinned Git submodules in `dep/` before configuring CMake.
+When updating a dependency, commit its new submodule revision with CXVolkolak.
 The patches in `ci/patches` carry the installer/SFX and PE packer updates
 that are newer than the pinned dependencies.

@@ -1,9 +1,0 @@
-# Repository and commit for each sibling checkout used by CMake.
-cdisasm 895c90b4a51046b6f4f8b3f7b64d0738c39ba70a
-xxfclib eb649c1fb13936aa36f78f6e1bed78e79187c6cf
-xxbyte c73e5dd31acf761fa27b8b61630f83756393c8f6
-xxemul d7ea38ed374e76aba9e65740aa0e5854432d5194
-xxdebug e943ff304dafde61466b2f3b797063bb062a17cd
-xxdebugscript 64540c6194c281c455c38bb9c6d91c46275295a9
-xxwidgets 2c9fb5c21d7ed4dde20ced916bf1defd3eaca3cc
-Detect-It-Easy 5cb8424dd61f59586b6551944acb813ad9b34880

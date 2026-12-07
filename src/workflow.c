@@ -102,19 +102,37 @@ static xxdebugscript_die_variant elf_variant(const char *input, const unsigned c
     return XXDEBUGSCRIPT_DIE_DEFAULT;
 }
 
-static char *output_options(const char *file)
+static char *script_options(const char *defaults, const char *overrides, const char *file)
 {
-    size_t size = strlen(file);
-    if (size > 32000) return NULL;
-    char *options = malloc(size * 2 + 16);
+    size_t n_defaults = defaults ? strlen(defaults) : 0u;
+    size_t n_overrides = overrides ? strlen(overrides) : 0u;
+    size_t n_file = file ? strlen(file) : 0u;
+    if (n_file > 32000u || n_overrides > 1048576u || n_defaults > 1048576u) return NULL;
+    char *options = malloc(n_defaults + n_overrides + n_file * 2u + 16u);
     if (!options) return NULL;
-    char *p = options + sizeof("OUTFILE=\"") - 1;
-    memcpy(options, "OUTFILE=\"", sizeof("OUTFILE=\"") - 1);
-    for (; *file; ++file) {
-        if (*file == '\\' || *file == '"') *p++ = '\\';
-        *p++ = *file;
+    char *p = options;
+    if (n_defaults) {
+        memcpy(p, defaults, n_defaults);
+        p += n_defaults;
+        *p++ = ';';
     }
-    memcpy(p, "\";", sizeof("\";"));
+    if (n_overrides) {
+        memcpy(p, overrides, n_overrides);
+        p += n_overrides;
+        *p++ = ';';
+    }
+    if (file) {
+        static const char prefix[] = "OUTFILE=\"";
+        memcpy(p, prefix, sizeof(prefix) - 1u);
+        p += sizeof(prefix) - 1u;
+        for (; *file; ++file) {
+            if (*file == '\\' || *file == '"') *p++ = '\\';
+            *p++ = *file;
+        }
+        *p++ = '"';
+        *p++ = ';';
+    }
+    *p = '\0';
     return options;
 }
 
@@ -205,10 +223,15 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
         if (route->argument) args[argc++] = route->argument;
     } else {
         destination = xx_fs_path_join(work, route->output_name);
-        if (!destination || !(options = output_options(destination))) {
+        if (!destination) {
             emit(report, context, "Cannot prepare the script output path");
             goto done;
         }
+    }
+    options = script_options(destination ? NULL : route->options, request->script_options, destination);
+    if (!options) {
+        emit(report, context, "Cannot prepare the script options");
+        goto done;
     }
 
     if (request->debug_emul && route->runner != XXDEBUGSCRIPT_DIE_DOS_SFX) {
@@ -222,7 +245,7 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
         goto done;
     }
     xxdebug_script_set_launch(runner, format, XXDEBUGSCRIPT_LAUNCH_CAPTURE_OUTPUT, argc, args, work);
-    if (!xxdebug_script_set_options(runner, options ? options : route->options, &error) ||
+    if (!xxdebug_script_set_options(runner, options, &error) ||
         !xxdebug_script_run_file(runner, script, &error)) {
         emit(report, context, "Unpack failed: %s", error ? error : "script error");
         goto done;

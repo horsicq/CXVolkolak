@@ -43,7 +43,9 @@ function(cxvolkolak_configure target)
 endfunction()
 
 get_filename_component(_cxv_dependency_root "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
-if(IS_DIRECTORY "${_cxv_dependency_root}/_mylibs")
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.gitmodules")
+    set(_cxv_dependency_root "${CMAKE_CURRENT_SOURCE_DIR}/dep")
+elseif(IS_DIRECTORY "${_cxv_dependency_root}/_mylibs")
     string(APPEND _cxv_dependency_root "/_mylibs")
 endif()
 
@@ -54,7 +56,7 @@ foreach(_dependency cdisasm xxfclib xxbyte xxemul xxdebug xxdebugscript)
     if(NOT TARGET ${_dependency}::${_dependency} AND
        NOT EXISTS "${CXVOLKOLAK_${_dependency_upper}_SOURCE_DIR}/CMakeLists.txt")
         message(FATAL_ERROR
-            "${_dependency} was not found. Set CXVOLKOLAK_${_dependency_upper}_SOURCE_DIR to its checkout.")
+            "${_dependency} was not found. Initialize the Git submodules or set CXVOLKOLAK_${_dependency_upper}_SOURCE_DIR to its checkout.")
     endif()
 endforeach()
 unset(_dependency)
