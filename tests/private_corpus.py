@@ -61,6 +61,25 @@ def inspect(task):
     return fixture, match.group(1).strip().replace("\\", "/") if match and code == 0 else None, code, output
 
 
+def stage_guest_files(source, guest, companion_directory, staged_inputs):
+    if companion_directory:
+        companion = Path(companion_directory)
+        for path in companion.rglob("*"):
+            if path.is_symlink():
+                continue
+            target = guest / path.relative_to(companion)
+            if path.is_dir():
+                target.mkdir(parents=True, exist_ok=True)
+            elif path.is_file():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, target)
+                staged_inputs.add(target)
+    guest_input = guest / source.name
+    shutil.copyfile(source, guest_input)
+    staged_inputs.add(guest_input)
+    return guest_input
+
+
 def unpack(task):
     program, source, script, settings, emulators, script_runner, scripts, cwd, timeout = task
     expected = settings.get("expected_sha256", {})
@@ -72,31 +91,21 @@ def unpack(task):
     staged_inputs = set()
     if settings.get("runner") == "script" and script_runner:
         output.mkdir()
-        guest_input = output / source.name
-        shutil.copyfile(source, guest_input)
-        staged_inputs.add(guest_input)
+        guest_input = stage_guest_files(source, output, settings.get("companion_directory"), staged_inputs)
         argv = [str(script_runner), "--emul", "--script", str(scripts / script)]
         if settings.get("format"):
             argv += ["--format", settings["format"]]
+        if settings.get("image_base"):
+            argv += ["--image-base", settings["image_base"]]
         if settings.get("options"):
             argv += ["--options", settings["options"]]
-        code, log = command([*argv, str(guest_input)], output, timeout)
+        code, log = command([*argv, str(guest_input), *settings.get("arguments", [])], output, timeout)
     elif settings.get("runner") == "script":
         code, log = 3, "Configure xxdebug-script for direct fixture replays."
     elif role and role in emulators:
         guest = case_root / "guest"
         guest.mkdir()
-        guest_input = guest / source.name
-        staged_inputs.add(guest_input)
-        if settings.get("companion_directory"):
-            companion = Path(settings["companion_directory"])
-            for path in companion.rglob("*"):
-                if path.is_file() and not path.is_symlink():
-                    target = guest / path.relative_to(companion)
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(path, target)
-                    staged_inputs.add(target)
-        shutil.copyfile(source, guest_input)
+        guest_input = stage_guest_files(source, guest, settings.get("companion_directory"), staged_inputs)
         mode = settings.get("mode", "--script")
         if mode not in ("--script", "--ui-script"):
             raise ValueError(f"Unsupported emulator script mode: {mode}")
