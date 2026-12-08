@@ -179,7 +179,10 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
         goto done;
     }
     if (route->runner == XXDEBUGSCRIPT_DIE_DOS_SCRIPT) {
-        emit(report, context, "Run with CXMSDOSEmulator --script \"%s\" and a working directory containing the existing SWAG files", script);
+        if (route->options)
+            emit(report, context, "Run with CXMSDOSEmulator --script \"%s\" --script-options \"%s\"", script, route->options);
+        else
+            emit(report, context, "Run with CXMSDOSEmulator --script \"%s\" and a working directory containing the existing SWAG files", script);
         status = 3;
         goto done;
     }
