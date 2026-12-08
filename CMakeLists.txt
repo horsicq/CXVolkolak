@@ -22,6 +22,13 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
+set(CXVOLKOLAK_PRIVATE_SAMPLES "" CACHE PATH "Local private fixture root for CXVolkolak CTests")
+
+set(CXVOLKOLAK_ENABLE_PRIVATE_FIXTURES OFF)
+if(BUILD_TESTING AND CXVOLKOLAK_PRIVATE_SAMPLES AND EXISTS "${CXVOLKOLAK_PRIVATE_SAMPLES}/volkolak-unpackme-fixtures.json")
+    set(CXVOLKOLAK_ENABLE_PRIVATE_FIXTURES ON)
+endif()
+
 option(CXVOLKOLAK_BUILD_CONSOLE "Build the command-line frontend" ON)
 option(CXVOLKOLAK_BUILD_TUI "Build the interactive terminal frontend" ON)
 option(CXVOLKOLAK_BUILD_GUI "Build the native desktop frontend" ON)
@@ -129,7 +136,7 @@ function(cxvolkolak_add_dependencies)
             "${CMAKE_CURRENT_BINARY_DIR}/deps/xxdebug" EXCLUDE_FROM_ALL)
     endif()
     if(NOT TARGET xxdebugscript::xxdebugscript)
-        set(XXDEBUGSCRIPT_BUILD_TOOLS OFF)
+        set(XXDEBUGSCRIPT_BUILD_TOOLS ${CXVOLKOLAK_ENABLE_PRIVATE_FIXTURES})
         set(XXDEBUGSCRIPT_BUILD_TESTS OFF)
         set(XXDEBUGSCRIPT_INSTALL OFF)
         set(XXDEBUGSCRIPT_WITH_XXDEBUG ON)
@@ -168,12 +175,47 @@ if(BUILD_TESTING)
     add_test(NAME CXVolkolak.DieRoutes COMMAND CXVolkolakRouteTests)
 endif()
 
+set(CXVOLKOLAK_PRIVATE_WIN32 "" CACHE FILEPATH "Optional CXWindowsEmulator for private installer fixtures")
+set(CXVOLKOLAK_PRIVATE_WIN16 "" CACHE FILEPATH "Optional CXWindows16Emulator for private installer fixtures")
+
 set(_cxv_frontends)
 if(CXVOLKOLAK_BUILD_CONSOLE)
     add_executable(CXVolkolak src/main.c)
     target_link_libraries(CXVolkolak PRIVATE cxvolkolak_core)
     cxvolkolak_configure(CXVolkolak)
     list(APPEND _cxv_frontends CXVolkolak)
+    if(BUILD_TESTING AND CXVOLKOLAK_PRIVATE_SAMPLES)
+        find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+        set(_cxv_private_emulators)
+        if(CXVOLKOLAK_PRIVATE_WIN32)
+            list(APPEND _cxv_private_emulators --emulator "windows=${CXVOLKOLAK_PRIVATE_WIN32}")
+        endif()
+        if(CXVOLKOLAK_PRIVATE_WIN16)
+            list(APPEND _cxv_private_emulators --emulator "win16=${CXVOLKOLAK_PRIVATE_WIN16}")
+        endif()
+        add_test(NAME CXVolkolak.PrivateCorpus COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_corpus.py"
+            --program "$<TARGET_FILE:CXVolkolak>"
+            --database "${CXVOLKOLAK_DIE_DB}"
+            --scripts "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts"
+            --samples "${CXVOLKOLAK_PRIVATE_SAMPLES}" ${_cxv_private_emulators}
+            --work "${CMAKE_CURRENT_BINARY_DIR}/private-corpus"
+            --report "${CMAKE_CURRENT_BINARY_DIR}/private-corpus/results.json")
+        set_tests_properties(CXVolkolak.PrivateCorpus PROPERTIES LABELS private TIMEOUT 1500)
+        if(CXVOLKOLAK_ENABLE_PRIVATE_FIXTURES AND TARGET xxdebugscript_cli)
+            add_dependencies(CXVolkolak xxdebugscript_cli)
+            add_test(NAME CXVolkolak.PrivateFixtures COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_corpus.py"
+                --program "$<TARGET_FILE:CXVolkolak>"
+                --database "${CXVOLKOLAK_DIE_DB}"
+                --scripts "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts"
+                --samples "${CXVOLKOLAK_PRIVATE_SAMPLES}" ${_cxv_private_emulators}
+                --tier fixtures --script-runner "$<TARGET_FILE:xxdebugscript_cli>"
+                --work "${CMAKE_CURRENT_BINARY_DIR}/private-fixtures"
+                --report "${CMAKE_CURRENT_BINARY_DIR}/private-fixtures/results.json")
+            set_tests_properties(CXVolkolak.PrivateFixtures PROPERTIES LABELS "private;fixtures" TIMEOUT 1500)
+        endif()
+    endif()
     set(_cxv_fixtures "${CXVOLKOLAK_XXDEBUG_SOURCE_DIR}/tests/fixtures/bin")
     if(BUILD_TESTING AND EXISTS "${_cxv_fixtures}/test_trace32_upx.exe" AND
        EXISTS "${_cxv_fixtures}/test_trace32.exe")

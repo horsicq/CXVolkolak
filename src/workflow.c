@@ -172,9 +172,12 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
         goto done;
     }
     if (route->runner == XXDEBUGSCRIPT_DIE_WINDOWS_SCRIPT || route->runner == XXDEBUGSCRIPT_DIE_WIN16_SCRIPT) {
-        emit(report, context, "Run with %s --script \"%s\"%s%s",
-             route->runner == XXDEBUGSCRIPT_DIE_WIN16_SCRIPT ? "CXWindows16Emulator" : "CXWindowsEmulator",
-             script, route->argument ? " and pass " : "", route->argument ? route->argument : "");
+        const char *emulator = route->runner == XXDEBUGSCRIPT_DIE_WIN16_SCRIPT ? "CXWindows16Emulator" : "CXWindowsEmulator";
+        if (route->options)
+            emit(report, context, "Run with %s --script \"%s\" --script-options \"%s\"", emulator, script, route->options);
+        else
+            emit(report, context, "Run with %s --script \"%s\"%s%s", emulator, script,
+                 route->argument ? " and pass " : "", route->argument ? route->argument : "");
         status = 3;
         goto done;
     }

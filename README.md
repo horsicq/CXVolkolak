@@ -52,3 +52,21 @@ the desktop frontend. See [packaging](packaging/README.md) for portable ZIPs.
 
 The ownCloud source tree uses the adjacent `_mylibs` folder. Set
 `CXVOLKOLAK_*_SOURCE_DIR` and `CXVOLKOLAK_DIE_DB` to override dependency paths.
+
+## Private corpus tests
+
+Set `CXVOLKOLAK_PRIVATE_SAMPLES` to the local `xxfclib_samples` directory when
+configuring with `BUILD_TESTING=ON`. The optional `CXVOLKOLAK_PRIVATE_WIN32` and
+`CXVOLKOLAK_PRIVATE_WIN16` settings point to the console emulators for
+installer scripts that need them.
+
+Run `ctest -R CXVolkolak.PrivateCorpus --output-on-failure` to test applications
+matched through DiE. The local `volkolak-private-fixtures.json` manifest can
+pin a script, an application and exact output hashes.
+
+If the samples directory also contains `volkolak-unpackme-fixtures.json`,
+CMake adds `CXVolkolak.PrivateFixtures`. This test replays UnPackMe challenges
+and self-made binaries in disposable emulator directories. Its separate
+report records the fixture provenance, the DiE route and the unpack result.
+Pass `--tier all --audit-only` to `tests/private_corpus.py` to list the
+remaining fixture gaps across both tiers. The samples and reports stay local.
