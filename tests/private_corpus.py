@@ -72,8 +72,9 @@ def unpack(task):
     staged_inputs = set()
     if settings.get("runner") == "script" and script_runner:
         output.mkdir()
-        guest_input = case_root / source.name
+        guest_input = output / source.name
         shutil.copyfile(source, guest_input)
+        staged_inputs.add(guest_input)
         argv = [str(script_runner), "--emul", "--script", str(scripts / script)]
         if settings.get("format"):
             argv += ["--format", settings["format"]]
