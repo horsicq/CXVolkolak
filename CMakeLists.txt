@@ -182,6 +182,7 @@ endif()
 
 set(CXVOLKOLAK_PRIVATE_WIN32 "" CACHE FILEPATH "Optional CXWindowsEmulator for private installer fixtures")
 set(CXVOLKOLAK_PRIVATE_WIN16 "" CACHE FILEPATH "Optional CXWindows16Emulator for private installer fixtures")
+set(CXVOLKOLAK_PRIVATE_DOS "" CACHE FILEPATH "Optional CXMSDOSEmulator for private DOS SFX fixtures")
 
 set(_cxv_frontends)
 if(CXVOLKOLAK_BUILD_CONSOLE)
@@ -197,6 +198,9 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
         endif()
         if(CXVOLKOLAK_PRIVATE_WIN16)
             list(APPEND _cxv_private_emulators --emulator "win16=${CXVOLKOLAK_PRIVATE_WIN16}")
+        endif()
+        if(CXVOLKOLAK_PRIVATE_DOS)
+            list(APPEND _cxv_private_emulators --emulator "dos=${CXVOLKOLAK_PRIVATE_DOS}")
         endif()
         add_test(NAME CXVolkolak.PrivateCorpus COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_corpus.py"

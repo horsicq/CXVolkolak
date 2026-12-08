@@ -61,7 +61,7 @@ def inspect(task):
     return fixture, match.group(1).strip().replace("\\", "/") if match and code == 0 else None, code, output
 
 
-def stage_guest_files(source, guest, companion_directory, staged_inputs):
+def stage_guest_files(source, guest, companion_directory, staged_inputs, guest_name):
     if companion_directory:
         companion = Path(companion_directory)
         for path in companion.rglob("*"):
@@ -72,11 +72,10 @@ def stage_guest_files(source, guest, companion_directory, staged_inputs):
                 target.mkdir(parents=True, exist_ok=True)
             elif path.is_file():
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(path, target)
-                staged_inputs.add(target)
-    guest_input = guest / source.name
+                shutil.copy2(path, target)
+                staged_inputs[target] = digest(target)
+    guest_input = guest / (guest_name or source.name)
     shutil.copyfile(source, guest_input)
-    staged_inputs.add(guest_input)
     return guest_input
 
 
@@ -88,10 +87,12 @@ def unpack(task):
     case_root = Path(tempfile.mkdtemp(prefix="case-", dir=cwd))
     output = case_root / "extracted"
     role = settings.get("emulator")
-    staged_inputs = set()
+    staged_inputs = {}
+    guest_input = None
     if settings.get("runner") == "script" and script_runner:
         output.mkdir()
-        guest_input = stage_guest_files(source, output, settings.get("companion_directory"), staged_inputs)
+        guest_input = stage_guest_files(source, output, settings.get("companion_directory"), staged_inputs,
+                                       settings.get("guest_name"))
         argv = [str(script_runner), "--emul", "--script", str(scripts / script)]
         if settings.get("format"):
             argv += ["--format", settings["format"]]
@@ -105,12 +106,17 @@ def unpack(task):
     elif role and role in emulators:
         guest = case_root / "guest"
         guest.mkdir()
-        guest_input = stage_guest_files(source, guest, settings.get("companion_directory"), staged_inputs)
+        guest_input = stage_guest_files(source, guest, settings.get("companion_directory"), staged_inputs,
+                                       settings.get("guest_name"))
         mode = settings.get("mode", "--script")
         if mode not in ("--script", "--ui-script"):
             raise ValueError(f"Unsupported emulator script mode: {mode}")
         argv = [str(emulators[role]), "--workdir", str(guest), "--max-steps", str(int(settings.get("max_steps", 250000000))),
                 mode, str(scripts / script)]
+        if settings.get("guest_admin"):
+            argv.append("--guest-admin")
+        if settings.get("guest_native_amd64"):
+            argv.append("--guest-native-amd64")
         if settings.get("destination_drive") == "D":
             output.mkdir()
             argv += ["--mount", f"D={output}"]
@@ -127,8 +133,14 @@ def unpack(task):
             argv += ["--script-options", settings["options"]]
         code, log = command([*argv, str(source)], case_root, timeout)
     (case_root / "run.txt").write_text(log, encoding="utf-8")
-    files = {path.relative_to(output).as_posix(): digest(path) for path in sorted(output.rglob("*"))
-             if path.is_file() and not path.is_symlink() and path not in staged_inputs}
+    files = {}
+    for path in sorted(output.rglob("*")):
+        if not path.is_file() or path.is_symlink() or path == guest_input:
+            continue
+        sha256 = digest(path)
+        name = path.relative_to(output).as_posix()
+        if sha256 != staged_inputs.get(path):
+            files[name] = sha256
     if digest(source) != input_hash:
         status = "original-changed"
     elif code == 3:
@@ -167,6 +179,10 @@ def read_manifest(root, scripts, name):
             raise ValueError(f"Fixture is missing or outside the corpus: {entry['sample']}")
         if entry.get("input_sha256") and digest(sample) != entry["input_sha256"].lower():
             raise ValueError(f"Fixture input hash differs from the manifest: {entry['sample']}")
+        guest_name = entry.get("guest_name")
+        if guest_name is not None and (not isinstance(guest_name, str) or
+                                       not re.fullmatch(r"[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+", guest_name)):
+            raise ValueError(f"Invalid staged guest name: {guest_name!r}")
         if entry.get("companion_directory"):
             companion = (root / entry["companion_directory"]).resolve()
             if not companion.is_relative_to(root) or not companion.is_dir():
