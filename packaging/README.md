@@ -17,11 +17,11 @@ Both scripts write packages into the build directory's `release` folder.
 ## GitHub Actions
 
 The [build workflow](../.github/workflows/build.yml) builds, tests, and packages
-Windows x64 on branch pushes and pull requests. A successful build of the
-current default-branch commit updates the `Beta` prerelease. The ZIP includes
-the console, GUI, TUI, DiE database, and debug scripts.
+Ubuntu 24.04 x64 and Windows x64 on branch pushes and pull requests.
+When both builds pass for the current default-branch commit, CI publishes
+both ZIPs to the `Beta` prerelease. Each ZIP includes the console, GUI, TUI,
+DiE database, and debug scripts.
 
 CI checks out the pinned Git submodules in `dep/` before configuring CMake.
-When updating a dependency, commit its new submodule revision with CXVolkolak.
-The patches in `ci/patches` carry the installer/SFX and PE packer updates
-that are newer than the pinned dependencies.
+The publishing exporter updates the direct submodules from their default
+branches and commits the new revisions with CXVolkolak.
