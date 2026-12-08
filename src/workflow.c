@@ -9,6 +9,7 @@
 #include <xxfclib/memory/xx_memory.h>
 
 #include <stdarg.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -29,6 +30,36 @@ static void emit(cxvolkolak_report report, void *context, const char *format, ..
     vsnprintf(text, sizeof(text), format, arguments);
     va_end(arguments);
     report(context, text);
+}
+
+/* Guest Win16 filenames are case-insensitive, including on POSIX hosts.
+ * Return -1 if the input directory cannot be inspected. */
+int cxvolkolak_companion_present(const char *input, const char *name)
+{
+    if (!input || !*input || !name || !*name) return -1;
+    char *directory = xx_fs_path_dir(input);
+    xx_list_t entries;
+    int found = 0;
+    if (!directory) return -1;
+    if (!*directory) { xx_mem_free(directory); directory = xx_fs_current_dir(); }
+    if (!directory || !xx_list_init(&entries, sizeof(xx_fs_entry_t *), NULL)) {
+        xx_mem_free(directory);
+        return -1;
+    }
+    int listed = xx_fs_list_dir(directory, &entries);
+    for (size_t i = 0; i < xx_list_count(&entries); ++i) {
+        xx_fs_entry_t *entry = NULL;
+        if (xx_list_get(&entries, i, &entry) && entry) {
+            const unsigned char *a = (const unsigned char *)entry->name;
+            const unsigned char *b = (const unsigned char *)name;
+            while (*a && *b && tolower(*a) == tolower(*b)) { ++a; ++b; }
+            if (!*a && !*b && entry->type == XX_FS_ENTRY_FILE && xx_fs_is_file(entry->path)) found = 1;
+            xx_fs_entry_free(entry);
+        }
+    }
+    xx_list_cleanup(&entries);
+    xx_mem_free(directory);
+    return listed ? found : -1;
 }
 
 static char *asset_root(const char *program, const char *override, const char *name, const char *source)
@@ -304,6 +335,7 @@ done:
 
 int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, void *context)
 {
+    if (request->companion_error && request->companion_error_capacity) request->companion_error[0] = '\0';
     if (!request->input || !xx_fs_is_file(request->input)) {
         emit(report, context, "Select a readable input file");
         return 2;
@@ -335,6 +367,7 @@ int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, 
     }
     xxdebugscript_die_variant variant = elf_variant(request->input, header);
     const xxdebugscript_die_route *route = NULL;
+    const char *required_companion = NULL;
     int ambiguous = 0;
     for (int i = 0; i < result.nCount; ++i) {
         const xx_scan_record *hit = &result.pRecords[i];
@@ -346,6 +379,10 @@ int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, 
              info ? " [" : "", info ? info : "", info ? "]" : "");
         if (hit->parent_id || hit->scan_part != XX_SCAN_PART_INPUT || hit->offset ||
             hit->is_heuristic || hit->is_aggressive_heuristic) continue;
+        if (type == XFT_NE && strcmp(hit->type, "installer") == 0) {
+            if (strcmp(hit->name, "Microsoft Internet Explorer Setup") == 0) required_companion = "install.bin";
+            else if (strcmp(hit->name, "Microsoft Setup for Windows") == 0) required_companion = "_MSSETUP._Q_";
+        }
         const xxdebugscript_die_route *candidate =
             xxdebugscript_die_lookup_result(format, hit->type, hit->name, version, info, variant);
         if (!candidate) continue;
@@ -366,6 +403,20 @@ int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, 
                     !!(candidate->output_name || candidate->output_directory))) {
             ambiguous = 1;
         } else if (!route) route = candidate;
+    }
+    if (required_companion) {
+        int present = cxvolkolak_companion_present(request->input, required_companion);
+        if (present == 0) {
+            char diagnostic[4096];
+            snprintf(diagnostic, sizeof(diagnostic), "Required companion file '%s' was not found alongside '%s'. Provide the matching original setup files.", required_companion, request->input);
+            if (request->companion_error && request->companion_error_capacity)
+                snprintf(request->companion_error, request->companion_error_capacity, "%s", diagnostic);
+            emit(report, context, "%s", diagnostic);
+            if (request->unpack) { status = 3; goto done; }
+        } else if (present < 0) {
+            emit(report, context, "Cannot inspect the input directory for required companion file '%s'.", required_companion);
+            if (request->unpack) { status = 1; goto done; }
+        }
     }
     if (ambiguous) {
         emit(report, context, "DIE matched more than one unpacking script");

@@ -16,8 +16,15 @@ typedef void (*cxvolkolak_report)(void *context, const char *line);
 typedef struct cxvolkolak_request {
     const char *program, *input, *database, *scripts, *output_dir, *script_options;
     int unpack, debug_emul;
+    /* Optional caller-owned buffer for a missing companion diagnostic. */
+    char *companion_error;
+    size_t companion_error_capacity;
 } cxvolkolak_request;
 
 int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, void *context);
+
+/* Return 1 when a same-directory, case-insensitive regular file exists,
+ * 0 when absent, and -1 when the directory cannot be inspected. */
+int cxvolkolak_companion_present(const char *input, const char *name);
 
 #endif

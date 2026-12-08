@@ -48,7 +48,8 @@ static void print_help(const char *program_name)
 
 static void report_line(void *context, const char *line)
 {
-    FILE *stream = context;
+    const char *companion_error = context;
+    FILE *stream = companion_error && *companion_error && strcmp(line, companion_error) == 0 ? stderr : stdout;
     fprintf(stream, "%s\n", line);
     fflush(stream);
 }
@@ -73,7 +74,8 @@ int cxvolkolak_cli_option(int argc, char **argv, const char *program_name)
         fputs(information, stdout);
         return 0;
     }
-    cxvolkolak_request request = {.program = argv[0], .unpack = 1};
+    char companion_error[4096] = {0};
+    cxvolkolak_request request = {.program = argv[0], .unpack = 1, .companion_error = companion_error, .companion_error_capacity = sizeof(companion_error)};
     int options = 1;
     for (int i = 1; i < argc; ++i) {
         const char *arg = argv[i];
@@ -91,5 +93,5 @@ int cxvolkolak_cli_option(int argc, char **argv, const char *program_name)
             return 2;
         }
     }
-    return cxvolkolak_run(&request, report_line, stdout);
+    return cxvolkolak_run(&request, report_line, companion_error);
 }

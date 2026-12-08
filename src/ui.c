@@ -29,8 +29,10 @@ typedef struct volkolak_ui {
     xxwidgets_widget *window, *heading, *input, *output_label, *output, *results;
     xxwidgets_widget *browse, *scan, *unpack, *quit, *status, *help;
     int ready, running, requested, finished, job_status;
+    xxwidgets_backend backend;
     cxvolkolak_request request;
     char input_path[4096], output_path[4096], report[32768];
+    char companion_error[4096];
     size_t report_size;
     xx_thread_t *worker;
     xx_mutex_t *mutex;
@@ -89,7 +91,7 @@ static xxwidgets_status show_report(volkolak_ui *ui)
         result = xxwidgets_widget_set_value(ui->results, 0);
         if (result != XXWIDGETS_OK) return result;
     }
-    const char *status = ui->job_status ? "See the result for details." :
+    const char *status = ui->companion_error[0] ? "Missing required companion file." : ui->job_status ? "See the result for details." :
         ui->request.unpack ? "Unpack complete." : "Scan complete.";
     return xxwidgets_widget_set_text(ui->status, status);
 }
@@ -121,7 +123,16 @@ static xxwidgets_status update_job(volkolak_ui *ui)
         if (!finished) return XXWIDGETS_OK;
         xx_thread_join(ui->worker, NULL);
         ui->worker = NULL;
-        return show_report(ui);
+        xxwidgets_status result = show_report(ui);
+        if (result != XXWIDGETS_OK || !ui->companion_error[0] || ui->backend != XXWIDGETS_BACKEND_NATIVE) return result;
+#ifdef _WIN32
+        wchar_t message[4096];
+        if (MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, ui->companion_error, -1, message, 4096)) {
+            MessageBoxW(NULL, message, L"CXVolkolak - missing companion file", MB_OK | MB_ICONERROR | MB_TASKMODAL);
+            return XXWIDGETS_OK;
+        }
+#endif
+        return xxwidgets_text_dialog(ui->window, "Missing companion file", ui->companion_error);
     }
     if (!ui->requested) return XXWIDGETS_OK;
     if (ui->requested == ACTION_BROWSE) {
@@ -142,6 +153,9 @@ static xxwidgets_status update_job(volkolak_ui *ui)
     if (!*ui->input_path) return xxwidgets_widget_set_text(ui->status, "Enter an input file path.");
     ui->request.input = ui->input_path;
     ui->request.output_dir = ui->output_path;
+    ui->request.companion_error = ui->companion_error;
+    ui->request.companion_error_capacity = sizeof(ui->companion_error);
+    ui->companion_error[0] = 0;
     ui->finished = 0;
     ui->report_size = 0;
     ui->report[0] = 0;
@@ -229,6 +243,7 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     int columns = 86, rows = 26;
     int exit_code = 1;
     volkolak_ui ui = {0};
+    ui.backend = backend;
     xxwidgets_config config = {backend, event_handler, &ui};
     xxwidgets_status result = XXWIDGETS_OK;
     const xxwidgets_shortcut shortcuts[] = {{"Ctrl+R", ACTION_SCAN}, {"Ctrl+U", ACTION_UNPACK}, {"Ctrl+Q", ACTION_QUIT}};
