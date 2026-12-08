@@ -102,13 +102,29 @@ static xxdebugscript_die_variant elf_variant(const char *input, const unsigned c
     return XXDEBUGSCRIPT_DIE_DEFAULT;
 }
 
-static char *script_options(const char *defaults, const char *overrides, const char *file)
+static char *append_output_option(char *p, const char *prefix, const char *path)
+{
+    if (!path) return p;
+    size_t length = strlen(prefix);
+    memcpy(p, prefix, length);
+    p += length;
+    for (; *path; ++path) {
+        if (*path == '\\' || *path == '"') *p++ = '\\';
+        *p++ = *path;
+    }
+    *p++ = '"';
+    *p++ = ';';
+    return p;
+}
+
+static char *script_options(const char *defaults, const char *overrides, const char *file, const char *directory)
 {
     size_t n_defaults = defaults ? strlen(defaults) : 0u;
     size_t n_overrides = overrides ? strlen(overrides) : 0u;
     size_t n_file = file ? strlen(file) : 0u;
-    if (n_file > 32000u || n_overrides > 1048576u || n_defaults > 1048576u) return NULL;
-    char *options = malloc(n_defaults + n_overrides + n_file * 2u + 16u);
+    size_t n_directory = directory ? strlen(directory) : 0u;
+    if (n_file > 32000u || n_directory > 32000u || n_overrides > 1048576u || n_defaults > 1048576u) return NULL;
+    char *options = malloc(n_defaults + n_overrides + (n_file + n_directory) * 2u + 32u);
     if (!options) return NULL;
     char *p = options;
     if (n_defaults) {
@@ -121,17 +137,8 @@ static char *script_options(const char *defaults, const char *overrides, const c
         p += n_overrides;
         *p++ = ';';
     }
-    if (file) {
-        static const char prefix[] = "OUTFILE=\"";
-        memcpy(p, prefix, sizeof(prefix) - 1u);
-        p += sizeof(prefix) - 1u;
-        for (; *file; ++file) {
-            if (*file == '\\' || *file == '"') *p++ = '\\';
-            *p++ = *file;
-        }
-        *p++ = '"';
-        *p++ = ';';
-    }
+    p = append_output_option(p, "OUTFILE=\"", file);
+    p = append_output_option(p, "OUTDIR=\"", directory);
     *p = '\0';
     return options;
 }
@@ -157,7 +164,7 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
 {
     int status = 1;
     const char *error = NULL;
-    char *work = NULL, *destination = NULL, *options = NULL, *carrier = NULL;
+    char *work = NULL, *destination = NULL, *options = NULL, *carrier = NULL, *script_directory = NULL;
     xxdebug_script *runner = NULL;
     xxdebug *debugger = NULL;
     char *scripts = asset_root(request->program, request->scripts, "debugscripts", CXVOLKOLAK_SOURCE_SCRIPTS);
@@ -216,25 +223,41 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
     }
 
     const char *target = request->input;
+    const char *output_option = NULL;
     const char *args[2] = {target, NULL};
     int argc = 1;
-    if (route->runner == XXDEBUGSCRIPT_DIE_DOS_SFX) {
+    if (route->runner == XXDEBUGSCRIPT_DIE_DOS_SFX || route->runner == XXDEBUGSCRIPT_DIE_DOS_FILE) {
         carrier = xx_fs_path_join(work, "INPUT.EXE");
         if (!carrier || !copy_input(target, carrier)) {
-            emit(report, context, "Cannot stage the DOS self-extractor");
+            emit(report, context, "Cannot stage the DOS input file");
             goto done;
         }
         target = carrier;
         args[0] = carrier;
         if (route->argument) args[argc++] = route->argument;
-    } else {
-        destination = xx_fs_path_join(work, route->output_name);
-        if (!destination) {
+    }
+    if (route->runner != XXDEBUGSCRIPT_DIE_DOS_SFX) {
+        if (route->output_directory) {
+            script_directory = xx_fs_path_join(work, route->output_directory);
+            if (!script_directory) {
+                emit(report, context, "Cannot prepare the script output directory");
+                goto done;
+            }
+        }
+        if (route->output_name) destination = xx_fs_path_join(work, route->output_name);
+        if ((route->output_name && !destination) || (!destination && !script_directory)) {
             emit(report, context, "Cannot prepare the script output path");
             goto done;
         }
+        output_option = destination;
+        if (destination && script_directory) {
+            size_t prefix = strlen(route->output_directory);
+            if (strncmp(route->output_name, route->output_directory, prefix) == 0 &&
+                xx_fs_is_separator(route->output_name[prefix]))
+                output_option = route->output_name + prefix + 1u;
+        }
     }
-    options = script_options(destination ? NULL : route->options, request->script_options, destination);
+    options = script_options(route->options, request->script_options, output_option, script_directory);
     if (!options) {
         emit(report, context, "Cannot prepare the script options");
         goto done;
@@ -257,11 +280,12 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
         goto done;
     }
     if ((destination && !xx_fs_is_file(destination)) ||
-        (!destination && xxdebug_script_exit_code(runner) != 0)) {
+        (!destination && script_directory && !xx_fs_is_dir(script_directory)) ||
+        (!destination && !script_directory && xxdebug_script_exit_code(runner) != 0)) {
         emit(report, context, "The script finished without a successful unpack");
         goto done;
     }
-    emit(report, context, "Unpacked to %s", destination ? destination : work);
+    emit(report, context, "Unpacked to %s", destination ? destination : script_directory ? script_directory : work);
     status = 0;
 done:
     if (runner) xxdebug_script_free(runner);
@@ -271,6 +295,7 @@ done:
     free(options);
     xx_mem_free(carrier);
     xx_mem_free(destination);
+    xx_mem_free(script_directory);
     xx_mem_free(work);
     xx_mem_free(script);
     xx_mem_free(scripts);
@@ -324,13 +349,21 @@ int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, 
         const xxdebugscript_die_route *candidate =
             xxdebugscript_die_lookup_result(format, hit->type, hit->name, version, info, variant);
         if (!candidate) continue;
-        if (route && candidate->output_name == NULL && route->output_name != NULL) {
+        if (route && candidate->priority != route->priority) {
+            if (candidate->priority > route->priority) {
+                route = candidate;
+                ambiguous = 0;
+            }
+        } else if (route && !candidate->output_name && !candidate->output_directory &&
+                   (route->output_name || route->output_directory)) {
             route = candidate;
             ambiguous = 0;
-        } else if (route && !route->output_name && candidate->output_name) {
+        } else if (route && !route->output_name && !route->output_directory &&
+                   (candidate->output_name || candidate->output_directory)) {
             continue;
         } else if (route && strcmp(route->script, candidate->script) != 0 &&
-                   (!!route->output_name == !!candidate->output_name)) {
+                   (!!(route->output_name || route->output_directory) ==
+                    !!(candidate->output_name || candidate->output_directory))) {
             ambiguous = 1;
         } else if (!route) route = candidate;
     }

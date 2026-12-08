@@ -122,7 +122,10 @@ def unpack(task):
     elif role:
         code, log = 3, f"Configure the private {role} emulator to replay this fixture."
     else:
-        code, log = command([*program, "--unpack", "--output-dir", str(output), str(source)], case_root, timeout)
+        argv = [*program, "--unpack", "--output-dir", str(output)]
+        if settings.get("options"):
+            argv += ["--script-options", settings["options"]]
+        code, log = command([*argv, str(source)], case_root, timeout)
     (case_root / "run.txt").write_text(log, encoding="utf-8")
     files = {path.relative_to(output).as_posix(): digest(path) for path in sorted(output.rglob("*"))
              if path.is_file() and not path.is_symlink() and path not in staged_inputs}
