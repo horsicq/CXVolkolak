@@ -1,0 +1,23 @@
+if(NOT DEFINED PROGRAM OR NOT DEFINED SAMPLES OR NOT DEFINED DIE_DATABASE)
+    message(FATAL_ERROR "PROGRAM, SAMPLES and DIE_DATABASE are required")
+endif()
+
+set(root "${SAMPLES}/amiga/aminet")
+foreach(sample IN ITEMS "dfree/dfree" "dos2amiga/DOS2Amiga" "ChsCrunch/ChsCrunch"
+                        "ChsCrunch-fixtures/dfree.chs" "ChsCrunch-fixtures/DOS2Amiga.chs")
+    execute_process(COMMAND "${PROGRAM}" --db "${DIE_DATABASE}" --scan "${root}/${sample}"
+        RESULT_VARIABLE status OUTPUT_VARIABLE output ERROR_VARIABLE error TIMEOUT 30)
+    if(NOT status STREQUAL "0" OR NOT output MATCHES "Amiga Hunk")
+        message(FATAL_ERROR "Amiga scan failed for ${sample} (${status}):\n${output}\n${error}")
+    endif()
+    if(sample MATCHES "[.]chs$")
+        if(NOT output MATCHES "Chryseis Cruncher")
+            message(FATAL_ERROR "Chryseis detection missing for ${sample}:\n${output}\n${error}")
+        endif()
+    elseif(output MATCHES "Chryseis Cruncher")
+        message(FATAL_ERROR "False Chryseis detection for ${sample}:\n${output}\n${error}")
+    endif()
+    if(sample STREQUAL "ChsCrunch/ChsCrunch" AND NOT output MATCHES "Lattice C")
+        message(FATAL_ERROR "Compiler detection missing for ${sample}:\n${output}\n${error}")
+    endif()
+endforeach()
