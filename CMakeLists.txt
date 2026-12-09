@@ -192,6 +192,24 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
     list(APPEND _cxv_frontends CXVolkolak)
     if(BUILD_TESTING AND CXVOLKOLAK_PRIVATE_SAMPLES)
         find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+        if(EXISTS "${CXVOLKOLAK_PRIVATE_SAMPLES}/os2/hobbes/bzip-1-0-2-os2/bzip2.exe")
+            add_test(NAME CXVolkolak.PrivateOS2Scan COMMAND "${CMAKE_COMMAND}"
+                "-DPROGRAM=$<TARGET_FILE:CXVolkolak>"
+                "-DSAMPLES=${CXVOLKOLAK_PRIVATE_SAMPLES}"
+                "-DDIE_DATABASE=${CXVOLKOLAK_DIE_DB}"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_os2_scan.cmake")
+            set_tests_properties(CXVolkolak.PrivateOS2Scan PROPERTIES LABELS "private;os2" TIMEOUT 60)
+            if(TARGET xxdebugscript_cli)
+                add_dependencies(CXVolkolak xxdebugscript_cli)
+                foreach(_cxv_lx_format IN ITEMS auto lx)
+                    add_test(NAME CXVolkolak.PrivateOS2Script_${_cxv_lx_format} COMMAND "$<TARGET_FILE:xxdebugscript_cli>"
+                        --emul --format ${_cxv_lx_format} --script "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts/OS2/test_lx_entry.ds"
+                        "${CXVOLKOLAK_PRIVATE_SAMPLES}/os2/hobbes/bzip-1-0-2-os2/bzip2.exe")
+                    set_tests_properties(CXVolkolak.PrivateOS2Script_${_cxv_lx_format} PROPERTIES
+                        LABELS "private;os2" TIMEOUT 30 PASS_REGULAR_EXPRESSION "TEST_PASS: OS/2 LX entry")
+                endforeach()
+            endif()
+        endif()
         if(EXISTS "${CXVOLKOLAK_PRIVATE_SAMPLES}/amiga/aminet/ChsCrunch-fixtures/dfree.chs")
             add_test(NAME CXVolkolak.PrivateAmigaScan COMMAND "${CMAKE_COMMAND}"
                 "-DPROGRAM=$<TARGET_FILE:CXVolkolak>"

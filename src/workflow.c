@@ -130,6 +130,7 @@ static xxdebugscript_format guest_format(XFileType type, const unsigned char *he
     case XFT_ELF64: return XXDEBUGSCRIPT_FORMAT_ELF64;
     case XFT_ELF: return header[4] == 2 ? XXDEBUGSCRIPT_FORMAT_ELF64 : XXDEBUGSCRIPT_FORMAT_ELF32;
     case XFT_AMIGAHUNK: return XXDEBUGSCRIPT_FORMAT_AMIGA_HUNK;
+    case XFT_LX: return XXDEBUGSCRIPT_FORMAT_LX;
     default: return XXDEBUGSCRIPT_FORMAT_AUTO;
     }
 }
