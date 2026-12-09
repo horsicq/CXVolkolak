@@ -83,6 +83,8 @@ int main(void)
         {"PE: ../UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"ZIP: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE:   ", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"Amiga: Packer: PowerPacker (1.1b)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"Amiga: Packer: CrunchMania (1.0)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
     };
     for (size_t i = 0; i < sizeof(cases) / sizeof(*cases); ++i) {
         const xxdebugscript_die_route *route = xxdebugscript_die_lookup_text(cases[i].detection, cases[i].variant);

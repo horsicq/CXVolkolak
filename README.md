@@ -29,11 +29,12 @@ return status 3 when unpacking is requested.
 For the identified Win16 Microsoft Internet Explorer Setup and Microsoft Setup
 for Windows loaders, CXVolkolak checks for `install.bin` and `_MSSETUP._Q_`,
 respectively, beside the selected input. Names are matched case-insensitively.
-A missing file is reported on stderr in the console and in a message box in the
-GUI; the TUI shows it in the results. Scan still returns 0, while unpack
-returns 3. These checks cover only these known loaders; the presence of the
-named file does not establish that the package is complete or that an unpacking
-script is available.
+An absent file, or an input directory that cannot be inspected, is reported on
+stderr in the console and in a message box in the GUI; the TUI shows it in the
+results. Scan still returns 0, while unpack returns 3 for an absent file and 1
+when the directory cannot be inspected. These checks cover only these known
+loaders; the presence of the named file does not establish that the package is
+complete or that an unpacking script is available.
 
 `--db` and `--scripts` override the default bundled or source directories.
 `--script-options` passes semicolon-separated `NAME=value` overrides to the

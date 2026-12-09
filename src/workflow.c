@@ -62,6 +62,22 @@ int cxvolkolak_companion_present(const char *input, const char *name)
     return listed ? found : -1;
 }
 
+int cxvolkolak_companion_check(const cxvolkolak_request *request, const char *name, int present,
+                               cxvolkolak_report report, void *context)
+{
+    if (present > 0) return 0;
+    char diagnostic[4096];
+    if (present == 0) {
+        snprintf(diagnostic, sizeof(diagnostic), "Required companion file '%s' was not found alongside '%s'. Provide the matching original setup files.", name, request->input);
+    } else {
+        snprintf(diagnostic, sizeof(diagnostic), "Cannot inspect the input directory for required companion file '%s'. Ensure the input directory is accessible.", name);
+    }
+    if (request->companion_error && request->companion_error_capacity)
+        snprintf(request->companion_error, request->companion_error_capacity, "%s", diagnostic);
+    emit(report, context, "%s", diagnostic);
+    return request->unpack ? (present == 0 ? 3 : 1) : 0;
+}
+
 static char *asset_root(const char *program, const char *override, const char *name, const char *source)
 {
     if (override && *override) return xx_fs_path_native(override);
@@ -113,6 +129,7 @@ static xxdebugscript_format guest_format(XFileType type, const unsigned char *he
     case XFT_ELF32: return XXDEBUGSCRIPT_FORMAT_ELF32;
     case XFT_ELF64: return XXDEBUGSCRIPT_FORMAT_ELF64;
     case XFT_ELF: return header[4] == 2 ? XXDEBUGSCRIPT_FORMAT_ELF64 : XXDEBUGSCRIPT_FORMAT_ELF32;
+    case XFT_AMIGAHUNK: return XXDEBUGSCRIPT_FORMAT_AMIGA_HUNK;
     default: return XXDEBUGSCRIPT_FORMAT_AUTO;
     }
 }
@@ -406,17 +423,8 @@ int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, 
     }
     if (required_companion) {
         int present = cxvolkolak_companion_present(request->input, required_companion);
-        if (present == 0) {
-            char diagnostic[4096];
-            snprintf(diagnostic, sizeof(diagnostic), "Required companion file '%s' was not found alongside '%s'. Provide the matching original setup files.", required_companion, request->input);
-            if (request->companion_error && request->companion_error_capacity)
-                snprintf(request->companion_error, request->companion_error_capacity, "%s", diagnostic);
-            emit(report, context, "%s", diagnostic);
-            if (request->unpack) { status = 3; goto done; }
-        } else if (present < 0) {
-            emit(report, context, "Cannot inspect the input directory for required companion file '%s'.", required_companion);
-            if (request->unpack) { status = 1; goto done; }
-        }
+        int companion_status = cxvolkolak_companion_check(request, required_companion, present, report, context);
+        if (companion_status) { status = companion_status; goto done; }
     }
     if (ambiguous) {
         emit(report, context, "DIE matched more than one unpacking script");

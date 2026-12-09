@@ -91,7 +91,7 @@ static xxwidgets_status show_report(volkolak_ui *ui)
         result = xxwidgets_widget_set_value(ui->results, 0);
         if (result != XXWIDGETS_OK) return result;
     }
-    const char *status = ui->companion_error[0] ? "Missing required companion file." : ui->job_status ? "See the result for details." :
+    const char *status = ui->companion_error[0] ? "Required companion file check failed." : ui->job_status ? "See the result for details." :
         ui->request.unpack ? "Unpack complete." : "Scan complete.";
     return xxwidgets_widget_set_text(ui->status, status);
 }
@@ -128,11 +128,11 @@ static xxwidgets_status update_job(volkolak_ui *ui)
 #ifdef _WIN32
         wchar_t message[4096];
         if (MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, ui->companion_error, -1, message, 4096)) {
-            MessageBoxW(NULL, message, L"CXVolkolak - missing companion file", MB_OK | MB_ICONERROR | MB_TASKMODAL);
+            MessageBoxW(NULL, message, L"CXVolkolak - required companion file check", MB_OK | MB_ICONERROR | MB_TASKMODAL);
             return XXWIDGETS_OK;
         }
 #endif
-        return xxwidgets_text_dialog(ui->window, "Missing companion file", ui->companion_error);
+        return xxwidgets_text_dialog(ui->window, "Required companion file check", ui->companion_error);
     }
     if (!ui->requested) return XXWIDGETS_OK;
     if (ui->requested == ACTION_BROWSE) {
