@@ -192,6 +192,29 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
     list(APPEND _cxv_frontends CXVolkolak)
     if(BUILD_TESTING AND CXVOLKOLAK_PRIVATE_SAMPLES)
         find_package(Python3 3.9 REQUIRED COMPONENTS Interpreter)
+        if(EXISTS "${CXVOLKOLAK_PRIVATE_SAMPLES}/amiga/aminet/ChsCrunch-fixtures/dfree.chs")
+            add_test(NAME CXVolkolak.PrivateAmigaScan COMMAND "${CMAKE_COMMAND}"
+                "-DPROGRAM=$<TARGET_FILE:CXVolkolak>"
+                "-DSAMPLES=${CXVOLKOLAK_PRIVATE_SAMPLES}"
+                "-DDIE_DATABASE=${CXVOLKOLAK_DIE_DB}"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_amiga_scan.cmake")
+            set_tests_properties(CXVolkolak.PrivateAmigaScan PROPERTIES LABELS "private;amiga" TIMEOUT 180)
+            if(TARGET xxdebugscript_cli)
+                add_dependencies(CXVolkolak xxdebugscript_cli)
+                add_test(NAME CXVolkolak.PrivateAmigaScript COMMAND "$<TARGET_FILE:xxdebugscript_cli>"
+                    --emul --script "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts/Amiga/test_hunk_dfree.ds"
+                    "${CXVOLKOLAK_PRIVATE_SAMPLES}/amiga/aminet/dfree/dfree")
+                set_tests_properties(CXVolkolak.PrivateAmigaScript PROPERTIES
+                    LABELS "private;amiga" TIMEOUT 60
+                    PASS_REGULAR_EXPRESSION "TEST_PASS: M68K named registers verified")
+                add_test(NAME CXVolkolak.PrivateAmigaRun COMMAND "$<TARGET_FILE:xxdebugscript_cli>"
+                    --emul --capture --script "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts/Amiga/test_hunk_dfree_run.ds"
+                    "${CXVOLKOLAK_PRIVATE_SAMPLES}/amiga/aminet/dfree/dfree")
+                set_tests_properties(CXVolkolak.PrivateAmigaRun PROPERTIES
+                    LABELS "private;amiga" TIMEOUT 60
+                    PASS_REGULAR_EXPRESSION "USAGE: dfree")
+            endif()
+        endif()
         set(_cxv_private_emulators)
         if(CXVOLKOLAK_PRIVATE_WIN32)
             list(APPEND _cxv_private_emulators --emulator "windows=${CXVOLKOLAK_PRIVATE_WIN32}")

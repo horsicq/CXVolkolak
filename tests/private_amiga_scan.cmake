@@ -4,6 +4,8 @@ endif()
 
 set(root "${SAMPLES}/amiga/aminet")
 foreach(sample IN ITEMS "dfree/dfree" "dos2amiga/DOS2Amiga" "ChsCrunch/ChsCrunch"
+                        "Cruncher/Cruncher/libs/xpkmaster.library" "Cruncher/Cruncher/Cruncher"
+                        "CrMv191t/CrMV1.91t/libs/CrM.library" "CrMv191t/CrMV1.91t/CrM"
                         "ChsCrunch-fixtures/dfree.chs" "ChsCrunch-fixtures/DOS2Amiga.chs")
     execute_process(COMMAND "${PROGRAM}" --db "${DIE_DATABASE}" --scan "${root}/${sample}"
         RESULT_VARIABLE status OUTPUT_VARIABLE output ERROR_VARIABLE error TIMEOUT 30)
@@ -19,5 +21,19 @@ foreach(sample IN ITEMS "dfree/dfree" "dos2amiga/DOS2Amiga" "ChsCrunch/ChsCrunch
     endif()
     if(sample STREQUAL "ChsCrunch/ChsCrunch" AND NOT output MATCHES "Lattice C")
         message(FATAL_ERROR "Compiler detection missing for ${sample}:\n${output}\n${error}")
+    endif()
+    if(sample STREQUAL "Cruncher/Cruncher/libs/xpkmaster.library")
+        if(NOT output MATCHES "xpkmaster[.]library.*2[.]4")
+            message(FATAL_ERROR "XPK library detection missing for ${sample}:\n${output}\n${error}")
+        endif()
+    elseif(output MATCHES "library: xpkmaster[.]library")
+        message(FATAL_ERROR "False XPK library detection for ${sample}:\n${output}\n${error}")
+    endif()
+    if(sample STREQUAL "CrMv191t/CrMV1.91t/libs/CrM.library")
+        if(NOT output MATCHES "CrM[.]library.*4[.]30")
+            message(FATAL_ERROR "CrM library detection missing for ${sample}:\n${output}\n${error}")
+        endif()
+    elseif(output MATCHES "library: CrM[.]library")
+        message(FATAL_ERROR "False CrM library detection for ${sample}:\n${output}\n${error}")
     endif()
 endforeach()
