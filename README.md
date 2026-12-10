@@ -23,11 +23,20 @@ The route catalog is in
 [`xxdebugscript_die.c`](https://github.com/horsicq/xxdebugscript/blob/master/src/xxdebugscript_die.c).
 The ownCloud checkout also has a [local route catalog](../_mylibs/xxdebugscript/src/xxdebugscript_die.c).
 For example, `PE: UPX (4.22) [NRV]` selects `PE/packer_UPX_win.ds`.
-The catalog includes UPX for PE, ELF, COM, and DOS MZ, other Windows and DOS
-packer families, and DOS Squeeze It. Other detections are shown as scan results and
+The catalog includes UPX for PE, ELF, COM, DOS MZ, and macOS ARM64 Mach-O,
+other Windows and DOS packer families, and DOS Squeeze It. Other detections are shown as scan results and
 return status 3 when unpacking is requested. When a matching script requires
 a separate Windows or Win16 emulator, CXVolkolak reports the emulator command
 and returns status 3 for the unpack request.
+
+A Mach-O universal (fat) binary is unpacked one slice at a time. Each slice is
+written to `FILE.unpacked/ARCH.macho` and scanned and unpacked like a thin file,
+with its output in `ARCH.macho.unpacked/`. `FILE.unpacked/unpacked.macho` is
+the universal binary rebuilt with the same architecture order and alignment,
+with each unpacked slice replacing its packed one; other slices are copied
+unchanged. `--scan` lists each slice's detections, prefixed with its
+architecture. When no slice has an unpacking route, an unpack request returns
+status 3 and leaves no output.
 
 For the identified Win16 Microsoft Internet Explorer Setup and Microsoft Setup
 for Windows loaders, CXVolkolak checks for `install.bin` and `_MSSETUP._Q_`,
@@ -69,6 +78,19 @@ The ownCloud source tree uses the adjacent `_mylibs` folder. Set
 For this ownCloud checkout on Windows, `F:\owncloud_build\CXVolkolak\build.bat`
 builds outside the source tree. Use `CXVOLKOLAK_BUILD_CONSOLE`,
 `CXVOLKOLAK_BUILD_GUI`, and `CXVOLKOLAK_BUILD_TUI` to select the frontends.
+
+## Smoke tests
+
+Configure with `-DBUILD_TESTING=ON` and run `ctest`. `CXVolkolak.MachOUpxUnpack`
+(label `smoke`) unpacks the UPX 5.3.1 ARM64 Mach-O fixtures in
+`tests/fixtures/macho` (NRV and LZMA, plus a universal binary with packed
+arm64 and arm64e slices) with xxemul and with `--debug-emul`. Each rebuilt file,
+or each slice of the rebuilt universal binary, must match the executable that
+UPX packed byte for byte.
+`tests/fixtures/macho/make_fixtures.sh` regenerates the fixtures on an Apple
+Silicon Mac with UPX installed. UPX 5.3.1 cannot write a universal binary
+(its output is the fat header only), so the script packs each slice and joins
+them with `lipo`.
 
 ## Private corpus tests
 

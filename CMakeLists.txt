@@ -275,6 +275,15 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
             "-DWORK_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/scan_unpack.cmake")
     endif()
+    set(_cxv_macho_fixtures "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/macho")
+    if(BUILD_TESTING)
+        add_test(NAME CXVolkolak.MachOUpxUnpack COMMAND "${CMAKE_COMMAND}"
+            "-DPROGRAM=$<TARGET_FILE:CXVolkolak>" "-DFIXTURES=${_cxv_macho_fixtures}"
+            "-DDIE_DATABASE=${CXVOLKOLAK_DIE_DB}"
+            "-DWORK_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/macho_upx_unpack.cmake")
+        set_tests_properties(CXVolkolak.MachOUpxUnpack PROPERTIES LABELS smoke TIMEOUT 600)
+    endif()
 endif()
 
 if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
