@@ -21,10 +21,13 @@ each unpack uses a new directory. A failed unpack can leave partial files there.
 
 The route catalog is in
 [`xxdebugscript_die.c`](https://github.com/horsicq/xxdebugscript/blob/master/src/xxdebugscript_die.c).
+The ownCloud checkout also has a [local route catalog](../_mylibs/xxdebugscript/src/xxdebugscript_die.c).
 For example, `PE: UPX (4.22) [NRV]` selects `PE/packer_UPX_win.ds`.
 The catalog includes UPX for PE, ELF, COM, and DOS MZ, other Windows and DOS
 packer families, and DOS Squeeze It. Other detections are shown as scan results and
-return status 3 when unpacking is requested.
+return status 3 when unpacking is requested. When a matching script requires
+a separate Windows or Win16 emulator, CXVolkolak reports the emulator command
+and returns status 3 for the unpack request.
 
 For the identified Win16 Microsoft Internet Explorer Setup and Microsoft Setup
 for Windows loaders, CXVolkolak checks for `install.bin` and `_MSSETUP._Q_`,
@@ -42,7 +45,8 @@ selected script. For a troglodyte9 file whose original `DYNAMIC_BASE` flag is
 known to be clear, pass `--script-options DYNAMIC_BASE=false`.
 The default emulator run has a guest instruction limit. `--debug-emul`
 uses the xxdebug emulator adapter and its own execution limits for packers.
-DOS self-extractors use the direct adapter for guest keyboard input.
+DOS self-extractors use the direct adapter for guest keyboard input. They run
+in the output directory with any argument specified by the route.
 
 ## Build and package
 
@@ -62,6 +66,9 @@ the desktop frontend. See [packaging](packaging/README.md) for portable ZIPs.
 
 The ownCloud source tree uses the adjacent `_mylibs` folder. Set
 `CXVOLKOLAK_*_SOURCE_DIR` and `CXVOLKOLAK_DIE_DB` to override dependency paths.
+For this ownCloud checkout on Windows, `F:\owncloud_build\CXVolkolak\build.bat`
+builds outside the source tree. Use `CXVOLKOLAK_BUILD_CONSOLE`,
+`CXVOLKOLAK_BUILD_GUI`, and `CXVOLKOLAK_BUILD_TUI` to select the frontends.
 
 ## Private corpus tests
 
