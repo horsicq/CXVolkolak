@@ -147,7 +147,7 @@ function(cxvolkolak_add_dependencies)
 endfunction()
 cxvolkolak_add_dependencies()
 
-add_library(cxvolkolak_core STATIC src/app.c src/app.h src/workflow.c)
+add_library(cxvolkolak_core STATIC src/app.c src/app.h src/workflow.c src/scan_view.c src/scan_view.h src/unpack_summary.c src/unpack_summary.h)
 target_include_directories(cxvolkolak_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_compile_definitions(cxvolkolak_core PRIVATE CXVOLKOLAK_VERSION="${CXVolkolak_VERSION}")
 set(CXVOLKOLAK_DIE_DB "${_cxv_dependency_root}/Detect-It-Easy/db"
@@ -197,7 +197,7 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
                 "-DPROGRAM=$<TARGET_FILE:CXVolkolak>"
                 "-DSAMPLES=${CXVOLKOLAK_PRIVATE_SAMPLES}"
                 "-DDIE_DATABASE=${CXVOLKOLAK_DIE_DB}"
-                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_os2_scan.cmake")
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_os2_scan.cmake")
             set_tests_properties(CXVolkolak.PrivateOS2Scan PROPERTIES LABELS "private;os2" TIMEOUT 60)
             if(TARGET xxdebugscript_cli)
                 add_dependencies(CXVolkolak xxdebugscript_cli)
@@ -215,7 +215,7 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
                 "-DPROGRAM=$<TARGET_FILE:CXVolkolak>"
                 "-DSAMPLES=${CXVOLKOLAK_PRIVATE_SAMPLES}"
                 "-DDIE_DATABASE=${CXVOLKOLAK_DIE_DB}"
-                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_amiga_scan.cmake")
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_amiga_scan.cmake")
             set_tests_properties(CXVolkolak.PrivateAmigaScan PROPERTIES LABELS "private;amiga" TIMEOUT 180)
             if(TARGET xxdebugscript_cli)
                 add_dependencies(CXVolkolak xxdebugscript_cli)
@@ -244,7 +244,7 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
             list(APPEND _cxv_private_emulators --emulator "dos=${CXVOLKOLAK_PRIVATE_DOS}")
         endif()
         add_test(NAME CXVolkolak.PrivateCorpus COMMAND "${Python3_EXECUTABLE}"
-            "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_corpus.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_corpus.py"
             --program "$<TARGET_FILE:CXVolkolak>"
             --database "${CXVOLKOLAK_DIE_DB}"
             --scripts "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts"
@@ -255,7 +255,7 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
         if(CXVOLKOLAK_ENABLE_PRIVATE_FIXTURES AND TARGET xxdebugscript_cli)
             add_dependencies(CXVolkolak xxdebugscript_cli)
             add_test(NAME CXVolkolak.PrivateFixtures COMMAND "${Python3_EXECUTABLE}"
-                "${CMAKE_CURRENT_SOURCE_DIR}/tests/private_corpus.py"
+                "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_corpus.py"
                 --program "$<TARGET_FILE:CXVolkolak>"
                 --database "${CXVOLKOLAK_DIE_DB}"
                 --scripts "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts"
@@ -317,7 +317,15 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
         cxvolkolak_add_widgets()
     endif()
 
-    add_library(cxvolkolak_ui STATIC src/ui.c src/ui.h)
+    # The About picture (Detect It Easy's), embedded for every platform.
+    add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/cxvolkolak_about_image.c"
+        COMMAND "${CMAKE_COMMAND}" "-DINPUT=${CMAKE_CURRENT_SOURCE_DIR}/src/images/about.png"
+            "-DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/cxvolkolak_about_image.c" -DNAME=cxvolkolak_about_png
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_file.cmake"
+        DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/images/about.png" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_file.cmake"
+        VERBATIM)
+    set(_cxv_about_sources "${CMAKE_CURRENT_BINARY_DIR}/cxvolkolak_about_image.c" src/about_png.c src/about_png.h)
+    add_library(cxvolkolak_ui STATIC src/ui.c src/ui.h ${_cxv_about_sources})
     target_link_libraries(cxvolkolak_ui PUBLIC cxvolkolak_core xxwidgets::xxwidgets)
     if(WIN32)
         target_link_libraries(cxvolkolak_ui PUBLIC shell32)
@@ -340,6 +348,53 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
             MACOSX_BUNDLE_BUNDLE_VERSION "${CXVolkolak_VERSION}")
         cxvolkolak_configure(CXVolkolakGUI)
         list(APPEND _cxv_frontends CXVolkolakGUI)
+        if(BUILD_TESTING AND CXVOLKOLAK_PRIVATE_SAMPLES)
+            # Private GUI smoke test. CXVolkolakGUISmoke is a test-only GUI with the
+            # driver in ui.c compiled in. It opens the real native window, so it
+            # needs a desktop session. Not installed.
+            add_executable(CXVolkolakGUISmoke WIN32 MACOSX_BUNDLE src/gui.c src/ui.c src/ui.h ${_cxv_about_sources})
+            target_compile_definitions(CXVolkolakGUISmoke PRIVATE CXVOLKOLAK_UI_SMOKE)
+            target_link_libraries(CXVolkolakGUISmoke PRIVATE cxvolkolak_core xxwidgets::xxwidgets)
+            if(WIN32)
+                target_link_libraries(CXVolkolakGUISmoke PRIVATE shell32)
+            endif()
+            set_target_properties(CXVolkolakGUISmoke PROPERTIES
+                MACOSX_BUNDLE_BUNDLE_NAME "CXVolkolakGUISmoke"
+                MACOSX_BUNDLE_GUI_IDENTIFIER "org.horsicq.CXVolkolak.GUISmoke")
+            cxvolkolak_configure(CXVolkolakGUISmoke)
+            add_test(NAME CXVolkolak.PrivateGUIMachOUpx COMMAND "${CMAKE_COMMAND}"
+                "-DPROGRAM=$<TARGET_FILE:CXVolkolakGUISmoke>"
+                "-DFIXTURES=${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/macho"
+                "-DWORK_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_gui_macho_upx.cmake")
+            set_tests_properties(CXVolkolak.PrivateGUIMachOUpx PROPERTIES
+                LABELS "private;gui;macho" TIMEOUT 900 RUN_SERIAL TRUE)
+            # The About button and its modal dialog.
+            add_test(NAME CXVolkolak.PrivateGUIAbout COMMAND "${CMAKE_COMMAND}"
+                "-DPROGRAM=$<TARGET_FILE:CXVolkolakGUISmoke>"
+                "-DVERSION=${CXVolkolak_VERSION}"
+                "-DWORK_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_gui_about.cmake")
+            set_tests_properties(CXVolkolak.PrivateGUIAbout PROPERTIES
+                LABELS "private;gui" TIMEOUT 300 RUN_SERIAL TRUE)
+            # The DIE scan result widget: tree nodes, colours, file information
+            # row, report and the scan flags.
+            add_test(NAME CXVolkolak.PrivateGUIScanView COMMAND "${CMAKE_COMMAND}"
+                "-DPROGRAM=$<TARGET_FILE:CXVolkolakGUISmoke>"
+                "-DFIXTURES=${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/macho"
+                "-DWORK_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_gui_scan_view.cmake")
+            set_tests_properties(CXVolkolak.PrivateGUIScanView PROPERTIES
+                LABELS "private;gui" TIMEOUT 600 RUN_SERIAL TRUE)
+            # Private demo of the xxwidgets modal progress dialog (not installed):
+            # CXVolkolakProgressDemo [--tui] [--auto] [--cancel-after MS] [FILE].
+            add_executable(CXVolkolakProgressDemo MACOSX_BUNDLE private_tests/xxwidgets_progress_demo.c)
+            target_link_libraries(CXVolkolakProgressDemo PRIVATE cxvolkolak_core xxwidgets::xxwidgets)
+            set_target_properties(CXVolkolakProgressDemo PROPERTIES
+                MACOSX_BUNDLE_BUNDLE_NAME "CXVolkolakProgressDemo"
+                MACOSX_BUNDLE_GUI_IDENTIFIER "org.horsicq.CXVolkolak.ProgressDemo")
+            cxvolkolak_configure(CXVolkolakProgressDemo)
+        endif()
     endif()
 endif()
 

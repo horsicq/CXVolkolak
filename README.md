@@ -10,14 +10,99 @@ selected script without launching the guest.
 CXVolkolak --scan packed.exe
 CXVolkolak --output-dir recovered packed.exe
 CXVolkolak --debug-emul packed.exe
+CXVolkolak --script MACH/packer_UPX_macos.ds packed.macho
+CXVolkolak --list-file-types packed.macho
+CXVolkolak --scan --file-type Binary packed.macho
 CXVolkolakGUI
 CXVolkolakTUI
 ```
 
-In the GUI or TUI, enter the input file path, optionally choose a new output
-directory, then select **Scan** or **Unpack**. The GUI also has a file picker.
-The output directory defaults to `FILE.unpacked`. Its parent must exist, and
-each unpack uses a new directory. A failed unpack can leave partial files there.
+The GUI and TUI main window follows Detect It Easy's layout:
+
+- a **File name** bar at the top, with a browse button (a file picker in the
+  GUI);
+- the scan result view: Detect It Easy's **File type** list, the Endianness,
+  Mode, Architecture and Type boxes, the
+  result tree, and under it DIE's Flags and Database selectors, **Log**, **>**,
+  the elapsed time and a tall **Scan** button;
+- a column on the right with **Unpack** and the **Advanced** checkbox at the
+  top and **Options**, **About** and **Exit** at the bottom;
+- a status line. The keyboard shortcuts are in the buttons' tooltips: Ctrl+R
+  scan, Ctrl+U unpack, Ctrl+O options, F1 about, Ctrl+Q exit.
+
+Enter or browse to the input file, then select **Scan** or **Unpack**.
+**Unpack** writes to `FILE.unpacked`; each unpack uses a new directory, and a
+failed unpack can leave partial files there.
+
+**Advanced** replaces the result view with the script panel:
+
+- **Output directory**, with a folder picker. It is shown only here; empty
+  means `FILE.unpacked`. Its parent must exist.
+- **Script**: every script in the folder for the input's format (`MACH`, `PE`,
+  `ELF`, `MSDOS`, `NE`, `OS2`, `COM` or `Amiga`). The file is scanned in the
+  background, and DIE's choice is marked *(detected)* and selected. Under the
+  list is the chosen script's description.
+- **Settings**: the chosen script's options (`getDefaultOptions()`), with Name,
+  Value and Default columns. Select a row, edit its value under the table as
+  written in the script (quotes included for text), and press **Set** or
+  Return; a changed setting is marked with `*`. **Default** sets every setting
+  back to its default.
+
+**Unpack** then runs the chosen script with the changed settings (after any
+Options > Unpack script options). An `OUTFILE` setting also names the output
+file, so `OUTFILE="custom.macho"` writes `custom.macho`; for a universal
+binary, the rebuilt file is still `unpacked.macho`. The CLI's `--script NAME`
+does the same as choosing a script.
+
+After a successful unpack, a modal **Unpack complete** dialog shows:
+*NAME has been unpacked*, then File, Size (before → after, and how many times
+larger), Detected, Unpacker used (the script and the emulator), Format,
+Relocs (for Mach-O: chained fixups, rebase opcodes or local relocations; for
+PE: the relocation directory; for ELF: relocation sections), Time and Output.
+**Copy** copies these lines; **OK**, Return or Escape closes it.
+
+**File type** works as in Detect It Easy 4.0: as soon as the file name is
+set it lists every type DIE detects in the file, from generic to specific
+(Binary first, then executables, then archives), with the last, DIE's own
+choice, selected (for example Binary, Mach-O64). Choosing one scans the file
+again as that type; Unpack also uses it. For a universal binary the choice
+applies to the whole file, and each slice is still detected on its own. On
+the command line, `--list-file-types` prints the list in the same order and
+`--file-type TYPE` scans as TYPE.
+
+Scan results use Detect It Easy's result view: a coloured tree with the file
+format at the root and `Type: Name (Version) [Info]` rows under it. For a universal binary, each slice's tree is
+marked with its architecture. **>** opens the tree as text, and **Log** shows
+the full message log (script output, the output paths and any errors).
+
+**Options** (Ctrl+O) opens the common xxwidgets options dialog with three pages:
+
+- **Scan**: DIE's flags (deep, heuristic, verbose, aggressive, hide unknown,
+  format) and the custom database, which loads the `db_custom` folder next to
+  the database folder. These are the same settings as the selectors under the
+  result view.
+- **Unpack**: the xxdebug emulator adapter (`--debug-emul`) and script options.
+- **Fonts**: the application fonts.
+
+Options last for the session; they aren't saved.
+
+**About** (F1) opens a modal About dialog laid out as Detect It Easy's: its
+picture on the left (`src/images/about.png`, a plain green placeholder for now,
+embedded at build time) and three
+tabs. **Info** has the Follow me buttons (GitHub, X, YouTube), the name and
+version, the copyright, Bugreports, Website, Donate and Source code (links
+open; other values are copied), and the build date. **Libraries** lists each
+library with its version (`CXVolkolak --version` shows the same). **Social
+Media** has Telegram and Discord. On Windows xxwidgets uses its native
+Detect It Easy layout; on macOS and Linux it builds the same tabs from
+standard controls; the terminal shows the content as a text list.
+
+An unpack that runs longer than a second shows a modal progress dialog. It
+shows the overall step (for a universal binary, the slice being unpacked) and
+the guest instructions emulated so far, updated about every 200 ms. **Cancel**,
+Escape or closing the dialog stops the unpack within about 200 ms, removes the
+output directory that run created (for a universal binary, every slice) and
+shows *Unpack cancelled.* A cancelled run returns status 4.
 
 The route catalog is in
 [`xxdebugscript_die.c`](https://github.com/horsicq/xxdebugscript/blob/master/src/xxdebugscript_die.c).
@@ -107,5 +192,72 @@ If the samples directory also contains `volkolak-unpackme-fixtures.json`,
 CMake adds `CXVolkolak.PrivateFixtures`. This test replays UnPackMe challenges
 and self-made binaries in disposable emulator directories. Its separate
 report records the fixture provenance, the DiE route and the unpack result.
-Pass `--tier all --audit-only` to `tests/private_corpus.py` to list the
+Pass `--tier all --audit-only` to `private_tests/private_corpus.py` to list the
 remaining fixture gaps across both tiers. The samples and reports stay local.
+
+With `CXVOLKOLAK_PRIVATE_SAMPLES` set, CMake also adds
+`CXVolkolak.PrivateGUIMachOUpx` (labels `private`, `gui` and `macho`). It runs
+the Mach-O UPX smoke checks through the native window, using the committed
+`tests/fixtures/macho` files. It uses `CXVolkolakGUISmoke`, a test-only build of
+the GUI with a driver compiled into `src/ui.c` (`CXVOLKOLAK_UI_SMOKE`); the
+shipped `CXVolkolakGUI` doesn't include it. For
+each case the driver:
+
+- types the input path (and gives the run its own output directory);
+- clicks Scan or Unpack (for `advanced`, ticks Advanced first);
+- waits for the job, which for Unpack runs inside the progress dialog;
+- writes the status label, the detection count, the file information row,
+  the result tree, the unpack result dialog's text and the message log to a
+  report.
+
+The result dialog closes itself after a few polls in this build.
+
+`private_tests/private_gui_macho_upx.cmake` then checks the report and the unpacked
+files: a scan, NRV and LZMA unpacks, the universal binary, a cancel during
+emulation (status 4, no output directory left), and a file that isn't
+packed. For each unpack it checks the result dialog's title and rows (Size,
+Detected, Unpacker used, Format, Relocs, Time, Output). The `advanced` case
+checks the script panel: the Mach-O script list with DIE's choice marked, its
+description and settings; that **Default** clears a changed setting; and that
+`OUTFILE="custom.macho"` set through the edit row and **Set** produces
+`custom.macho`, identical to the original. The test opens real windows, so it needs a desktop session; skip it
+elsewhere with `ctest -LE gui`, or run only this test with
+`ctest -R CXVolkolak.PrivateGUIMachOUpx`. To run one session by hand:
+
+    CXVolkolakGUISmoke scan|unpack|unpack-cancel|about|advanced|filetype INPUT OUTPUT_DIR REPORT [FLAGS]
+
+FLAGS sets DIE's scan flags on the Flags selector before Scan (1 deep, 2
+heuristic, 4 verbose, 8 aggressive, 16 hide unknown, 32 format).
+
+Two more private GUI tests use the same driver:
+
+- `CXVolkolak.PrivateGUIAbout` (`private_tests/private_gui_about.cmake`)
+  clicks About. While the dialog is open, a poll callback
+  (`xxwidgets_about_dialog_set_poll`) records its title, program name,
+  version and item count, checks that a second About is refused and that the
+  main window's loop doesn't run, then closes it.
+- `CXVolkolak.PrivateGUIScanView` (`private_tests/private_gui_scan_view.cmake`)
+  checks the scan result widget: every tree node's parent, text and DIE colour
+  for its detection type, the detection count, the file information row, the
+  elapsed time and the **>** report. Cases: a thin arm64 file with DIE's
+  default flags and with no flags, the universal binary (a root per slice),
+  and unknown data with and without *Hide unknown*. Two File type cases
+  (`CXVolkolakGUISmoke filetype`) check that the path alone fills the list
+  (Binary, Mach-O64 or Mach-O FAT) with DIE's choice selected, choose Binary,
+  and check that the second scan used it.
+
+The private build also has `CXVolkolakProgressDemo`
+(`private_tests/xxwidgets_progress_demo.c`), a small demo of the xxwidgets
+modal progress dialog. It shows the pattern the Unpack button uses: a worker
+reports through its own `xx_pd_struct`, an `xx_pd` observer copies each update
+into a shared snapshot under a mutex and returns the stop request, and the
+dialog shows the snapshot and turns Cancel into that request. **Simulated job**
+runs a made-up three-stage job; with a FILE argument, **Unpack file** unpacks
+it for real. It isn't installed.
+
+    CXVolkolakProgressDemo [--tui] [--auto] [--cancel-after MS] [FILE]
+
+`--auto` runs the job at once (the unpack when FILE is given) and quits, with
+exit status 0, or 4 when cancelled. `--cancel-after` presses the stop after MS
+milliseconds. The demo prints the outcome and the measured intervals between
+emulator polls.

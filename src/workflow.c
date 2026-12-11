@@ -1,11 +1,14 @@
 #include "app.h"
 
+#include <xxdebugscript/xxdebugscript.h>
 #include <xxdebugscript/xxdebugscript_die.h>
 #include <xxdebugscript/xxdebugscript_xxdebug.h>
 #include <xxdebugscript/xxdebugscript_xxemul.h>
+#include <xxfclib/data/xx_pd.h>
 #include <xxfclib/die_engine/die_engine.h>
 #include <xxfclib/fs/xx_fs.h>
 #include <xxfclib/io/xx_io.h>
+#include <xxfclib/list/xx_list.h>
 #include <xxfclib/memory/xx_memory.h>
 
 #include <stdarg.h>
@@ -30,6 +33,63 @@ static void emit(cxvolkolak_report report, void *context, const char *format, ..
     vsnprintf(text, sizeof(text), format, arguments);
     va_end(arguments);
     report(context, text);
+}
+
+/* DIE's custom database: the db_custom folder beside the database folder.
+ * A missing folder is not an error (DIE ships it empty). */
+static int load_custom_database(DBase *database, const char *database_path, cxvolkolak_report report, void *context)
+{
+    size_t length = strlen(database_path);
+    while (length > 1 && xx_fs_is_separator(database_path[length - 1])) --length;
+    char *custom = malloc(length + sizeof("_custom"));
+    if (!custom) return 0;
+    memcpy(custom, database_path, length);
+    memcpy(custom + length, "_custom", sizeof("_custom"));
+    int ok = !xx_fs_is_dir(custom) || db_load(database, custom, DB_CUSTOM);
+    if (!ok) emit(report, context, "Cannot load the DIE custom database: %s", custom);
+    free(custom);
+    return ok;
+}
+
+/* Set a progress level's text and value; the update notifies a bound observer. */
+static void progress_text(xx_pd_struct *progress, int level, uint64_t current, const char *format, ...)
+{
+    if (!progress || level < 0 || level >= XX_PD_LEVELS) return;
+    va_list arguments;
+    va_start(arguments, format);
+    vsnprintf(progress->records[level].status, sizeof(progress->records[level].status), format, arguments);
+    va_end(arguments);
+    xx_pd_set_current(progress, level, current);
+}
+
+static const char *base_name(const char *path)
+{
+    const char *base = path;
+    for (const char *p = path; *p; ++p)
+        if (xx_fs_is_separator(*p)) base = p + 1;
+    return base;
+}
+
+/* A stopped run removes the output directory it created and reports it. */
+static int cancelled(const cxvolkolak_request *request, const char *work, cxvolkolak_report report, void *context)
+{
+    if (work && xx_fs_is_dir(work)) xx_fs_remove_tree(work);
+    emit(report, context, "%s cancelled", request->unpack ? "Unpack" : "Scan");
+    return CXVOLKOLAK_STATUS_CANCELLED;
+}
+
+typedef struct emulation_progress {
+    xx_pd_struct *progress;
+    int level;
+} emulation_progress;
+
+/* xxdebugscript poll, about every 200 ms on the unpacking thread. */
+static int emulation_poll(void *context, uint64_t instructions)
+{
+    emulation_progress *emulation = context;
+    progress_text(emulation->progress, emulation->level, instructions, "Emulating: %.1f M instructions",
+                  (double)instructions / 1e6);
+    return xx_pd_is_stopped(emulation->progress);
 }
 
 /* Guest Win16 filenames are case-insensitive, including on POSIX hosts.
@@ -117,6 +177,236 @@ static char *asset_root(const char *program, const char *override, const char *n
     }
     xx_mem_free(directory);
     return xx_fs_path_native(source);
+}
+
+const char *cxvolkolak_script_folder(const char *input)
+{
+    unsigned char h[64] = {0};
+    size_t got = 0;
+    FILE *file = input ? fopen(input, "rb") : NULL;
+    if (!file) return "";
+    got = fread(h, 1, sizeof(h), file);
+    const char *folder = "";
+    uint32_t be = (uint32_t)h[0] << 24 | (uint32_t)h[1] << 16 | (uint32_t)h[2] << 8 | h[3];
+    uint32_t le = (uint32_t)h[3] << 24 | (uint32_t)h[2] << 16 | (uint32_t)h[1] << 8 | h[0];
+    if (got >= 8 && (be == 0xcafebabeu || be == 0xcafebabfu) && ((uint32_t)h[4] << 24 | (uint32_t)h[5] << 16 | (uint32_t)h[6] << 8 | h[7]) < 64) folder = "MACH";
+    else if (got >= 4 && (le == 0xfeedfaceu || le == 0xfeedfacfu || be == 0xfeedfaceu || be == 0xfeedfacfu)) folder = "MACH";
+    else if (got >= 4 && memcmp(h, "\177ELF", 4) == 0) folder = "ELF";
+    else if (got >= 4 && be == 0x000003f3u) folder = "Amiga";
+    else if (got >= 64 && h[0] == 'M' && h[1] == 'Z') {
+        uint32_t offset = (uint32_t)h[0x3c] | (uint32_t)h[0x3d] << 8 | (uint32_t)h[0x3e] << 16 | (uint32_t)h[0x3f] << 24;
+        unsigned char sig[2] = {0};
+        folder = "MSDOS";
+        if (offset >= 64 && fseek(file, (long)offset, SEEK_SET) == 0 && fread(sig, 1, 2, file) == 2) {
+            if (sig[0] == 'P' && sig[1] == 'E') folder = "PE";
+            else if (sig[0] == 'N' && sig[1] == 'E') folder = "NE";
+            else if (sig[0] == 'L' && (sig[1] == 'E' || sig[1] == 'X')) folder = "OS2";
+        }
+    } else {
+        size_t length = strlen(input);
+        if (length > 4 && (strcmp(input + length - 4, ".com") == 0 || strcmp(input + length - 4, ".COM") == 0)) folder = "COM";
+    }
+    fclose(file);
+    return folder;
+}
+
+typedef struct type_list {
+    int types[XFT_COUNT];
+    int count;
+} type_list;
+
+static void collect_type(XFileType type, void *context)
+{
+    type_list *list = context;
+    for (int i = 0; i < list->count; ++i)
+        if (list->types[i] == (int)type) return;
+    if (list->count < XFT_COUNT) list->types[list->count++] = (int)type;
+}
+
+/* cdie's rule: the generic families (PE, ELF, Mach-O, image, .NET) are not
+ * offered; their concrete forms (PE32, ELF64, ...) and Archive are. */
+static int concrete_type(int type)
+{
+    return type > XFT_UNKNOWN && type < XFT_COUNT && type != XFT_PE && type != XFT_ELF && type != XFT_MACHO && type != XFT_IMAGE &&
+           type != XFT_CLI_ASSEMBLY;
+}
+
+/* The order of XBinary::_getFileTypeListFromSet: Binary, the executables,
+ * the archives; types it does not rank follow in XFileType order. */
+static int type_rank(int type)
+{
+    static const int order[] = {XFT_BINARY,  XFT_COM,     XFT_MSDOS,     XFT_NE,       XFT_LE,     XFT_LX,     XFT_PE32,     XFT_PE64,
+                                XFT_ELF32,   XFT_ELF64,   XFT_MACHO32,   XFT_MACHO64,  XFT_MACHOFAT, XFT_AMIGAHUNK, XFT_ATARIST, XFT_DOS16M,
+                                XFT_DOS4G,   XFT_DEX,     XFT_JAVACLASS, XFT_PYC,      XFT_ARCHIVE, XFT_ZIP,    XFT_RAR,      XFT_JAR,
+                                XFT_APK,     XFT_IPA,     XFT_NPM,       XFT_CFBF,     XFT_ISO9660};
+    for (size_t i = 0; i < sizeof(order) / sizeof(order[0]); ++i)
+        if (order[i] == type) return (int)i;
+    return (int)(sizeof(order) / sizeof(order[0])) + type;
+}
+
+int cxvolkolak_file_types(const char *input, void (*fn)(void *context, int id, const char *name), void *context)
+{
+    type_list list = {{0}, 0};
+    if (!input || !*input || !die_engine_detect_file_types(input, collect_type, &list) || !list.count) return -1;
+    int has_apk = 0, shown[XFT_COUNT], count = 0;
+    for (int i = 0; i < list.count; ++i)
+        if (list.types[i] == XFT_APK) has_apk = 1;
+    for (int i = 0; i < list.count; ++i) {
+        if (list.types[i] == XFT_JAR && has_apk) continue; /* An APK is listed as ZIP, not JAR. */
+        if (concrete_type(list.types[i])) shown[count++] = list.types[i];
+    }
+    for (int i = 1; i < count; ++i)
+        for (int j = i; j > 0 && type_rank(shown[j - 1]) > type_rank(shown[j]); --j) {
+            int swap = shown[j];
+            shown[j] = shown[j - 1];
+            shown[j - 1] = swap;
+        }
+    for (int i = 0; fn && i < count; ++i) fn(context, shown[i], xft_to_string((XFileType)shown[i]));
+    return count;
+}
+
+static int same_name(const char *a, const char *b)
+{
+    while (*a && *b && tolower((unsigned char)*a) == tolower((unsigned char)*b)) ++a, ++b;
+    return !*a && !*b;
+}
+
+int cxvolkolak_file_type_id(const char *name)
+{
+    if (!name) return -1;
+    if (same_name(name, "Automatic")) return 0;
+    for (int type = XFT_BINARY; type < XFT_COUNT; ++type)
+        if (same_name(name, xft_to_string((XFileType)type))) return type;
+    return -1;
+}
+
+static int compare_names(const void *a, const void *b)
+{
+    return strcmp(*(char *const *)a, *(char *const *)b);
+}
+
+int cxvolkolak_list_scripts(const char *program, const char *scripts, const char *folder, void (*fn)(void *context, const char *script), void *context)
+{
+    if (!folder || !*folder || strchr(folder, '/') || strchr(folder, '\\') || strstr(folder, "..")) return -1;
+    char *root = asset_root(program, scripts, "debugscripts", CXVOLKOLAK_SOURCE_SCRIPTS);
+    char *directory = root ? xx_fs_path_join(root, folder) : NULL;
+    xx_list_t list;
+    int count = -1;
+    if (directory && xx_list_init(&list, sizeof(char *), NULL)) {
+        if (xx_fs_find_files(directory, &list, false)) {
+            size_t n = xx_list_count(&list), kept = 0;
+            char **names = n ? calloc(n, sizeof(char *)) : NULL;
+            for (size_t i = 0; i < n; ++i) {
+                char *path = *(char **)xx_list_at(&list, i);
+                const char *name = path;
+                for (const char *p = path; *p; ++p)
+                    if (*p == '/' || *p == '\\') name = p + 1;
+                size_t length = strlen(name);
+                if (names && length > 3 && strcmp(name + length - 3, ".ds") == 0) {
+                    size_t size = strlen(folder) + length + 2;
+                    if ((names[kept] = malloc(size)) != NULL) snprintf(names[kept++], size, "%s/%s", folder, name);
+                }
+                xx_mem_free(path);
+            }
+            if (kept) qsort(names, kept, sizeof(char *), compare_names);
+            for (size_t i = 0; i < kept; ++i) {
+                if (fn) fn(context, names[i]);
+                free(names[i]);
+            }
+            free(names);
+            count = (int)kept;
+        }
+        xx_list_cleanup(&list);
+    }
+    xx_mem_free(directory);
+    xx_mem_free(root);
+    return count;
+}
+
+char *cxvolkolak_script_path(const char *program, const char *scripts, const char *script)
+{
+    if (!script || !*script || strstr(script, "..")) return NULL;
+    char *root = asset_root(program, scripts, "debugscripts", CXVOLKOLAK_SOURCE_SCRIPTS);
+    char *path = root ? xx_fs_path_join(root, script) : NULL;
+    char *copy = NULL;
+    if (path && (copy = malloc(strlen(path) + 1)) != NULL) strcpy(copy, path);
+    xx_mem_free(path);
+    xx_mem_free(root);
+    return copy;
+}
+
+int cxvolkolak_describe_script(const char *program, const char *scripts, const char *script, char **description, char **default_options, char *error,
+                               size_t error_capacity)
+{
+    xxdebug_script_info info;
+    char *path = cxvolkolak_script_path(program, scripts, script);
+    *description = *default_options = NULL;
+    if (!path) {
+        if (error && error_capacity) snprintf(error, error_capacity, "invalid script name");
+        return 0;
+    }
+    int ok = xxdebug_script_describe(path, &info, error, error_capacity);
+    free(path);
+    if (!ok) return 0;
+    *description = info.description;
+    *default_options = info.default_options;
+    info.description = info.default_options = NULL;
+    xxdebug_script_info_free(&info);
+    return 1;
+}
+
+/* The last NAME=value in an options string ('OUTFILE="x.bin"; N=1'),
+ * unquoted and malloc'd, or NULL. Quoted values may hold ';'. */
+static char *option_text(const char *options, const char *name)
+{
+    char *result = NULL;
+    size_t length = strlen(name);
+    for (const char *p = options; p && *p;) {
+        while (*p == ' ' || *p == '\t' || *p == ';') ++p;
+        const char *key = p;
+        while (*p && *p != '=' && *p != ';') ++p;
+        const char *key_end = p;
+        while (key_end > key && (key_end[-1] == ' ' || key_end[-1] == '\t')) --key_end;
+        if (*p != '=') continue;
+        ++p;
+        while (*p == ' ' || *p == '\t') ++p;
+        char quote = *p == '"' || *p == '\'' ? *p++ : 0;
+        const char *value = p;
+        while (*p && (quote ? *p != quote : *p != ';')) p += quote && *p == '\\' && p[1] ? 2 : 1;
+        const char *end = p;
+        if (!quote)
+            while (end > value && (end[-1] == ' ' || end[-1] == '\t')) --end;
+        if (quote && *p) ++p;
+        if ((size_t)(key_end - key) == length && strncmp(key, name, length) == 0) {
+            free(result);
+            if ((result = malloc((size_t)(end - value) + 1)) != NULL) {
+                size_t n = 0;
+                for (const char *c = value; c < end; ++c) result[n++] = quote && *c == '\\' && c + 1 < end ? *++c : *c;
+                result[n] = 0;
+            }
+        }
+    }
+    return result;
+}
+
+/* A file name the work directory can hold: no path, not "." or "..". */
+static int plain_file_name(const char *name)
+{
+    return name && *name && !strchr(name, '/') && !strchr(name, '\\') && strcmp(name, ".") != 0 && strcmp(name, "..") != 0;
+}
+
+/* The script's default OUTFILE option ('OUTFILE="unpacked.macho"; ...'),
+ * malloc'd, or NULL. */
+static char *script_outfile(const cxvolkolak_request *request, const char *script)
+{
+    char *path = cxvolkolak_script_path(request->program, request->scripts, script), *result = NULL;
+    xxdebug_script_info info;
+    if (path && xxdebug_script_describe(path, &info, NULL, 0)) {
+        result = option_text(info.default_options, "OUTFILE");
+        xxdebug_script_info_free(&info);
+    }
+    free(path);
+    return result;
 }
 
 static xxdebugscript_format guest_format(XFileType type, const unsigned char *header)
@@ -235,6 +525,32 @@ static char *output_root(const cxvolkolak_request *request)
     return work;
 }
 
+/* Create this run's new output directory. Each unpack needs a directory that
+ * doesn't exist yet, so earlier results are never mixed in or overwritten.
+ * On failure, say why and return NULL: the caller then doesn't list a
+ * directory it didn't create. */
+static char *make_output_root(const cxvolkolak_request *request, cxvolkolak_report report, void *context)
+{
+    char *work = output_root(request);
+    if (!work) {
+        emit(report, context, "Cannot create a new output directory: the path is unavailable");
+        return NULL;
+    }
+    if (xx_fs_make_dir(work)) return work;
+    if (xx_fs_is_dir(work)) {
+        emit(report, context, "Cannot create a new output directory: %s already exists", work);
+        emit(report, context, "Choose another output directory, or move or delete the existing one");
+    } else if (xx_fs_exists(work)) {
+        emit(report, context, "Cannot create a new output directory: %s already exists and is not a directory", work);
+        emit(report, context, "Choose another output directory");
+    } else {
+        emit(report, context, "Cannot create a new output directory: %s", work);
+        emit(report, context, "Check that its parent directory exists and can be written to");
+    }
+    xx_mem_free(work);
+    return NULL;
+}
+
 static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_route *route,
                   xxdebugscript_format format, char *unpacked, size_t unpacked_capacity,
                   cxvolkolak_report report, void *context)
@@ -244,6 +560,7 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
     char *work = NULL, *destination = NULL, *options = NULL, *carrier = NULL, *script_directory = NULL;
     xxdebug_script *runner = NULL;
     xxdebug *debugger = NULL;
+    emulation_progress emulation = {NULL, -1};
     char *scripts = asset_root(request->program, request->scripts, "debugscripts", CXVOLKOLAK_SOURCE_SCRIPTS);
     char *script = xx_fs_path_join(scripts, route->script);
     if (!script || !xx_fs_is_file(script)) {
@@ -274,11 +591,12 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
         goto done;
     }
 
-    work = output_root(request);
-    if (!work || !xx_fs_make_dir(work)) {
-        emit(report, context, "Cannot create a new output directory: %s", work ? work : "(unavailable)");
+    if (xx_pd_is_stopped(request->progress)) {
+        status = cancelled(request, NULL, report, context);
         goto done;
     }
+    work = make_output_root(request, report, context);
+    if (!work) goto done;
 
     const char *target = request->input;
     const char *output_option = NULL;
@@ -332,8 +650,18 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
         goto done;
     }
     xxdebug_script_set_launch(runner, format, XXDEBUGSCRIPT_LAUNCH_CAPTURE_OUTPUT, argc, args, work);
+    if (request->progress) {
+        emulation.progress = request->progress;
+        emulation.level = xx_pd_enter_level(request->progress, 0, "Emulating");
+        /* The --debug-emul (xxdebug) target cannot poll yet: no cancel there. */
+        (void)xxdebug_script_set_poll(runner, emulation_poll, &emulation);
+    }
     if (!xxdebug_script_set_options(runner, options, &error) ||
         !xxdebug_script_run_file(runner, script, &error)) {
+        if ((error && strcmp(error, XXDEBUGSCRIPT_CANCELLED) == 0) || xx_pd_is_stopped(request->progress)) {
+            status = cancelled(request, work, report, context);
+            goto done;
+        }
         emit(report, context, "Unpack failed: %s", error ? error : "script error");
         goto done;
     }
@@ -345,8 +673,11 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
     }
     emit(report, context, "Unpacked to %s", destination ? destination : script_directory ? script_directory : work);
     if (unpacked && unpacked_capacity && destination) snprintf(unpacked, unpacked_capacity, "%s", destination);
+    if (request->result_output && request->result_output_capacity)
+        snprintf(request->result_output, request->result_output_capacity, "%s", destination ? destination : script_directory ? script_directory : work);
     status = 0;
 done:
+    if (emulation.level >= 0) xx_pd_leave_level(emulation.progress, emulation.level);
     if (runner) xxdebug_script_free(runner);
     if (debugger) xxdebug_destroy(debugger);
     if (carrier) xx_fs_remove_tree(carrier);
@@ -563,9 +894,11 @@ static void slice_report(void *context, const char *line)
 }
 
 static int run_input(const cxvolkolak_request *request, DBase *database, xx_io_device *device, int allow_fat,
-                     char *unpacked, size_t unpacked_capacity, cxvolkolak_report report, void *context);
+                     int overall, char *unpacked, size_t unpacked_capacity, cxvolkolak_report report, void *context);
 
-static int run_fat(const cxvolkolak_request *request, DBase *database, cxvolkolak_report report, void *context)
+/* overall: the progress level for the steps (-1 for none): the table, one
+ * step per slice, then the rebuild. */
+static int run_fat(const cxvolkolak_request *request, DBase *database, int overall, cxvolkolak_report report, void *context)
 {
     fat_slice slices[FAT_MAX_SLICES];
     char *sources[FAT_MAX_SLICES] = {0};
@@ -578,16 +911,20 @@ static int run_fat(const cxvolkolak_request *request, DBase *database, cxvolkola
         goto done;
     }
     emit(report, context, "Universal binary: %u architecture%s", (unsigned)count, count == 1 ? "" : "s");
+    if (request->progress && overall >= 0) request->progress->records[overall].total = (uint64_t)count + 2u;
+    progress_text(request->progress, overall, 1, "Universal binary: %u slices", (unsigned)count);
     if (request->unpack) {
-        work = output_root(request);
-        if (!work || !xx_fs_make_dir(work)) {
-            emit(report, context, "Cannot create a new output directory: %s", work ? work : "(unavailable)");
-            goto done;
-        }
+        work = make_output_root(request, report, context);
+        if (!work) goto done;
     }
     for (uint32_t i = 0; i < count; ++i) {
         const fat_slice *s = &slices[i];
         slice_context prefixed = {report, context, s->label};
+        if (xx_pd_is_stopped(request->progress)) {
+            status = cancelled(request, work, report, context);
+            goto done;
+        }
+        progress_text(request->progress, overall, 1u + i, "Slice %s (%u of %u)", s->label, (unsigned)i + 1u, (unsigned)count);
         emit(report, context, "Slice %u/%u: %s (offset %llu, size %llu)", (unsigned)i + 1u, (unsigned)count, s->label,
              (unsigned long long)s->offset, (unsigned long long)s->size);
         if (!request->unpack) {
@@ -598,8 +935,13 @@ static int run_fat(const cxvolkolak_request *request, DBase *database, cxvolkola
                 continue;
             }
             cxvolkolak_request slice_request = *request;
-            (void)run_input(&slice_request, database, sub, 0, NULL, 0, slice_report, &prefixed);
+            slice_request.slice = s->label;
+            int scan_status = run_input(&slice_request, database, sub, 0, -1, NULL, 0, slice_report, &prefixed);
             xx_io_close(sub);
+            if (scan_status == CXVOLKOLAK_STATUS_CANCELLED) {
+                status = cancelled(request, work, report, context);
+                goto done;
+            }
             continue;
         }
         char name[48];
@@ -615,10 +957,17 @@ static int run_fat(const cxvolkolak_request *request, DBase *database, cxvolkola
             break;
         }
         cxvolkolak_request slice_request = *request;
+        slice_request.slice = s->label;
+        slice_request.file_type = 0; /* The file type chosen applies to the universal binary; DIE detects each slice. */
         slice_request.input = slice_path;
         slice_request.output_dir = NULL;
         char result[4096] = "";
-        int slice_status = run_input(&slice_request, database, NULL, 0, result, sizeof(result), slice_report, &prefixed);
+        int slice_status = run_input(&slice_request, database, NULL, 0, -1, result, sizeof(result), slice_report, &prefixed);
+        if (slice_status == CXVOLKOLAK_STATUS_CANCELLED) {
+            xx_mem_free(slice_path);
+            status = cancelled(request, work, report, context);
+            goto done;
+        }
         if (slice_status == 0 && result[0]) {
             size_t length = strlen(result) + 1u;
             sources[i] = xx_mem_alloc(length);
@@ -647,6 +996,11 @@ static int run_fat(const cxvolkolak_request *request, DBase *database, cxvolkola
         status = 3;
         goto done;
     }
+    if (xx_pd_is_stopped(request->progress)) {
+        status = cancelled(request, work, report, context);
+        goto done;
+    }
+    progress_text(request->progress, overall, (uint64_t)count + 1u, "Rebuilding the universal binary");
     destination = xx_fs_path_join(work, "unpacked.macho");
     if (!destination || !fat_rebuild(input, slices, count, wide, little, sources, destination)) {
         emit(report, context, "Cannot rebuild the universal binary");
@@ -654,6 +1008,8 @@ static int run_fat(const cxvolkolak_request *request, DBase *database, cxvolkola
     }
     emit(report, context, "Rebuilt universal binary with %d unpacked slice%s", unpacked_count, unpacked_count == 1 ? "" : "s");
     emit(report, context, "Unpacked to %s", destination);
+    if (request->result_output && request->result_output_capacity) snprintf(request->result_output, request->result_output_capacity, "%s", destination);
+    progress_text(request->progress, overall, (uint64_t)count + 2u, "Done");
     status = 0;
 done:
     if (status && work && xx_fs_is_dir(work)) emit(report, context, "Output directory: %s", work);
@@ -667,19 +1023,43 @@ done:
 /* Scan request->input (or device, for an in-place slice) and run the
  * matching script. device is only used for scans, never for unpacking. */
 static int run_input(const cxvolkolak_request *request, DBase *database, xx_io_device *device, int allow_fat,
-                     char *unpacked, size_t unpacked_capacity, cxvolkolak_report report, void *context)
+                     int overall, char *unpacked, size_t unpacked_capacity, cxvolkolak_report report, void *context)
 {
     xx_scan_options options;
     xx_scan_result result = {0};
+    xxdebugscript_die_route chosen = {0};
+    char *chosen_outfile = NULL;
     xx_scan_options_init(&options);
-    options.use_custom_database = false;
+    options.use_custom_database = request->custom_database != 0;
+    if (request->use_scan_flags) {
+        options.deep_scan = (request->scan_flags & CXVOLKOLAK_SCAN_DEEP) != 0;
+        options.heuristic_scan = (request->scan_flags & CXVOLKOLAK_SCAN_HEURISTIC) != 0;
+        options.verbose = (request->scan_flags & CXVOLKOLAK_SCAN_VERBOSE) != 0;
+        options.aggressive_scan = (request->scan_flags & CXVOLKOLAK_SCAN_AGGRESSIVE) != 0;
+        options.hide_unknown = (request->scan_flags & CXVOLKOLAK_SCAN_HIDE_UNKNOWN) != 0;
+        options.format_result = (request->scan_flags & CXVOLKOLAK_SCAN_FORMAT) != 0;
+    }
     int status = 1;
+    if (xx_pd_is_stopped(request->progress)) {
+        status = cancelled(request, NULL, report, context);
+        goto done;
+    }
+    /* XFT_UNKNOWN keeps automatic detection; the progress object lets the
+     * scan report its levels and stop early. A slice is scanned in place,
+     * where DiE takes no progress object: check before and after instead. */
     int scanned = device ? die_engine_scan_device(device, database, &options, &result)
-                         : die_engine_scan_file(request->input, database, &options, &result);
+                         : die_engine_scan_file_type_pd(request->input, database, &options,
+                                                        request->file_type > XFT_UNKNOWN && request->file_type < XFT_COUNT ? (XFileType)request->file_type : XFT_UNKNOWN,
+                                                        &result, request->progress);
+    if (xx_pd_is_stopped(request->progress)) {
+        status = cancelled(request, NULL, report, context);
+        goto done;
+    }
     if (!scanned) {
         emit(report, context, "DIE could not scan %s", request->input);
         goto done;
     }
+    if (request->scanned) request->scanned(request->scanned_context, request->slice, &result);
     XFileType type = die_engine_result_file_type(&result);
     const char *format = xft_to_string(type);
     emit(report, context, "%s", format);
@@ -695,6 +1075,7 @@ static int run_input(const cxvolkolak_request *request, DBase *database, xx_io_d
     }
     xxdebugscript_die_variant variant = elf_variant(request->input, header);
     const xxdebugscript_die_route *route = NULL;
+    const xx_scan_record *route_hit = NULL;
     const char *required_companion = NULL;
     int ambiguous = 0;
     for (int i = 0; i < result.nCount; ++i) {
@@ -717,11 +1098,13 @@ static int run_input(const cxvolkolak_request *request, DBase *database, xx_io_d
         if (route && candidate->priority != route->priority) {
             if (candidate->priority > route->priority) {
                 route = candidate;
+                route_hit = hit;
                 ambiguous = 0;
             }
         } else if (route && !candidate->output_name && !candidate->output_directory &&
                    (route->output_name || route->output_directory)) {
             route = candidate;
+            route_hit = hit;
             ambiguous = 0;
         } else if (route && !route->output_name && !route->output_directory &&
                    (candidate->output_name || candidate->output_directory)) {
@@ -730,10 +1113,40 @@ static int run_input(const cxvolkolak_request *request, DBase *database, xx_io_d
                    (!!(route->output_name || route->output_directory) ==
                     !!(candidate->output_name || candidate->output_directory))) {
             ambiguous = 1;
-        } else if (!route) route = candidate;
+        } else if (!route) {
+            route = candidate;
+            route_hit = hit;
+        }
     }
-    if (allow_fat && type == XFT_MACHOFAT && !route && !ambiguous) {
-        status = run_fat(request, database, report, context);
+    /* A chosen script replaces DIE's choice; a universal binary still splits
+     * into slices first, and each slice uses it. */
+    if (request->script && *request->script && !(allow_fat && type == XFT_MACHOFAT)) {
+        if (route && strcmp(route->script, request->script) == 0) chosen = *route;
+        else {
+            chosen.script = request->script;
+            chosen_outfile = script_outfile(request, request->script);
+            chosen.output_name = chosen_outfile;
+        }
+        route = &chosen;
+        ambiguous = 0;
+        emit(report, context, "Chosen script: %s", request->script);
+    }
+    /* An OUTFILE among the script options names the output file too, for a
+     * route that writes one file into the work directory. */
+    if (route && route->output_name && !route->output_directory && request->script_options) {
+        char *outfile = option_text(request->script_options, "OUTFILE");
+        if (plain_file_name(outfile)) {
+            if (route != &chosen) chosen = *route;
+            free(chosen_outfile);
+            chosen_outfile = outfile;
+            outfile = NULL;
+            chosen.output_name = chosen_outfile;
+            route = &chosen;
+        }
+        free(outfile);
+    }
+    if (allow_fat && type == XFT_MACHOFAT && (!route || (request->script && *request->script)) && !ambiguous) {
+        status = run_fat(request, database, overall, report, context);
         goto done;
     }
     if (required_companion) {
@@ -749,10 +1162,30 @@ static int run_input(const cxvolkolak_request *request, DBase *database, xx_io_d
         status = request->unpack ? 3 : 0;
     } else {
         emit(report, context, "Script: %s", route->script);
-        status = request->unpack ? unpack(request, route, guest_format(type, header), unpacked, unpacked_capacity,
-                                          report, context) : 0;
+        if (request->unpack) {
+            progress_text(request->progress, overall, 1, "Unpacking %s", base_name(request->input));
+            status = unpack(request, route, guest_format(type, header), unpacked, unpacked_capacity, report, context);
+            if (status == CXVOLKOLAK_STATUS_OK) {
+                progress_text(request->progress, overall, 2, "Done");
+                if (request->result_script && request->result_script_capacity)
+                    snprintf(request->result_script, request->result_script_capacity, "%s", route->script);
+                if (request->result_detection && request->result_detection_capacity && route_hit) {
+                    const char *version = route_hit->version && *route_hit->version ? route_hit->version : NULL;
+                    const char *info = route_hit->info && *route_hit->info ? route_hit->info : NULL;
+                    char type_name[64];
+                    /* "packer" -> "Packer", as the result tree shows it. */
+                    snprintf(type_name, sizeof(type_name), "%s", route_hit->type);
+                    if (type_name[0] >= 'a' && type_name[0] <= 'z') type_name[0] = (char)(type_name[0] - 'a' + 'A');
+                    snprintf(request->result_detection, request->result_detection_capacity, "%s: %s%s%s%s%s%s%s", type_name, route_hit->name,
+                             version ? " (" : "", version ? version : "", version ? ")" : "", info ? " [" : "", info ? info : "", info ? "]" : "");
+                }
+            }
+        } else {
+            status = 0;
+        }
     }
 done:
+    free(chosen_outfile);
     xx_scan_result_free(&result);
     xx_scan_options_free(&options);
     return status;
@@ -770,9 +1203,16 @@ int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, 
     int status = 1;
     if (!database_path || !db_load(&database, database_path, DB_MAIN)) {
         emit(report, context, "Cannot load the DIE database: %s", database_path ? database_path : "(unavailable)");
+    } else if (request->custom_database && !load_custom_database(&database, database_path, report, context)) {
+        status = 1;
     } else {
         db_sort(&database);
-        status = run_input(request, &database, NULL, 1, NULL, 0, report, context);
+        /* Overall steps for a thin file: scan, unpack; run_fat resets them. */
+        char text[64];
+        snprintf(text, sizeof(text), "Scanning %s", base_name(request->input));
+        int overall = xx_pd_enter_level(request->progress, 2, text);
+        status = run_input(request, &database, NULL, 1, overall, NULL, 0, report, context);
+        if (overall >= 0) xx_pd_leave_level(request->progress, overall);
     }
     db_free(&database);
     xx_mem_free(database_path);
