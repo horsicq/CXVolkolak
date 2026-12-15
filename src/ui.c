@@ -142,6 +142,11 @@ typedef struct volkolak_ui {
     int smoke_advanced;
     char smoke_scripts[2048], smoke_chosen[256], smoke_description[512], smoke_settings[2048], smoke_changed[512], smoke_request_script[256], smoke_defaulted[512];
     const char *smoke_input, *smoke_output, *smoke_report;
+    /* A scenario from CXVOLKOLAK_UI_SMOKE_SCENARIOS (private tests): its
+     * action name and arguments, and its own state. */
+    int smoke_scenario, smoke_argc;
+    char **smoke_argv;
+    void *smoke_scenario_state;
 #endif
 } volkolak_ui;
 
@@ -603,6 +608,19 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     return xxwidgets_widget_set_text(ui->status, "Options saved for this session.");
 }
 
+/* Another input file: the last file's results (tree, file information,
+ * Log) no longer apply, as in Detect It Easy when it opens a file. */
+static void forget_results(volkolak_ui *ui)
+{
+    if (ui->worker || (!ui->tree_count && !ui->report_size)) return;
+    clear_tree(ui);
+    ui->report_size = 0;
+    ui->report[0] = 0;
+    (void)xxwidgets_scan_panel_clear(ui->panel);
+    (void)xxwidgets_widget_set_enabled(ui->log, 0);
+    (void)xxwidgets_widget_set_text(ui->status, "Ready.");
+}
+
 static void free_scripts(volkolak_ui *ui)
 {
     for (size_t i = 0; i < ui->script_count; ++i) free(ui->scripts[i]);
@@ -822,7 +840,10 @@ static xxwidgets_status update_job(volkolak_ui *ui)
         xxwidgets_status result = xxwidgets_file_dialog(ui->window, output ? XXWIDGETS_FILE_DIALOG_FOLDER : XXWIDGETS_FILE_DIALOG_OPEN,
                                                        output ? "Choose the output directory" : "Open executable", current, &path, &accepted);
         if (result == XXWIDGETS_OK && accepted) result = xxwidgets_widget_set_text(target, path);
-        if (result == XXWIDGETS_OK && accepted && !output) ui->scripts_stale = ui->types_stale = 1;
+        if (result == XXWIDGETS_OK && accepted && !output) {
+            ui->scripts_stale = ui->types_stale = 1;
+            forget_results(ui);
+        }
         free(path);
         return result;
     }
@@ -861,6 +882,7 @@ static xxwidgets_status update_job(volkolak_ui *ui)
         /* The chosen script, with Options > Unpack's options first and the
          * panel's changed settings after them (later ones win). */
         int chosen = xxwidgets_script_panel_get_script(ui->script_panel);
+        if (!ui->script_count) return xxwidgets_widget_set_text(ui->status, "No unpack scripts for this file's format.");
         if (chosen < 0 || (size_t)chosen >= ui->script_count) return xxwidgets_widget_set_text(ui->status, "Choose a script.");
         ui->request.script = ui->scripts[chosen];
         if (xxwidgets_script_panel_get_options(ui->script_panel, 0, ui->advanced_options, sizeof(ui->advanced_options), NULL) != XXWIDGETS_OK)
@@ -970,6 +992,7 @@ static void event_handler(xxwidgets_app *app, const xxwidgets_event *event, void
     if (event->widget == ui->input && event->type == XXWIDGETS_EVENT_CHANGE) {
         ui->scripts_stale = 1;
         ui->types_stale = 1;
+        forget_results(ui);
     }
     /* Choosing a file type scans the file again as that type, as in DIE. */
     if (event->type == XXWIDGETS_EVENT_SELECT && event->widget == type_combo(ui) && ui->type_count) {
@@ -1090,10 +1113,30 @@ static xxwidgets_status smoke_finish(volkolak_ui *ui, const char *outcome)
     return XXWIDGETS_OK;
 }
 
+/* More scenarios, from the private tests (CMakeLists.txt): the file defines
+ * smoke_scenario_known (the action names it runs) and smoke_scenario_step
+ * (one step per main-loop poll; it writes its own report and quits). */
+#ifdef CXVOLKOLAK_UI_SMOKE_SCENARIOS
+#include CXVOLKOLAK_UI_SMOKE_SCENARIOS
+#else
+static int smoke_scenario_known(const char *action)
+{
+    (void)action;
+    return 0;
+}
+
+static xxwidgets_status smoke_scenario_step(volkolak_ui *ui)
+{
+    (void)ui;
+    return XXWIDGETS_OK;
+}
+#endif
+
 static xxwidgets_status smoke_step(volkolak_ui *ui)
 {
     xxwidgets_status result;
     ++ui->smoke_main_polls;
+    if (ui->smoke_scenario) return smoke_scenario_step(ui);
     if (++ui->smoke_polls > SMOKE_TIMEOUT_POLLS) return smoke_finish(ui, "timeout");
     switch (ui->smoke_state) {
     case 0: /* Let the window appear before touching it. */
@@ -1297,8 +1340,10 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
 {
     const char *program = backend == XXWIDGETS_BACKEND_TUI ? "CXVolkolakTUI" : "CXVolkolakGUI";
 #ifdef CXVOLKOLAK_UI_SMOKE
-    if ((argc != 5 && argc != 6) || (strcmp(argv[1], "scan") != 0 && strcmp(argv[1], "unpack") != 0 && strcmp(argv[1], "unpack-cancel") != 0 &&
-                                     strcmp(argv[1], "about") != 0 && strcmp(argv[1], "advanced") != 0 && strcmp(argv[1], "filetype") != 0)) {
+    int scenario = argc >= 2 && smoke_scenario_known(argv[1]);
+    if (!scenario &&
+        ((argc != 5 && argc != 6) || (strcmp(argv[1], "scan") != 0 && strcmp(argv[1], "unpack") != 0 && strcmp(argv[1], "unpack-cancel") != 0 &&
+                                      strcmp(argv[1], "about") != 0 && strcmp(argv[1], "advanced") != 0 && strcmp(argv[1], "filetype") != 0))) {
         fprintf(stderr, "Usage: %s scan|unpack|unpack-cancel|about|advanced|filetype INPUT OUTPUT_DIR REPORT [FLAGS]\n", argv[0]);
         return 2;
     }
@@ -1333,15 +1378,18 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     ui.types_stale = 1;
     ui.request.program = argv[0];
 #ifdef CXVOLKOLAK_UI_SMOKE
+    ui.smoke_scenario = scenario;
+    ui.smoke_argc = argc;
+    ui.smoke_argv = argv;
     ui.smoke_cancel = strcmp(argv[1], "unpack-cancel") == 0;
     ui.smoke_advanced = strcmp(argv[1], "advanced") == 0;
     ui.smoke_filetype = strcmp(argv[1], "filetype") == 0;
     ui.smoke_action = strcmp(argv[1], "scan") == 0 || ui.smoke_filetype ? ACTION_SCAN : strcmp(argv[1], "about") == 0 ? ACTION_ABOUT : ACTION_UNPACK;
     ui.smoke_flags_set = argc == 6;
     ui.smoke_flags = argc == 6 ? (unsigned int)strtoul(argv[5], NULL, 0) : 0;
-    ui.smoke_input = argv[2];
-    ui.smoke_output = argv[3];
-    ui.smoke_report = argv[4];
+    ui.smoke_input = argc > 2 ? argv[2] : "";
+    ui.smoke_output = argc > 3 ? argv[3] : "";
+    ui.smoke_report = argc > 4 ? argv[4] : "";
 #endif
     ui.mutex = xx_mutex_create();
     if (!ui.mutex) return 1;

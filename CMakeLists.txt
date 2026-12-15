@@ -354,6 +354,13 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
             # needs a desktop session. Not installed.
             add_executable(CXVolkolakGUISmoke WIN32 MACOSX_BUNDLE src/gui.c src/ui.c src/ui.h ${_cxv_about_sources})
             target_compile_definitions(CXVolkolakGUISmoke PRIVATE CXVOLKOLAK_UI_SMOKE)
+            # More GUI scenarios, kept with the private tests: ui.c includes
+            # the file into the smoke driver when it is there.
+            set(_cxv_gui_scenarios "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/gui_smoke_scenarios.c")
+            if(EXISTS "${_cxv_gui_scenarios}")
+                target_compile_definitions(CXVolkolakGUISmoke PRIVATE "CXVOLKOLAK_UI_SMOKE_SCENARIOS=\"${_cxv_gui_scenarios}\"")
+                set_property(SOURCE src/ui.c TARGET_DIRECTORY CXVolkolakGUISmoke APPEND PROPERTY OBJECT_DEPENDS "${_cxv_gui_scenarios}")
+            endif()
             target_link_libraries(CXVolkolakGUISmoke PRIVATE cxvolkolak_core xxwidgets::xxwidgets)
             if(WIN32)
                 target_link_libraries(CXVolkolakGUISmoke PRIVATE shell32)
@@ -386,14 +393,35 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
                 -P "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_gui_scan_view.cmake")
             set_tests_properties(CXVolkolak.PrivateGUIScanView PROPERTIES
                 LABELS "private;gui" TIMEOUT 600 RUN_SERIAL TRUE)
+            # One test per scenario in gui_smoke_scenarios.c, each with its own
+            # script: layout, error paths, shortcuts and busy guards, the
+            # Options dialog, the Log and report windows.
+            foreach(_cxv_gui_case layout errors keys options log)
+                set(_cxv_gui_script "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_gui_${_cxv_gui_case}.cmake")
+                if(EXISTS "${_cxv_gui_scenarios}" AND EXISTS "${_cxv_gui_script}")
+                    string(SUBSTRING "${_cxv_gui_case}" 0 1 _cxv_first)
+                    string(SUBSTRING "${_cxv_gui_case}" 1 -1 _cxv_rest)
+                    string(TOUPPER "${_cxv_first}" _cxv_first)
+                    add_test(NAME CXVolkolak.PrivateGUI${_cxv_first}${_cxv_rest} COMMAND "${CMAKE_COMMAND}"
+                        "-DPROGRAM=$<TARGET_FILE:CXVolkolakGUISmoke>"
+                        "-DFIXTURES=${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/macho"
+                        "-DWORK_ROOT=${CMAKE_CURRENT_BINARY_DIR}"
+                        -P "${_cxv_gui_script}")
+                    set_tests_properties(CXVolkolak.PrivateGUI${_cxv_first}${_cxv_rest} PROPERTIES
+                        LABELS "private;gui" TIMEOUT 600 RUN_SERIAL TRUE)
+                endif()
+            endforeach()
             # Private demo of the xxwidgets modal progress dialog (not installed):
             # CXVolkolakProgressDemo [--tui] [--auto] [--cancel-after MS] [FILE].
-            add_executable(CXVolkolakProgressDemo MACOSX_BUNDLE private_tests/xxwidgets_progress_demo.c)
-            target_link_libraries(CXVolkolakProgressDemo PRIVATE cxvolkolak_core xxwidgets::xxwidgets)
-            set_target_properties(CXVolkolakProgressDemo PROPERTIES
-                MACOSX_BUNDLE_BUNDLE_NAME "CXVolkolakProgressDemo"
-                MACOSX_BUNDLE_GUI_IDENTIFIER "org.horsicq.CXVolkolak.ProgressDemo")
-            cxvolkolak_configure(CXVolkolakProgressDemo)
+            # The demo's source is private; without it there is no demo.
+            if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/xxwidgets_progress_demo.c")
+                add_executable(CXVolkolakProgressDemo MACOSX_BUNDLE private_tests/xxwidgets_progress_demo.c)
+                target_link_libraries(CXVolkolakProgressDemo PRIVATE cxvolkolak_core xxwidgets::xxwidgets)
+                set_target_properties(CXVolkolakProgressDemo PROPERTIES
+                    MACOSX_BUNDLE_BUNDLE_NAME "CXVolkolakProgressDemo"
+                    MACOSX_BUNDLE_GUI_IDENTIFIER "org.horsicq.CXVolkolak.ProgressDemo")
+                cxvolkolak_configure(CXVolkolakProgressDemo)
+            endif()
         endif()
     endif()
 endif()

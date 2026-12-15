@@ -246,6 +246,17 @@ Two more private GUI tests use the same driver:
   (Binary, Mach-O64 or Mach-O FAT) with DIE's choice selected, choose Binary,
   and check that the second scan used it.
 
+More GUI scenarios live in `private_tests/gui_smoke_scenarios.c`. When that
+file exists, CMake compiles it into `CXVolkolakGUISmoke`
+(`CXVOLKOLAK_UI_SMOKE_SCENARIOS`) and adds a test for each
+`private_tests/private_gui_<scenario>.cmake` it finds:
+`CXVolkolak.PrivateGUILayout`, `PrivateGUIErrors`, `PrivateGUIKeys`,
+`PrivateGUIOptions` and `PrivateGUILog`. They press the real controls with
+xxwidgets' inspection API (`xxwidgets_widget_click`, `xxwidgets_widget_select`,
+`xxwidgets_widget_child`) and drive the modal dialogs through
+`xxwidgets_app_set_modal_poll`. Without the file the smoke build has only the
+actions above.
+
 The private build also has `CXVolkolakProgressDemo`
 (`private_tests/xxwidgets_progress_demo.c`), a small demo of the xxwidgets
 modal progress dialog. It shows the pattern the Unpack button uses: a worker
