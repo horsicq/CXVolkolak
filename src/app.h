@@ -102,6 +102,11 @@ int cxvolkolak_describe_script(const char *program, const char *scripts, const c
 
 /* The full path of a script ("MACH/x.ds"); free() it. NULL on failure. */
 char *cxvolkolak_script_path(const char *program, const char *scripts, const char *script);
+/* The folder of the interface translations (cxvolkolak_<code>.po): the
+ * installed share/CXVolkolak/translations beside the program, else the
+ * source tree's translations/. The caller frees it with xx_mem_free; NULL
+ * when there is no such folder. */
+char *cxvolkolak_translations_dir(const char *program);
 
 int cxvolkolak_run(const cxvolkolak_request *request, cxvolkolak_report report, void *context);
 

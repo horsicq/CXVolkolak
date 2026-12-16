@@ -1,0 +1,2423 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CXVolkolak\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/ui.c:205
+msgid "Required companion file check failed."
+msgstr ""
+
+#: src/ui.c:321
+msgid "Unpack cancelled."
+msgstr ""
+
+#: src/ui.c:321
+msgid "Scan cancelled."
+msgstr ""
+
+#: src/ui.c:322
+msgid "See the result for details."
+msgstr ""
+
+#: src/ui.c:323
+msgid "Unpack complete."
+msgstr ""
+
+#: src/ui.c:323
+msgid "Scan complete."
+msgstr ""
+
+#: src/ui.c:440
+#, c-format
+msgid "%s → %s (%.1f× larger)"
+msgstr ""
+
+#: src/ui.c:441
+#, c-format
+msgid "%s → %s (%.1f%% smaller)"
+msgstr ""
+
+#: src/ui.c:444
+#, c-format
+msgid "%s → a directory"
+msgstr ""
+
+#: src/ui.c:449
+#, c-format
+msgid "%.1f s"
+msgstr ""
+
+#: src/ui.c:450
+msgid "unknown script"
+msgstr ""
+
+#: src/ui.c:451
+msgid "xxdebug emulator adapter"
+msgstr ""
+
+#: src/ui.c:451
+msgid "xxemul emulator"
+msgstr ""
+
+#: src/ui.c:452
+#, c-format
+msgid "%s has been unpacked"
+msgstr ""
+
+#: src/ui.c:455
+msgid "File"
+msgstr ""
+
+#: src/ui.c:456
+msgid "Size"
+msgstr ""
+
+#: src/ui.c:457
+msgid "Detected"
+msgstr ""
+
+#: src/ui.c:458
+msgid "Unpacker used"
+msgstr ""
+
+#: src/ui.c:459
+msgid "Format"
+msgstr ""
+
+#: src/ui.c:460
+msgid "Relocs"
+msgstr ""
+
+#: src/ui.c:461
+msgid "Time"
+msgstr ""
+
+#: src/ui.c:462
+msgid "Output"
+msgstr ""
+
+#: src/ui.c:467
+msgid "Unpack complete"
+msgstr ""
+
+#: src/ui.c:467
+msgid "OK"
+msgstr ""
+
+#: src/ui.c:482
+#, c-format
+msgid "Unpacking %s"
+msgstr ""
+
+#: src/ui.c:534
+msgid "About CXVolkolak"
+msgstr ""
+
+#: src/ui.c:539
+msgid "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script unpacks it in the xxemul emulator."
+msgstr ""
+
+#: src/ui.c:569
+msgid "native widgets and dialogs"
+msgstr ""
+
+#: src/ui.c:570
+msgid "signature database"
+msgstr ""
+
+#: src/ui.c:615
+msgid "Emulator"
+msgstr ""
+
+#: src/ui.c:616
+msgid "Use the xxdebug emulator adapter (--debug-emul)"
+msgstr ""
+
+#: src/ui.c:617
+msgid "Unpack script"
+msgstr ""
+
+#: src/ui.c:618
+msgid "Script options (NAME=value;NAME=value)"
+msgstr ""
+
+#: src/ui.c:619
+msgid "Script options override the selected script's defaults."
+msgstr ""
+
+#: src/ui.c:812
+msgid "Ready."
+msgstr ""
+
+#: src/ui.c:858
+#, c-format
+msgid "Cannot read the script: %s"
+msgstr ""
+
+#: src/ui.c:858
+msgid "unknown error"
+msgstr ""
+
+#: src/ui.c:864
+msgid "The script's default options cannot be shown."
+msgstr ""
+
+#: src/ui.c:897
+msgid "Advanced: choose the script and its settings, then Unpack."
+msgstr ""
+
+#: src/ui.c:898
+msgid "No unpack scripts for this file's format."
+msgstr ""
+
+#: src/ui.c:898
+msgid "Enter an input file path to list its scripts."
+msgstr ""
+
+#: src/ui.c:987
+msgid "Required companion file check"
+msgstr ""
+
+#: src/ui.c:1022
+msgid "Log"
+msgstr ""
+
+#: src/ui.c:1037
+msgid "Recent files cleared."
+msgstr ""
+
+#: src/ui.c:1049
+msgid "Choose the output directory"
+msgstr ""
+
+#: src/ui.c:1049
+msgid "Open executable"
+msgstr ""
+
+#: src/ui.c:1065
+msgid "A path is too long."
+msgstr ""
+
+#: src/ui.c:1070
+msgid "Enter an input file path."
+msgstr ""
+
+#: src/ui.c:1072
+msgid "Cannot list the file types."
+msgstr ""
+
+#: src/ui.c:1084
+msgid "Cannot read the scan settings."
+msgstr ""
+
+#: src/ui.c:1096
+msgid "Choose a script."
+msgstr ""
+
+#: src/ui.c:1099
+msgid "The script settings are too long."
+msgstr ""
+
+#: src/ui.c:1123
+msgid "Unable to start the operation."
+msgstr ""
+
+#: src/ui.c:1124
+msgid "Scanning and unpacking..."
+msgstr ""
+
+#: src/ui.c:1124
+msgid "Scanning..."
+msgstr ""
+
+#: src/ui.c:1218
+msgid "Enter a value, as in the Default column."
+msgstr ""
+
+#: src/ui.c:1219
+msgid "Setting changed."
+msgstr ""
+
+#: src/ui.c:1648
+msgid "Scan (Ctrl+R)"
+msgstr ""
+
+#: src/ui.c:1651
+msgid "File type"
+msgstr ""
+
+#: src/ui.c:1654
+msgid "Scan as this file type (Automatic: DIE's choice)"
+msgstr ""
+
+#: src/ui.c:1657
+msgid "Unpack"
+msgstr ""
+
+#: src/ui.c:1658
+msgid "Advanced"
+msgstr ""
+
+#: src/ui.c:1659
+msgid "Options"
+msgstr ""
+
+#: src/ui.c:1660
+msgid "About"
+msgstr ""
+
+#: src/ui.c:1661
+msgid "Exit"
+msgstr ""
+
+#: src/ui.c:1676
+msgid "Choose the unpack script and its settings"
+msgstr ""
+
+#: src/ui.c:1679
+msgid "Scan and unpack (Ctrl+U)"
+msgstr ""
+
+#: src/ui.c:1680
+msgid "Options (Ctrl+O)"
+msgstr ""
+
+#: src/ui.c:1681
+msgid "About (F1)"
+msgstr ""
+
+#: src/ui.c:1682
+msgid "Exit (Ctrl+Q)"
+msgstr ""
+
+#: src/ui.c:521
+msgid "Bugreports:"
+msgstr ""
+
+#: src/ui.c:522
+msgid "Website:"
+msgstr ""
+
+#: src/ui.c:523
+msgid "Donate(Paypal):"
+msgstr ""
+
+#: src/ui.c:524
+msgid "Donate(BTC):"
+msgstr ""
+
+#: src/ui.c:525
+msgid "Source code:"
+msgstr ""
+
+#: src/ui.c:628
+msgid "System"
+msgstr ""
+
+#: src/ui.c:640
+msgid "Language"
+msgstr ""
+
+#: src/ui.c:642
+msgid "Language changes apply after restarting."
+msgstr ""
+
+#: src/ui.c:649
+msgid "Scan"
+msgstr ""
+
+#: src/ui.c:651
+msgid "Appearance"
+msgstr ""
+
+#: src/ui.c:652
+msgid "Fonts"
+msgstr ""
+
+#: src/ui.c:673
+msgid "Restart CXVolkolak to use the new language."
+msgstr ""
+
+#: src/ui.c:673
+msgid "Options saved for this session."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+msgid "Type"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+msgid "Name"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+msgid "Offset"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+msgid "Library"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+msgid "Ordinal"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+msgid "Address"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+msgid "Kind"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:44
+msgid "Forwarder"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+msgid "Value"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+msgid "Binding"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:289
+msgid "Dump saved"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:311
+msgid "Dump failed"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
+msgid "Hex view unavailable"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:190
+msgid "No selection"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:411
+msgid "Field"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:412
+msgid "Before"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:413
+msgid "After"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+msgid "Context"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+msgid "Added"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+msgid "Removed"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+msgid "Modified"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+msgid "Kind changed"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+msgid "Access changed"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+msgid "Path"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+msgid "Changes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidget_treediffviewer.c:386
+msgid "Value bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:287
+msgid "Copied"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:287
+msgid "Copy failed"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:302
+msgid "About text"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:508
+msgid "Thanks"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:509
+msgid "Check for updates"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:525
+msgid "Info"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:525
+msgid "Libraries"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:525
+msgid "Social Media"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:574
+msgid "Follow me"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:708
+msgid "Copy all"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_about.c:769
+msgid "Close"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+msgid "Packed Size"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+msgid "Attributes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_combobox.c:448
+msgid "None selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_combobox.c:452
+#, c-format
+msgid "%zu selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+msgid "Enable Explorer context menu"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+msgid "Apply"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:429
+msgid "Version"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+msgid "Relative offset"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+msgid "File offset"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+msgid "Role"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+msgid "Raw"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+msgid "Comment"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+msgid "Entropy"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+msgid "Status"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+msgid "Byte"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+msgid "Count"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:436
+msgid "PID"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+msgid "Data structures"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+msgid "Structure fields"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+msgid "Data structure details"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_database_paths.c:101
+msgid "Browse..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_database_paths.c:105
+msgid "Empty paths use the default signature folders."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_database_paths.c:109
+msgid "Defaults"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_database_paths.c:112
+msgid "Cancel"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_database_paths.c:150
+msgid "Cannot load databases. Check the main folder and try again."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_database_paths.c:155
+msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+msgid "Main database"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+msgid "Custom database"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger.c:107
+msgid "Disassembly"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger.c:108
+msgid "Registers"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger.c:109
+msgid "Hex"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger.c:110
+msgid "Stack"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger.c:115
+msgid "Resize left and right panes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger.c:116
+msgid "Resize upper and lower panes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+msgid "Bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+msgid "Instruction"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:45
+msgid "Register"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:38
+msgid "Demangle"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:39
+msgid "Update database"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:40
+msgid "Shortcuts"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:45
+msgid "File info"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:46
+msgid "Memory map"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:47
+msgid "Disasm"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:49
+msgid "Strings"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:50
+msgid "Signatures"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:51
+msgid "VirusTotal"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:52
+msgid "MIME"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:53
+msgid "Visualization"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:54
+msgid "Search"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:55
+msgid "Hash"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:57
+msgid "Extractor"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:58
+msgid "YARA"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:89
+msgid "Endianness"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:90
+msgid "Mode"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:91
+msgid "Architecture"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:95
+msgid "Directory"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:345
+msgid "Not available in this version"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+msgid "Automatic"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+msgid "Detect It Easy (DiE)"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:108
+msgid "bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:110
+msgid "Linear disassembly"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:110
+msgid "End of file"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:246
+msgid "Choose an instruction mode for this file."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:361
+msgid "Clipboard unavailable"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:366
+msgid "Choose a supported instruction mode."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:367
+msgid "Cannot read/decode that offset; previous page retained."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:195
+msgid "Go"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:196
+msgid "Back"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:197
+msgid "Next"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:198
+msgid "Refresh"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:201
+msgid "Copy row"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm.c:203
+msgid "Select a mode"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:48
+msgid "Arrows"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:49
+msgid "Arrows Selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:50
+msgid "registers"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:51
+msgid "Numbers"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:52
+msgid "instruction"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:53
+msgid "Refs"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:54
+msgid "Currentip"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:55
+msgid "x86 registers General"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:56
+msgid "x86 registers Stack"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:57
+msgid "x86 registers Segment"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:58
+msgid "x86 registers Debug"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:59
+msgid "x86 registers Ip"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:60
+msgid "x86 registers Flags"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:61
+msgid "x86 registers Fpu"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:62
+msgid "x86 registers Xmm"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:63
+msgid "x86 registers Ymm"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:64
+msgid "x86 registers Zmm"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:65
+msgid "x86 instruction Call"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:66
+msgid "x86 instruction Ret"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:67
+msgid "x86 instruction Nop"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:68
+msgid "x86 instruction Push"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:69
+msgid "x86 instruction Pop"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:70
+msgid "x86 instruction Cond Jmp"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:71
+msgid "x86 instruction Jmp"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:72
+msgid "x86 instruction Int3"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:73
+msgid "x86 instruction Syscall"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:74
+msgid "ARM registers General"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:75
+msgid "ARM registers Stack"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:76
+msgid "ARM instruction Branch"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:77
+msgid "ARM instruction Branchlink"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:78
+msgid "ARM instruction Ret"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:79
+msgid "ARM instruction Push"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:80
+msgid "ARM instruction Pop"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disasm_options.c:81
+msgid "ARM instruction Nop"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:268
+msgid "Destination:"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:270
+msgid "Current file:"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:272
+msgid "Files"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:279
+msgid "Writing to disk..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:293
+msgid "undetermined"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:300
+msgid "Files:"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:308
+msgid "Bytes:"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:315
+msgid "Elapsed:"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:321
+msgid "Speed:"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:327
+msgid "Remaining:"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:330
+msgid "Stopping safely..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_disk_write.c:347
+msgid "Stopping..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:402
+msgid "Regions"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:402
+msgid "Whole file"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:373
+msgid "Map"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:378
+msgid "Block"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:379
+msgid "Reload"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:382
+msgid "not packed (0%)"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:383
+msgid "Save"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:384
+msgid "Save diagram"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:387
+msgid "Filter"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:391
+msgid "Grid"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy.c:393
+msgid "Entropy diagram"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_entropy_dialog.c:19
+msgid "Cannot copy"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_exports.c:70
+msgid "No export selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_exports.c:126
+msgid "Select an export"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_exports.c:126
+msgid "No exports match"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_exports.c:382
+msgid "Cannot apply filter (maximum 256 bytes)"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_exports.c:393
+msgid "Cannot copy that many exports"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_exports.c:171
+msgid "Reset"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_exports.c:171
+msgid "Exports"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_exports.c:171
+msgid "Copy visible"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Saving extractor results"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Dumping objects"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:159
+msgid "Scanning extractable objects"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:161
+msgid "Extracting objects"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:278
+msgid "Page"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:306
+msgid "Heuristic"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:330
+msgid "Binary"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:573
+msgid "Extractor types"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:634
+msgid "Dump all extractor objects"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:677
+msgid "Scan complete"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:680
+msgid "Scan cancelled; previous results retained"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:681
+msgid "Cannot scan extractable objects"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:696
+msgid "Cannot read selected object's source bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:712
+msgid "Select an object to dump"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save extractor results"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save object dump"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:730
+msgid "Cannot write extractor output"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:732
+msgid "Output cancelled; completed files may remain"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:733
+msgid "Results saved"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:734
+msgid "Objects dumped"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:752
+msgid "Cannot choose extractor types"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:753
+msgid "Type selection changed; press Scan"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:770
+msgid "Invalid page number"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:774
+msgid "Cannot read extractor results"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+msgid "Region"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+msgid "Method"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:463
+msgid "Dump all"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:467
+msgid "All"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:468
+msgid "Options..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:469
+msgid "Deep scan"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:474
+msgid "Previous"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_extractor.c:478
+msgid "Dump selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_header.c:46
+msgid "File size"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_header.c:47
+msgid "Base address"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_header.c:48
+msgid "Entry point"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_information.c:114
+msgid "Select a structure to inspect its fields"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_information.c:245
+msgid "Cannot copy that much data"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:39
+msgid "File name"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:40
+msgid "Recent files"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:41
+msgid "Open file"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:42
+msgid "Choose folder"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:158
+msgid "That font cannot be used. Pick 4..96 pt or edit above."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:159
+msgid "No font chooser now. Edit the family and size above."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:238
+msgid "Enter a font family and size 4..96; 0 uses the default size."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:374
+msgid "Edit family, size, and style, then select Preview."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+msgid "Controls"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+msgid "Table views"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+msgid "Tree views"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+msgid "Text edits"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:339
+msgid "Bold"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:340
+msgid "Italic"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:341
+msgid "Choose"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:342
+msgid "Default"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_font_options.c:348
+msgid "Preview"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:31
+msgid "Resources"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:41
+msgid "MANIFEST.MF"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:42
+msgid "AndroidManifest.xml"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:45
+msgid "Import"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:46
+msgid "Export"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:47
+msgid "Symbols"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+msgid "MSDOS"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+msgid "NE"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+msgid "LE"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+msgid "DEX"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+msgid "PE"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+msgid "ELF"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+msgid "Mach-O"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:188
+msgid "TUI uses the terminal font; this preference is saved for GUI."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:215
+msgid "Monospace font, automatic size."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:220
+msgid "Font family: up to 127 UTF-8 bytes. Size: 4..96, or 0 for automatic."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:228
+msgid "Edit the font family and point size above; 0 selects automatic size."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:330
+msgid "One of the values is too long. Shorten it and choose OK."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:383
+msgid "No items."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:399
+msgid "Select an item, then choose OK."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:432
+msgid "Select bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:493
+msgid "Select block"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:548
+msgid "Run"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_forms.c:652
+msgid "Arrow keys move; Enter selects; Tab changes focus"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hash.c:162
+msgid "Select a hash"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hash.c:162
+msgid "No hashes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hash.c:55
+msgid "Hashes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hash.c:55
+msgid "Copy selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:385
+msgid "Dump to file"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:386
+msgid "Beginning"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:387
+msgid "End"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:388
+msgid "Selection start"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:389
+msgid "Selection end"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:391
+msgid "Row"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:392
+msgid "Clear"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:394
+msgid "Text"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:395
+msgid "C array"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:397
+msgid "Insert bytes..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:398
+msgid "Delete selected bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:399
+msgid "Undo"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:400
+msgid "Redo"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:401
+msgid "Overwrite bytes..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:402
+msgid "Paste bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:403
+msgid "Cut bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:404
+msgid "Insert pasted bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
+msgid "Go to"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
+msgid "Select"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
+msgid "Copy"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
+msgid "Edit"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
+msgid "Base"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
+msgid "Location"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_columns.c:436
+msgid "Width"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
+msgid "8 bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
+msgid "16 bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
+msgid "24 bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
+msgid "32 bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
+msgid "48 bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
+msgid "64 bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
+msgid "Bytes per row"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
+msgid "Editable"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
+msgid "Bold non-zero"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
+msgid "Hex font"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
+msgid "Point size"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
+msgid "0 = automatic; 4..96 pt"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
+msgid "Show colons in addresses"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview.c:2450
+msgid "Dump selected bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview.c:2453
+msgid "Output file:"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview.c:2457
+msgid "Replace existing file"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:201
+msgid "Read only"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:205
+msgid "Selection"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:206
+msgid "Window"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:208
+msgid "Empty file"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:393
+msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:427
+msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:435
+msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:122
+msgid "Encoding"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:126
+msgid "Copy hex"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:127
+msgid "Copy text"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:128
+msgid "Save selection"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:129
+msgid "Hex bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:130
+msgid "Choose a file"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_imports.c:70
+msgid "No import selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_imports.c:122
+msgid "Select an import"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_imports.c:122
+msgid "No imports match"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_imports.c:389
+msgid "Cannot copy that many imports"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_imports.c:167
+msgid "Imports"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:808
+msgid "Cannot read file data; reload or choose another region."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
+msgid "Save Memory Map"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
+msgid "Dump region"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:874
+msgid "Searching file data..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:409
+msgid "Show all"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:413
+msgid "Readonly"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:421
+msgid "Virtual address"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:425
+msgid "Relative virtual address"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:431
+msgid "No file data at this location"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map.c:435
+msgid "Memory Map"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_memory_map_export.c:472
+msgid "Dump all memory map regions"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+msgid "Buffer size"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+msgid "File buffer size"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+msgid "Use SSE2"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+msgid "Use AVX2"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+msgid "Use SSE4.2"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+msgid "Use AES"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+msgid "Use SHA"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+msgid "Use VPCLMULQDQ"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+msgid "Use Arm NEON"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+msgid "Use Arm CRC32"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+msgid "Use Arm AES/SHA"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+msgid "Use Arm Dot Product"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+msgid "Use Arm PMULL"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+msgid "CPU acceleration"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:188
+msgid "This action is not available here."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:189
+msgid "This action was refused; check the values here."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:190
+msgid "Close the other window first, then try again."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:191
+msgid "This action failed; nothing was changed."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:224
+msgid "Cannot apply these settings."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:523
+msgid "Cannot read the optimization settings."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:562
+msgid "Applies to Hex views opened after OK."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:577
+msgid "Choose font"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:831
+msgid "Cannot change the context menu. Check permissions and the application path."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:879
+msgid "Scan after open"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_options_pages.c:1125
+#, c-format
+msgid "%s: the text is too long."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_process.c:336
+msgid "Working..."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_recent_files.c:184
+msgid "Clear recent files"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_resources.c:76
+msgid "No resource selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_resources.c:124
+msgid "Select a resource"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_resources.c:124
+msgid "No resources match"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_resources.c:417
+msgid "Cannot copy that many resources"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_script_panel.c:45
+msgid "Script"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_script_panel.c:46
+msgid "Settings"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_script_panel.c:47
+msgid "Output directory"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_script_panel.c:164
+msgid "Set"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_script_panel.c:169
+msgid "Store this value (Return)"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_script_panel.c:170
+msgid "Set every setting to its default"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:377
+msgid "Find"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:380
+msgid "Find All"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:118
+msgid "Check the search settings."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:121
+msgid "Pattern is too long (maximum 4095 UTF-8 bytes)."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:124
+msgid "Encoding name is too long (maximum 63 UTF-8 bytes)."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:137
+msgid "Enter offsets, length, and alignment in decimal or 0x hexadecimal."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:142
+msgid "Alignment must be at least 1."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:144
+msgid "The search range exceeds the maximum source offset."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:145
+msgid "Enter an encoding name, for example UTF-8."
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:225
+msgid "Search backward"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:226
+msgid "Wrap at source boundaries"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:227
+msgid "Selection only"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:228
+msgid "Case sensitive"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:232
+msgid "Search pattern"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:233
+msgid "Search mode"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:235
+msgid "Start offset"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:236
+msgid "Length"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_search.c:237
+msgid "Alignment"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
+msgid "Shortcut"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings.c:82
+msgid "No string selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings.c:265
+msgid "0 / 0 strings"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings.c:265
+msgid "View"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings.c:266
+msgid "Save CSV"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings.c:267
+msgid "String"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:88
+msgid "Saving strings"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:105
+msgid "Searching strings"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:316
+msgid "Rows"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:320
+msgid "Search applies options and filters to the complete source"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:446
+msgid "Save filtered strings as CSV"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:458
+msgid "Cannot save CSV"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:459
+msgid "Save cancelled"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:460
+msgid "CSV saved"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:474
+msgid "Cannot read search options"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:477
+msgid "Minimum length must be an integer of at least 2"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:498
+msgid "Select ANSI or Unicode before searching"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:503
+msgid "Regular expression exceeds 1023 UTF-8 bytes"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:512
+msgid "Select a valid format and memory map"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:578
+msgid "Search complete"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:583
+msgid "Search cancelled; previous results retained"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:585
+msgid "Cannot search strings: invalid expression or options"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:586
+msgid "Cannot search strings"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:606
+msgid "ANSI"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:607
+msgid "Unicode"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:608
+msgid "Null-terminated"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:609
+msgid "Links"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:610
+msgid "Minimum length"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:612
+msgid "RegExp"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:748
+msgid "View preview"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:749
+msgid "Copy preview"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:750
+msgid "Row text is a preview; Save exports complete strings"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+msgid "Decoded string preview"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+msgid "Decoded string"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_symbols.c:70
+msgid "No symbol selected"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+msgid "Select a symbol"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+msgid "No symbols match"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_symbols.c:425
+msgid "Cannot copy that many symbols"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_treeview.c:688
+msgid "more"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_type_picker.c:187
+msgid "Toggle"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_type_picker.c:188
+msgid "Check shown"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_type_picker.c:189
+msgid "Uncheck shown"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+msgid "On"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+msgid "Category"
+msgstr ""
+
+#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+msgid "Presets"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+msgid "Cut"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+msgid "Paste"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+msgid "Select All"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2807
+#, c-format
+msgid "Hide %s"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2809
+msgid "Hide Others"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2812
+msgid "Show All"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2815
+#, c-format
+msgid "Quit %s"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2839
+msgid "Minimize"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2840
+msgid "Zoom"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3242
+msgid "DIE signature source editor"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3243
+msgid "JavaScript signature editor. Tab indents; Control-Tab moves focus."
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3252
+msgid "Source code"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3356
+msgid "File overview"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3357
+msgid "File overview: click or drag to go to a file offset"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+msgid "Binary canvas. Arrow keys select pixels."
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+msgid "Resizable panel splitter"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3373
+msgid "Entropy diagram. Click for sample details."
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:3677
+msgid "Up one folder (Backspace)"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4449
+msgid "Save File"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4450
+msgid "Select Folder"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4451
+msgid "Open File"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4456
+msgid "_Cancel"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4457
+msgid "_Save"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4458
+msgid "_Select"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4459
+msgid "_Open"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
+msgid "Controls font"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
+msgid "Table views font"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
+msgid "Tree views font"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
+msgid "Text edits font"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
+msgid "Hex views font"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
+msgid "Disasm views font"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_win32.c:5967
+msgid "The value copied to clipboard"
+msgstr ""
+
+#: dep/xxwidgets/src/backends/xxwidgets_win32.c:6343
+msgid "Check updates"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
+msgid "Start/Continue"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
+msgid "Pause"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
+msgid "Stop"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
+msgid "Into"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
+msgid "Over"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
+msgid "Out"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
+msgid "Toggle BP"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
+msgid "Clear BPs"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
+msgid "Source"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
+msgid "Call stack"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
+msgid "Locals"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
+msgid "Watches"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
+msgid "Ready"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
+msgid "Saving DIE signature"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
+msgid "Unsaved changes. Close again to discard them."
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
+msgid "Unsaved changes. Choose again to discard them."
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
+msgid "Discard the unsaved signature changes"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
+msgid "Unsaved signature"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Open DIE signature"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Save DIE signature"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
+msgid "Replace the existing file"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
+msgid "Confirm signature replacement"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+msgid "Open"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+msgid "Save As"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+msgid "Read-only"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+msgid "Find next"
+msgstr ""
+
+#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+msgid "Clear result"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:635
+msgid "Error"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:678
+msgid "File errors"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Directory errors"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Detections"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Skipped"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:706
+msgid "Scan options"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+msgid "Recursive"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+msgid "Directory scan results"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+msgid "Scanning"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+msgid "Finished"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+msgid "Cancelled"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+msgid "Failed"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:152
+msgid "Heuristic scan"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:153
+msgid "Verbose results"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:154
+msgid "Aggressive scan"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:155
+msgid "Hide unknown results"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:156
+msgid "Format text report"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:159
+msgid "Scan flags"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:160
+msgid "Databases"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:161
+msgid "Main database is always used"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:868
+msgid "msec"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:923
+msgid "Scan report"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:933
+msgid "Flags"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1092
+msgid "Include tags"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1095
+msgid "Exclude tags"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:452
+msgid "No flags"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:453
+msgid "Main database only"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:456
+msgid "Scan results"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:461
+msgid "All tags"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:462
+msgid "No excluded tags"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:935
+msgid "Database"
+msgstr ""
+
+#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:946
+msgid "Scan engine"
+msgstr ""

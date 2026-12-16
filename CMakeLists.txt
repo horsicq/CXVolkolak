@@ -158,6 +158,7 @@ endif()
 target_compile_definitions(cxvolkolak_core PRIVATE
     CXVOLKOLAK_SOURCE_DB="${CXVOLKOLAK_DIE_DB}"
     CXVOLKOLAK_SOURCE_SCRIPTS="${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts"
+    CXVOLKOLAK_SOURCE_TRANSLATIONS="${CMAKE_CURRENT_SOURCE_DIR}/translations"
     CXVOLKOLAK_DATA_DIR="${CMAKE_INSTALL_DATADIR}/CXVolkolak")
 target_link_libraries(cxvolkolak_core PUBLIC
     cdisasm::cdisasm
@@ -252,6 +253,11 @@ if(CXVOLKOLAK_BUILD_CONSOLE)
             --work "${CMAKE_CURRENT_BINARY_DIR}/private-corpus"
             --report "${CMAKE_CURRENT_BINARY_DIR}/private-corpus/results.json")
         set_tests_properties(CXVolkolak.PrivateCorpus PROPERTIES LABELS private TIMEOUT 1500)
+        if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_translations.py")
+            add_test(NAME CXVolkolak.PrivateTranslations COMMAND "${Python3_EXECUTABLE}" -I
+                "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_translations.py")
+            set_tests_properties(CXVolkolak.PrivateTranslations PROPERTIES LABELS "private;translation" TIMEOUT 120)
+        endif()
         if(CXVOLKOLAK_ENABLE_PRIVATE_FIXTURES AND TARGET xxdebugscript_cli)
             add_dependencies(CXVolkolak xxdebugscript_cli)
             add_test(NAME CXVolkolak.PrivateFixtures COMMAND "${Python3_EXECUTABLE}"
@@ -345,7 +351,7 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
     if(APPLE)
         target_link_libraries(cxvolkolak_settings PUBLIC "-framework CoreFoundation")
     endif()
-    add_library(cxvolkolak_ui STATIC src/ui.c src/ui.h ${_cxv_about_sources})
+    add_library(cxvolkolak_ui STATIC src/ui.c src/ui.h src/translation.c src/translation.h ${_cxv_about_sources})
     target_link_libraries(cxvolkolak_ui PUBLIC cxvolkolak_core xxwidgets::xxwidgets cxvolkolak_settings)
     if(WIN32)
         target_link_libraries(cxvolkolak_ui PUBLIC shell32)
@@ -372,7 +378,7 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
             # Private GUI smoke test. CXVolkolakGUISmoke is a test-only GUI with the
             # driver in ui.c compiled in. It opens the real native window, so it
             # needs a desktop session. Not installed.
-            add_executable(CXVolkolakGUISmoke WIN32 MACOSX_BUNDLE src/gui.c src/ui.c src/ui.h ${_cxv_about_sources})
+            add_executable(CXVolkolakGUISmoke WIN32 MACOSX_BUNDLE src/gui.c src/ui.c src/ui.h src/translation.c src/translation.h ${_cxv_about_sources})
             target_compile_definitions(CXVolkolakGUISmoke PRIVATE CXVOLKOLAK_UI_SMOKE)
             # More GUI scenarios, kept with the private tests: ui.c includes
             # the file into the smoke driver when it is there.
@@ -416,7 +422,7 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
             # One test per scenario in gui_smoke_scenarios.c, each with its own
             # script: layout, error paths, shortcuts and busy guards, the
             # Options dialog, the Log and report windows.
-            foreach(_cxv_gui_case layout errors keys options log recent)
+            foreach(_cxv_gui_case layout errors keys options log recent language)
                 set(_cxv_gui_script "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_gui_${_cxv_gui_case}.cmake")
                 if(EXISTS "${_cxv_gui_scenarios}" AND EXISTS "${_cxv_gui_script}")
                     string(SUBSTRING "${_cxv_gui_case}" 0 1 _cxv_first)
@@ -460,6 +466,9 @@ install(DIRECTORY "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts/"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/CXVolkolak/debugscripts"
     FILES_MATCHING PATTERN "*.ds" PATTERN "test_*.ds" EXCLUDE)
 install(FILES README.md DESTINATION "${CMAKE_INSTALL_DOCDIR}")
+# The interface translations, found beside the program like the database.
+install(DIRECTORY translations/ DESTINATION "${CMAKE_INSTALL_DATADIR}/CXVolkolak/translations"
+    FILES_MATCHING PATTERN "*.po" PATTERN "*.pot")
 
 set(CPACK_GENERATOR ZIP)
 set(CPACK_PACKAGE_NAME CXVolkolak)

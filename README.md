@@ -86,9 +86,26 @@ the full message log (script output, the output paths and any errors).
   the database folder. These are the same settings as the selectors under the
   result view.
 - **Unpack**: the xxdebug emulator adapter (`--debug-emul`) and script options.
+- **Appearance**: the interface **Language**, as in Detect It Easy: System
+  (the default: the first of the system's preferred languages that has a
+  catalog, else English), English, or one of Detect It Easy's 23 languages,
+  each listed under its own name. A new language applies after a restart.
 - **Fonts**: the application fonts.
 
-Options last for the session; they aren't saved.
+The language is saved in the settings (key `Language`), with Recent files; the
+other options last for the session only.
+
+The interface translations are gettext catalogs in `translations/`
+(`cxvolkolak_<code>.po`, installed next to the database). They cover
+CXVolkolak's own captions and xxwidgets' (dialogs, the scan panel). To run once
+in another language, start the GUI or TUI with `--translation FILE.po` or set
+`CXVOLKOLAK_TRANSLATION`; a catalog that cannot be read stops the program with
+an error. `python3 translations/update_translations.py --dicts DICTS` collects
+the strings into `translations/cxvolkolak.pot` and updates every catalog. It
+keeps the translations already there and fills the missing ones from the
+[XTranslation](https://github.com/horsicq/XTranslation) dictionaries that
+Detect It Easy uses (`DICTS` is their `dicts` folder), only where the printf
+conversions match. A string with no translation shows in English.
 
 **About** (F1) opens a modal About dialog laid out as Detect It Easy's: its
 picture on the left (`src/images/about.png`, a plain green placeholder for now,
@@ -255,11 +272,15 @@ file exists, CMake compiles it into `CXVolkolakGUISmoke`
 (`CXVOLKOLAK_UI_SMOKE_SCENARIOS`) and adds a test for each
 `private_tests/private_gui_<scenario>.cmake` it finds:
 `CXVolkolak.PrivateGUILayout`, `PrivateGUIErrors`, `PrivateGUIKeys`,
-`PrivateGUIOptions`, `PrivateGUILog` and `PrivateGUIRecent`. They press the real controls with
+`PrivateGUIOptions`, `PrivateGUILog`, `PrivateGUIRecent` and `PrivateGUILanguage`
+(the Language setting across restarts, System, `--translation`, and the window's
+layout in every catalog). They press the real controls with
 xxwidgets' inspection API (`xxwidgets_widget_click`, `xxwidgets_widget_select`,
 `xxwidgets_widget_child`) and drive the modal dialogs through
 `xxwidgets_app_set_modal_poll`. Without the file the smoke build has only the
-actions above.
+actions above. `CXVolkolak.PrivateTranslations` (`private_tests/private_translations.py`)
+checks the catalogs: the template matches the sources, every catalog has its
+strings once, its Language header and the same printf conversions.
 
 The private build also has `CXVolkolakProgressDemo`
 (`private_tests/xxwidgets_progress_demo.c`), a small demo of the xxwidgets

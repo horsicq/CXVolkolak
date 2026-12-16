@@ -6,9 +6,11 @@
 #include "about_png.h"
 #include "app.h"
 #include "scan_view.h"
+#include "translation.h"
 #include "unpack_summary.h"
 #include <xxfclib/data/xx_pd.h>
 #include <xxfclib/rt/xx_rt.h>
+#include <xxfclib/memory/xx_memory.h>
 #include <xxfclib/settings/xx_settings.h>
 #include <xxfclib/scan/xx_scan.h>
 #include <xxfclib/threads/xx_threads.h>
@@ -20,6 +22,7 @@
 #include <xxwidgets/xxwidgets_scan_panel.h>
 #include <xxwidgets/xxwidgets_script_panel.h>
 #include <xxwidgets/xxwidgets_side_panel.h>
+#include <xxwidgets/xxwidgets_translation.h>
 
 #include <stdint.h>
 
@@ -112,6 +115,11 @@ typedef struct volkolak_ui {
     long long started_ms;
     /* Options > Unpack and Fonts. */
     int debug_emul;
+    /* Options > Appearance > Language: "System", "English" or a code; the
+     * catalog in use (empty: English) and a catalog that failed to load. */
+    char language[32];
+    char catalog[1024];
+    int catalog_failed;
     char script_options[1024];
     xxwidgets_font_options fonts;
     size_t options_page;
@@ -194,7 +202,7 @@ static xxwidgets_status measure(volkolak_ui *ui, ui_sizes *s)
     if (result == XXWIDGETS_OK) result = xxwidgets_side_panel_get_minimum_height(ui->side, &side_height);
     if (result == XXWIDGETS_OK) result = xxwidgets_scan_panel_get_minimum_size(ui->panel, &panel_width, &panel_height);
     if (result == XXWIDGETS_OK) result = xxwidgets_scan_panel_get_preferred_size(ui->panel, &panel_pref, &panel_pref_h);
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_measure_text(ui->status, "Required companion file check failed.", &status_width, &s->status);
+    if (result == XXWIDGETS_OK) result = xxwidgets_widget_measure_text(ui->status, TR("Required companion file check failed."), &status_width, &s->status);
     if (result == XXWIDGETS_OK) result = xxwidgets_script_panel_get_minimum_size(ui->script_panel, &script_width, &script_height);
     if (result != XXWIDGETS_OK) return result;
     /* The script panel (Advanced, with its Output directory bar) takes the
@@ -309,10 +317,10 @@ static xxwidgets_status show_report(volkolak_ui *ui)
     if (result != XXWIDGETS_OK) return result;
     result = xxwidgets_widget_set_enabled(ui->log, ui->report_size != 0);
     if (result != XXWIDGETS_OK) return result;
-    const char *status = ui->companion_error[0] ? "Required companion file check failed." :
-        ui->job_status == CXVOLKOLAK_STATUS_CANCELLED ? (ui->request.unpack ? "Unpack cancelled." : "Scan cancelled.") :
-        ui->job_status ? "See the result for details." :
-        ui->request.unpack ? "Unpack complete." : "Scan complete.";
+    const char *status = ui->companion_error[0] ? TR("Required companion file check failed.") :
+        ui->job_status == CXVOLKOLAK_STATUS_CANCELLED ? (ui->request.unpack ? TR("Unpack cancelled.") : TR("Scan cancelled.")) :
+        ui->job_status ? TR("See the result for details.") :
+        ui->request.unpack ? TR("Unpack complete.") : TR("Scan complete.");
     return xxwidgets_widget_set_text(ui->status, status);
 }
 
@@ -429,34 +437,34 @@ static xxwidgets_status unpack_result_dialog(volkolak_ui *ui)
         cxvolkolak_size_text(after, b, sizeof(b));
         /* Unpacked files usually grow: say how many times; else by how much
          * they shrank. */
-        if (after >= before) snprintf(size, sizeof(size), "%s \u2192 %s (%.1f\u00d7 larger)", a, b, (double)after / (double)before);
-        else snprintf(size, sizeof(size), "%s \u2192 %s (%.1f%% smaller)", a, b, ((double)before - (double)after) * 100.0 / (double)before);
+        if (after >= before) snprintf(size, sizeof(size), TRF("%s \u2192 %s (%.1f\u00d7 larger)"), a, b, (double)after / (double)before);
+        else snprintf(size, sizeof(size), TRF("%s \u2192 %s (%.1f%% smaller)"), a, b, ((double)before - (double)after) * 100.0 / (double)before);
     } else if (before > 0) {
         cxvolkolak_size_text(before, a, sizeof(a));
-        snprintf(size, sizeof(size), "%s \u2192 a directory", a);
+        snprintf(size, sizeof(size), TRF("%s \u2192 a directory"), a);
     }
     cxvolkolak_binary_info info;
     int known = cxvolkolak_binary_info_read(ui->result_output, &info);
     long long elapsed = (long long)(xx_rt_clock_ms() - ui->started_ms);
-    snprintf(time_text, sizeof(time_text), "%.1f s", (double)elapsed / 1000.0);
-    snprintf(unpacker, sizeof(unpacker), "%s (%s)", ui->result_script[0] ? ui->result_script : "unknown script",
-             ui->request.debug_emul ? "xxdebug emulator adapter" : "xxemul emulator");
-    snprintf(heading, sizeof(heading), "%s has been unpacked", name);
+    snprintf(time_text, sizeof(time_text), TRF("%.1f s"), (double)elapsed / 1000.0);
+    snprintf(unpacker, sizeof(unpacker), "%s (%s)", ui->result_script[0] ? ui->result_script : TR("unknown script"),
+             ui->request.debug_emul ? TR("xxdebug emulator adapter") : TR("xxemul emulator"));
+    snprintf(heading, sizeof(heading), TRF("%s has been unpacked"), name);
     xxwidgets_result_row rows[8];
     size_t count = 0;
-    rows[count++] = (xxwidgets_result_row){"File", ui->input_path};
-    if (size[0]) rows[count++] = (xxwidgets_result_row){"Size", size};
-    if (ui->result_detection[0]) rows[count++] = (xxwidgets_result_row){"Detected", ui->result_detection};
-    rows[count++] = (xxwidgets_result_row){"Unpacker used", unpacker};
-    if (known && info.format[0]) rows[count++] = (xxwidgets_result_row){"Format", info.format};
-    if (known) rows[count++] = (xxwidgets_result_row){"Relocs", info.relocations};
-    rows[count++] = (xxwidgets_result_row){"Time", time_text};
-    rows[count++] = (xxwidgets_result_row){"Output", ui->result_output};
+    rows[count++] = (xxwidgets_result_row){TR("File"), ui->input_path};
+    if (size[0]) rows[count++] = (xxwidgets_result_row){TR("Size"), size};
+    if (ui->result_detection[0]) rows[count++] = (xxwidgets_result_row){TR("Detected"), ui->result_detection};
+    rows[count++] = (xxwidgets_result_row){TR("Unpacker used"), unpacker};
+    if (known && info.format[0]) rows[count++] = (xxwidgets_result_row){TR("Format"), info.format};
+    if (known) rows[count++] = (xxwidgets_result_row){TR("Relocs"), info.relocations};
+    rows[count++] = (xxwidgets_result_row){TR("Time"), time_text};
+    rows[count++] = (xxwidgets_result_row){TR("Output"), ui->result_output};
     char copy[4096];
     size_t used = (size_t)snprintf(copy, sizeof(copy), "%s\n", heading);
     for (size_t i = 0; i < count && used < sizeof(copy); ++i)
         used += (size_t)snprintf(copy + used, sizeof(copy) - used, "%s: %s\n", rows[i].caption, rows[i].value);
-    xxwidgets_result_dialog_content content = {"Unpack complete", heading, NULL, rows, count, copy, "OK", NULL, NULL};
+    xxwidgets_result_dialog_content content = {TR("Unpack complete"), heading, NULL, rows, count, copy, TR("OK"), NULL, NULL};
 #ifdef CXVOLKOLAK_UI_SMOKE
     snprintf(ui->smoke_result_text, sizeof(ui->smoke_result_text), "%s", copy);
     content.poll = smoke_result_poll;
@@ -471,7 +479,7 @@ static xxwidgets_status unpack_with_dialog(volkolak_ui *ui)
     const char *name = ui->input_path;
     for (const char *p = ui->input_path; *p; ++p)
         if (*p == '/' || *p == '\\') name = p + 1;
-    snprintf(title, sizeof(title), "Unpacking %s", name);
+    snprintf(title, sizeof(title), TRF("Unpacking %s"), name);
     ui->snapshot = xx_pd_init();
     xxwidgets_status result = xxwidgets_process_dialog(ui->window, title, &ui->snapshot, dialog_update, ui);
     /* On a UI failure or quit the dialog returns early: stop the job. */
@@ -510,11 +518,11 @@ static xxwidgets_status about_dialog(volkolak_ui *ui)
      * (values that are not URLs are copied on click), Social Media. */
     static const char *const social[][2] = {
         {"GitHub", "https://github.com/horsicq"}, {"X", "https://x.com/horsicq"}, {"YouTube", "https://www.youtube.com/@funreverseengineering"}};
-    static const char *const info[][3] = {{"Bugreports:", "horsicq@gmail.com", "mailto:horsicq@gmail.com"},
-                                          {"Website:", "http://ntinfo.biz", "http://ntinfo.biz"},
-                                          {"Donate(Paypal):", "ntinfo.re@gmail.com", "ntinfo.re@gmail.com"},
-                                          {"Donate(BTC):", "3DqddVBX9PKqMvNPXZ3gPHBNNRtD9CnmJo", "3DqddVBX9PKqMvNPXZ3gPHBNNRtD9CnmJo"},
-                                          {"Source code:", "https://github.com/horsicq/CXVolkolak", "https://github.com/horsicq/CXVolkolak"}};
+    static const char *const info[][3] = {{N_("Bugreports:"), "horsicq@gmail.com", "mailto:horsicq@gmail.com"},
+                                          {N_("Website:"), "http://ntinfo.biz", "http://ntinfo.biz"},
+                                          {N_("Donate(Paypal):"), "ntinfo.re@gmail.com", "ntinfo.re@gmail.com"},
+                                          {N_("Donate(BTC):"), "3DqddVBX9PKqMvNPXZ3gPHBNNRtD9CnmJo", "3DqddVBX9PKqMvNPXZ3gPHBNNRtD9CnmJo"},
+                                          {N_("Source code:"), "https://github.com/horsicq/CXVolkolak", "https://github.com/horsicq/CXVolkolak"}};
     static const char *const media[][2] = {{"Telegram", "https://www.t.me/horsicq"}, {"Discord", "https://discord.com/users/641741884095725569"}};
     xxwidgets_about_dialog *about = NULL;
     char line[256], libraries[1024];
@@ -523,13 +531,13 @@ static xxwidgets_status about_dialog(volkolak_ui *ui)
     do {                                           \
         if (result == XXWIDGETS_OK) result = call; \
     } while (0)
-    ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_TITLE, "About CXVolkolak"));
-    ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_CLOSE_LABEL, "OK"));
+    ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_TITLE, TR("About CXVolkolak")));
+    ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_CLOSE_LABEL, TR("OK")));
     ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_PROGRAM_NAME, "CXVolkolak"));
     ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_VERSION, cxvolkolak_version()));
     ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_DESCRIPTION,
-                                          "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script "
-                                          "unpacks it in the xxemul emulator."));
+                                          TR("Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script "
+                                             "unpacks it in the xxemul emulator.")));
     ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_COPYRIGHT, "Copyright (c) 2026 Hors"));
     ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_WEBSITE, "https://github.com/horsicq/CXVolkolak"));
     ABOUT(xxwidgets_about_dialog_set_text(about, XXWIDGETS_ABOUT_LICENSE, license));
@@ -543,7 +551,7 @@ static xxwidgets_status about_dialog(volkolak_ui *ui)
     if (strcmp(&__DATE__[7], "2026") == 0) snprintf(line, sizeof(line), "Copyright (C) 2026 Hors");
     ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_INFO, line, NULL, NULL));
     for (size_t i = 0; i < sizeof(info) / sizeof(*info); ++i)
-        ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_INFO, info[i][0], info[i][1], info[i][2]));
+        ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_INFO, TR(info[i][0]), info[i][1], info[i][2]));
     /* Libraries: "name: detail" lines from the command line's --version. */
     if (result == XXWIDGETS_OK && cxvolkolak_library_info(libraries, sizeof(libraries)) == 0) {
         for (char *at = libraries, *end; result == XXWIDGETS_OK && *at; at = end) {
@@ -558,8 +566,8 @@ static xxwidgets_status about_dialog(volkolak_ui *ui)
             } else ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_LIBRARY, at, NULL, NULL));
         }
     }
-    ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_LIBRARY, "xxwidgets:", "native widgets and dialogs", NULL));
-    ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_LIBRARY, "Detect It Easy:", "signature database", NULL));
+    ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_LIBRARY, "xxwidgets:", TR("native widgets and dialogs"), NULL));
+    ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_LIBRARY, "Detect It Easy:", TR("signature database"), NULL));
     for (size_t i = 0; i < sizeof(media) / sizeof(*media); ++i)
         ABOUT(xxwidgets_about_dialog_add_item(about, XXWIDGETS_ABOUT_ITEM_SOCIAL_MEDIA, media[i][0], NULL, media[i][1]));
     /* Detect It Easy's picture; an undecodable one leaves the text layout. */
@@ -587,6 +595,16 @@ static xxwidgets_status about_dialog(volkolak_ui *ui)
 
 /* Options: Detect It Easy's common dialog with its Scan and Fonts pages and
  * CXVolkolak's Unpack page. Scan edits the scan bar's Flags and Database. */
+static void save_language(volkolak_ui *ui);
+#define LANGUAGE_KEY "Language"
+/* The language before any choice: the system's, as in Detect It Easy. The
+ * smoke build starts in English so its checks see the English captions. */
+#ifdef CXVOLKOLAK_UI_SMOKE
+#define DEFAULT_LANGUAGE CXVOLKOLAK_LANGUAGE_ENGLISH
+#else
+#define DEFAULT_LANGUAGE CXVOLKOLAK_LANGUAGE_SYSTEM
+#endif
+
 static xxwidgets_status options_dialog(volkolak_ui *ui)
 {
     xxwidgets_scan_options scan;
@@ -594,23 +612,47 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     char script_options[sizeof(ui->script_options)];
     enum { UNPACK_DEBUG_EMUL = 1 };
     xxwidgets_form_field unpack[] = {
-        {XXWIDGETS_FORM_SECTION, "Emulator", 0, 0, NULL, 0, NULL},
-        {XXWIDGETS_FORM_CHECKBOX, "Use the xxdebug emulator adapter (--debug-emul)", ui->debug_emul, 0, NULL, 0, NULL},
-        {XXWIDGETS_FORM_SECTION, "Unpack script", 0, 0, NULL, 0, NULL},
-        {XXWIDGETS_FORM_EDIT, "Script options (NAME=value;NAME=value)", 0, 0, script_options, sizeof(script_options), ""},
-        {XXWIDGETS_FORM_LABEL, "Script options override the selected script's defaults.", 0, 0, NULL, 0, NULL}};
+        {XXWIDGETS_FORM_SECTION, TR("Emulator"), 0, 0, NULL, 0, NULL, NULL, 0},
+        {XXWIDGETS_FORM_CHECKBOX, TR("Use the xxdebug emulator adapter (--debug-emul)"), ui->debug_emul, 0, NULL, 0, NULL, NULL, 0},
+        {XXWIDGETS_FORM_SECTION, TR("Unpack script"), 0, 0, NULL, 0, NULL, NULL, 0},
+        {XXWIDGETS_FORM_EDIT, TR("Script options (NAME=value;NAME=value)"), 0, 0, script_options, sizeof(script_options), "", NULL, 0},
+        {XXWIDGETS_FORM_LABEL, TR("Script options override the selected script's defaults."), 0, 0, NULL, 0, NULL, NULL, 0}};
     xxwidgets_form_page_values unpack_values = {unpack, sizeof(unpack) / sizeof(*unpack)};
-    xxwidgets_options_page pages[3];
+    /* Appearance, as in Detect It Easy: the interface language. Only the
+     * languages whose catalog the program has are offered. */
+    const char *language_items[2 + 64];
+    const char *language_codes[2 + 64];
+    size_t language_count = 0;
+    int language_index = 0;
+    language_codes[language_count] = CXVOLKOLAK_LANGUAGE_SYSTEM;
+    language_items[language_count++] = TR(N_("System"));
+    language_codes[language_count] = CXVOLKOLAK_LANGUAGE_ENGLISH;
+    language_items[language_count++] = "English";
+    for (size_t i = 0; i < cxvolkolak_language_count() && language_count < sizeof(language_items) / sizeof(*language_items); ++i) {
+        const cxvolkolak_language *language = cxvolkolak_language_at(i);
+        if (!cxvolkolak_language_available(ui->request.program, language->code)) continue;
+        language_codes[language_count] = language->code;
+        language_items[language_count++] = language->name;
+    }
+    for (size_t i = 0; i < language_count; ++i)
+        if (strcmp(language_codes[i], ui->language) == 0) language_index = (int)i;
+    xxwidgets_form_field appearance[] = {
+        {XXWIDGETS_FORM_COMBOBOX, TR(N_("Language")), language_index, strcmp(DEFAULT_LANGUAGE, CXVOLKOLAK_LANGUAGE_ENGLISH) == 0, NULL, 0, NULL,
+         language_items, language_count},
+        {XXWIDGETS_FORM_LABEL, TR(N_("Language changes apply after restarting.")), 0, 0, NULL, 0, NULL, NULL, 0}};
+    xxwidgets_form_page_values appearance_values = {appearance, sizeof(appearance) / sizeof(*appearance)};
+    xxwidgets_options_page pages[4];
     int accepted = 0;
     memcpy(script_options, ui->script_options, sizeof(script_options));
     xxwidgets_status result = xxwidgets_scan_panel_get_flags(ui->panel, &scan.flags);
     if (result == XXWIDGETS_OK) result = xxwidgets_scan_panel_get_databases(ui->panel, &scan.databases);
-    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_scan(&pages[0], "Scan", &scan);
-    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_form(&pages[1], "Unpack", &unpack_values);
-    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_fonts(&pages[2], "Fonts", &fonts);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_scan(&pages[0], TR(N_("Scan")), &scan);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_form(&pages[1], TR(N_("Unpack")), &unpack_values);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_form(&pages[2], TR(N_("Appearance")), &appearance_values);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_fonts(&pages[3], TR(N_("Fonts")), &fonts);
     if (result == XXWIDGETS_OK) {
-        pages[2].height = 23;
-        result = xxwidgets_options_pages_dialog(ui->window, "Options", pages, 3, &ui->options_page, &accepted);
+        pages[3].height = 23;
+        result = xxwidgets_options_pages_dialog(ui->window, TR(N_("Options")), pages, 4, &ui->options_page, &accepted);
     }
     if (result != XXWIDGETS_OK || !accepted) return result;
     result = xxwidgets_scan_panel_set_flags(ui->panel, scan.flags);
@@ -622,8 +664,13 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     if (result != XXWIDGETS_OK) return result;
     ui->fonts = fonts;
     ui->debug_emul = unpack[UNPACK_DEBUG_EMUL].value;
+    int language_changed = strcmp(language_codes[appearance[0].value], ui->language) != 0;
+    if (language_changed) {
+        snprintf(ui->language, sizeof(ui->language), "%s", language_codes[appearance[0].value]);
+        save_language(ui);
+    }
     memcpy(ui->script_options, script_options, sizeof(ui->script_options));
-    return xxwidgets_widget_set_text(ui->status, "Options saved for this session.");
+    return xxwidgets_widget_set_text(ui->status, language_changed ? TR(N_("Restart CXVolkolak to use the new language.")) : TR(N_("Options saved for this session.")));
 }
 
 /* The settings store: CXVOLKOLAK_SETTINGS names an INI file to use instead
@@ -644,6 +691,61 @@ static xx_settings *open_settings(void)
     /* A missing store is an empty one. */
     if (settings) (void)xx_settings_load(settings);
     return settings;
+}
+
+/* The Language setting: "System" unless chosen. The smoke build starts in
+ * English, so its checks of captions do not depend on the machine. */
+static void load_language(volkolak_ui *ui)
+{
+    const xx_settings_value *value = ui->settings ? xx_settings_get(ui->settings, LANGUAGE_KEY) : NULL;
+    const char *fallback = DEFAULT_LANGUAGE;
+    char stored[32] = "";
+    if (value && value->type == XX_SETTINGS_VALUE_STRING && value->data.buffer.data && value->data.buffer.size < sizeof(stored)) {
+        memcpy(stored, value->data.buffer.data, value->data.buffer.size);
+        stored[value->data.buffer.size] = 0;
+    }
+    const char *text = stored[0] ? stored : fallback;
+    if (strcmp(text, CXVOLKOLAK_LANGUAGE_SYSTEM) != 0 && strcmp(text, CXVOLKOLAK_LANGUAGE_ENGLISH) != 0 && !cxvolkolak_language_find(text)) text = fallback;
+    snprintf(ui->language, sizeof(ui->language), "%s", text);
+}
+
+static void save_language(volkolak_ui *ui)
+{
+    xx_settings_value value;
+    if (!ui->settings) return;
+    memset(&value, 0, sizeof(value));
+    value.type = XX_SETTINGS_VALUE_STRING;
+    value.data.buffer.data = ui->language;
+    value.data.buffer.size = strlen(ui->language);
+    if (xx_settings_set(ui->settings, LANGUAGE_KEY, &value) == XXFC_OK) (void)xx_settings_save(ui->settings);
+}
+
+/* Load the catalog before any control exists. An explicit catalog
+ * (--translation, CXVOLKOLAK_TRANSLATION) that cannot be read is an error;
+ * the Language setting's catalog falls back to English with a note. */
+static xxwidgets_status open_translation(volkolak_ui *ui, const char *program, const char *explicit_path)
+{
+    size_t line = 0;
+    xxwidgets_status status;
+    cxvolkolak_tr_bind(ui->app);
+    if (explicit_path) {
+        status = xxwidgets_app_load_po_file(ui->app, explicit_path, &line);
+        if (status != XXWIDGETS_OK) {
+            if (line) fprintf(stderr, "%s: cannot load the translation %s (line %zu): %s\n", program, explicit_path, line, xxwidgets_status_string(status));
+            else fprintf(stderr, "%s: cannot load the translation %s: %s\n", program, explicit_path, xxwidgets_status_string(status));
+            return status;
+        }
+        snprintf(ui->catalog, sizeof(ui->catalog), "%s", explicit_path);
+        return XXWIDGETS_OK;
+    }
+    char *path = cxvolkolak_language_catalog(ui->request.program, ui->language);
+    if (path) {
+        if (xxwidgets_app_load_po_file(ui->app, path, &line) == XXWIDGETS_OK) snprintf(ui->catalog, sizeof(ui->catalog), "%s", path);
+        else ui->catalog_failed = 1;
+        xx_mem_free(path);
+    } else if (strcmp(ui->language, CXVOLKOLAK_LANGUAGE_SYSTEM) != 0 && strcmp(ui->language, CXVOLKOLAK_LANGUAGE_ENGLISH) != 0)
+        ui->catalog_failed = 1;
+    return XXWIDGETS_OK;
 }
 
 /* Recent files is greyed out while its list is empty. */
@@ -707,7 +809,7 @@ static void forget_results(volkolak_ui *ui)
     ui->report[0] = 0;
     (void)xxwidgets_scan_panel_clear(ui->panel);
     (void)xxwidgets_widget_set_enabled(ui->log, 0);
-    (void)xxwidgets_widget_set_text(ui->status, "Ready.");
+    (void)xxwidgets_widget_set_text(ui->status, TR("Ready."));
 }
 
 static void free_scripts(volkolak_ui *ui)
@@ -753,13 +855,13 @@ static xxwidgets_status show_script_info(volkolak_ui *ui)
     if (chosen < 0 || (size_t)chosen >= ui->script_count) return xxwidgets_script_panel_set_script_info(ui->script_panel, NULL, NULL);
     if (!cxvolkolak_describe_script(ui->request.program, ui->request.scripts, ui->scripts[chosen], &description, &options, error, sizeof(error))) {
         char text[700];
-        snprintf(text, sizeof(text), "Cannot read the script: %s", error[0] ? error : "unknown error");
+        snprintf(text, sizeof(text), TRF("Cannot read the script: %s"), error[0] ? error : TR("unknown error"));
         xxwidgets_status result = xxwidgets_script_panel_set_script_info(ui->script_panel, text, NULL);
         return result == XXWIDGETS_OK ? xxwidgets_widget_set_text(ui->status, text) : result;
     }
     xxwidgets_status result = xxwidgets_script_panel_set_script_info(ui->script_panel, description, options);
     /* A script whose defaults do not parse still runs; it shows no settings. */
-    if (result == XXWIDGETS_INVALID_ARGUMENT) result = xxwidgets_widget_set_text(ui->status, "The script's default options cannot be shown.");
+    if (result == XXWIDGETS_INVALID_ARGUMENT) result = xxwidgets_widget_set_text(ui->status, TR("The script's default options cannot be shown."));
     free(description);
     free(options);
     return result;
@@ -792,8 +894,8 @@ static xxwidgets_status refresh_scripts(volkolak_ui *ui)
     for (size_t i = 0; i < ui->script_count; ++i) free(labels[i]);
     if (result == XXWIDGETS_OK) result = show_script_info(ui);
     if (result == XXWIDGETS_OK)
-        result = xxwidgets_widget_set_text(ui->status, ui->script_count ? "Advanced: choose the script and its settings, then Unpack."
-                                                       : *input ? "No unpack scripts for this file's format." : "Enter an input file path to list its scripts.");
+        result = xxwidgets_widget_set_text(ui->status, ui->script_count ? TR("Advanced: choose the script and its settings, then Unpack.")
+                                                       : *input ? TR("No unpack scripts for this file's format.") : TR("Enter an input file path to list its scripts."));
     return result;
 }
 
@@ -811,7 +913,7 @@ static xxwidgets_status set_advanced(volkolak_ui *ui, int on)
         (void)xxwidgets_widget_get_text(ui->input, input, sizeof(input), NULL);
         if (strcmp(input, ui->scripts_for) != 0 || !ui->script_count) ui->scripts_stale = 1;
     }
-    return xxwidgets_widget_set_text(ui->status, on ? "Advanced: choose the script and its settings, then Unpack." : "Ready.");
+    return xxwidgets_widget_set_text(ui->status, on ? TR("Advanced: choose the script and its settings, then Unpack.") : TR("Ready."));
 }
 
 typedef struct type_fill {
@@ -882,7 +984,7 @@ static xxwidgets_status update_job(volkolak_ui *ui)
             return XXWIDGETS_OK;
         }
 #endif
-        return xxwidgets_text_dialog(ui->window, "Required companion file check", ui->companion_error);
+        return xxwidgets_text_dialog(ui->window, TR("Required companion file check"), ui->companion_error);
     }
     /* File type: list the new file's types, as DIE does when it opens one. */
     if (ui->types_stale) {
@@ -917,7 +1019,7 @@ static xxwidgets_status update_job(volkolak_ui *ui)
     if (ui->requested == ACTION_LOG || ui->requested == ACTION_REPORT) {
         int log = ui->requested == ACTION_LOG;
         ui->requested = 0;
-        return log ? xxwidgets_text_dialog(ui->window, "Log", ui->report) : xxwidgets_scan_panel_show_report(ui->panel);
+        return log ? xxwidgets_text_dialog(ui->window, TR("Log"), ui->report) : xxwidgets_scan_panel_show_report(ui->panel);
     }
     if (ui->requested == ACTION_RECENT) {
         char path[4096];
@@ -932,7 +1034,7 @@ static xxwidgets_status update_job(volkolak_ui *ui)
             recent_save(ui);
         } else if (result == XXWIDGETS_OK && outcome == XXWIDGETS_RECENT_FILES_CLEARED) {
             recent_save(ui);
-            result = xxwidgets_widget_set_text(ui->status, "Recent files cleared.");
+            result = xxwidgets_widget_set_text(ui->status, TR("Recent files cleared."));
         }
         return result;
     }
@@ -944,7 +1046,7 @@ static xxwidgets_status update_job(volkolak_ui *ui)
         xxwidgets_widget *target = output ? ui->output : ui->input;
         (void)xxwidgets_widget_get_text(target, current, sizeof(current), NULL);
         xxwidgets_status result = xxwidgets_file_dialog(ui->window, output ? XXWIDGETS_FILE_DIALOG_FOLDER : XXWIDGETS_FILE_DIALOG_OPEN,
-                                                       output ? "Choose the output directory" : "Open executable", current, &path, &accepted);
+                                                       output ? TR("Choose the output directory") : TR("Open executable"), current, &path, &accepted);
         if (result == XXWIDGETS_OK && accepted) result = xxwidgets_widget_set_text(target, path);
         if (result == XXWIDGETS_OK && accepted && !output) {
             ui->scripts_stale = ui->types_stale = 1;
@@ -960,14 +1062,14 @@ static xxwidgets_status update_job(volkolak_ui *ui)
     ui->output_path[0] = 0;
     if (xxwidgets_widget_get_text(ui->input, ui->input_path, sizeof(ui->input_path), NULL) != XXWIDGETS_OK ||
         (ui->advanced_on && xxwidgets_widget_get_text(ui->output, ui->output_path, sizeof(ui->output_path), NULL) != XXWIDGETS_OK))
-        return xxwidgets_widget_set_text(ui->status, "A path is too long.");
+        return xxwidgets_widget_set_text(ui->status, TR("A path is too long."));
 #ifdef CXVOLKOLAK_UI_SMOKE
     /* The tests keep each run's output in their own work directory. */
     if (!ui->advanced_on) snprintf(ui->output_path, sizeof(ui->output_path), "%s", ui->smoke_output);
 #endif
-    if (!*ui->input_path) return xxwidgets_widget_set_text(ui->status, "Enter an input file path.");
+    if (!*ui->input_path) return xxwidgets_widget_set_text(ui->status, TR("Enter an input file path."));
     recent_remember(ui, ui->input_path);
-    if (refresh_types(ui, ui->input_path) != XXWIDGETS_OK) return xxwidgets_widget_set_text(ui->status, "Cannot list the file types.");
+    if (refresh_types(ui, ui->input_path) != XXWIDGETS_OK) return xxwidgets_widget_set_text(ui->status, TR("Cannot list the file types."));
     ui->request.file_type = chosen_type(ui);
     snprintf(ui->scanned_for, sizeof(ui->scanned_for), "%s", ui->input_path);
     ui->request.input = ui->input_path;
@@ -979,7 +1081,7 @@ static xxwidgets_status update_job(volkolak_ui *ui)
      * edits the same values). */
     unsigned int flags = 0, databases = 0;
     if (xxwidgets_scan_panel_get_flags(ui->panel, &flags) != XXWIDGETS_OK || xxwidgets_scan_panel_get_databases(ui->panel, &databases) != XXWIDGETS_OK)
-        return xxwidgets_widget_set_text(ui->status, "Cannot read the scan settings.");
+        return xxwidgets_widget_set_text(ui->status, TR("Cannot read the scan settings."));
     ui->request.use_scan_flags = 1;
     ui->request.scan_flags = flags;
     ui->request.custom_database = (databases & XXWIDGETS_SCAN_DATABASE_CUSTOM) != 0;
@@ -990,11 +1092,11 @@ static xxwidgets_status update_job(volkolak_ui *ui)
         /* The chosen script, with Options > Unpack's options first and the
          * panel's changed settings after them (later ones win). */
         int chosen = xxwidgets_script_panel_get_script(ui->script_panel);
-        if (!ui->script_count) return xxwidgets_widget_set_text(ui->status, "No unpack scripts for this file's format.");
-        if (chosen < 0 || (size_t)chosen >= ui->script_count) return xxwidgets_widget_set_text(ui->status, "Choose a script.");
+        if (!ui->script_count) return xxwidgets_widget_set_text(ui->status, TR("No unpack scripts for this file's format."));
+        if (chosen < 0 || (size_t)chosen >= ui->script_count) return xxwidgets_widget_set_text(ui->status, TR("Choose a script."));
         ui->request.script = ui->scripts[chosen];
         if (xxwidgets_script_panel_get_options(ui->script_panel, 0, ui->advanced_options, sizeof(ui->advanced_options), NULL) != XXWIDGETS_OK)
-            return xxwidgets_widget_set_text(ui->status, "The script settings are too long.");
+            return xxwidgets_widget_set_text(ui->status, TR("The script settings are too long."));
         snprintf(ui->unpack_options, sizeof(ui->unpack_options), "%s%s%s", ui->script_options, ui->script_options[0] && ui->advanced_options[0] ? "; " : "",
                  ui->advanced_options);
         ui->request.script_options = ui->unpack_options[0] ? ui->unpack_options : NULL;
@@ -1018,8 +1120,8 @@ static xxwidgets_status update_job(volkolak_ui *ui)
     ui->report_size = 0;
     ui->report[0] = 0;
     ui->worker = xx_thread_create(run_job, ui);
-    xxwidgets_status result = xxwidgets_widget_set_text(ui->status, !ui->worker ? "Unable to start the operation." :
-        ui->request.unpack ? "Scanning and unpacking..." : "Scanning...");
+    xxwidgets_status result = xxwidgets_widget_set_text(ui->status, !ui->worker ? TR("Unable to start the operation.") :
+        ui->request.unpack ? TR("Scanning and unpacking...") : TR("Scanning..."));
     if (result != XXWIDGETS_OK || !ui->worker || !ui->request.unpack) return result;
     return unpack_with_dialog(ui);
 }
@@ -1113,8 +1215,8 @@ static void event_handler(xxwidgets_app *app, const xxwidgets_event *event, void
         if (ui->worker) return;
         if (script_action == XXWIDGETS_SCRIPT_PANEL_ACTION_SCRIPT) ui->requested = ACTION_SCRIPT_INFO;
         else if (script_action == XXWIDGETS_SCRIPT_PANEL_ACTION_BROWSE) ui->requested = ACTION_BROWSE_OUTPUT;
-        else if (script_action == XXWIDGETS_SCRIPT_PANEL_ACTION_INVALID) (void)xxwidgets_widget_set_text(ui->status, "Enter a value, as in the Default column.");
-        else if (script_action == XXWIDGETS_SCRIPT_PANEL_ACTION_CHANGED) (void)xxwidgets_widget_set_text(ui->status, "Setting changed.");
+        else if (script_action == XXWIDGETS_SCRIPT_PANEL_ACTION_INVALID) (void)xxwidgets_widget_set_text(ui->status, TR("Enter a value, as in the Default column."));
+        else if (script_action == XXWIDGETS_SCRIPT_PANEL_ACTION_CHANGED) (void)xxwidgets_widget_set_text(ui->status, TR("Setting changed."));
         return;
     }
     if (event->type == XXWIDGETS_EVENT_SHORTCUT && event->widget == ui->window) action = event->value;
@@ -1448,6 +1550,17 @@ static void smoke_dialog_update(volkolak_ui *ui)
 int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
 {
     const char *program = backend == XXWIDGETS_BACKEND_TUI ? "CXVolkolakTUI" : "CXVolkolakGUI";
+    /* --translation FILE (or CXVOLKOLAK_TRANSLATION) picks a catalog for this
+     * run, ahead of the Language setting, as cdie's --translation. */
+    const char *translation = NULL;
+    if (!cxvolkolak_translation_arguments(&argc, argv, &translation)) {
+        fprintf(stderr, "%s: --translation needs a catalog path\n", program);
+        return 2;
+    }
+    if (!translation) {
+        const char *variable = getenv("CXVOLKOLAK_TRANSLATION");
+        if (variable && *variable) translation = variable;
+    }
 #ifdef CXVOLKOLAK_UI_SMOKE
     int scenario = argc >= 2 && smoke_scenario_known(argv[1]);
     if (!scenario &&
@@ -1504,6 +1617,12 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     if (!ui.mutex) return 1;
     result = xxwidgets_app_create(&config, &ui.app);
     if (result != XXWIDGETS_OK) goto cleanup;
+    /* The settings and the language come first: every caption is created in
+     * the chosen language. */
+    ui.settings = open_settings();
+    load_language(&ui);
+    result = open_translation(&ui, program, translation);
+    if (result != XXWIDGETS_OK) goto cleanup;
     result = xxwidgets_widget_create(ui.app, NULL, XXWIDGETS_WINDOW, "CXVolkolak", (xxwidgets_rect){0, 0, columns - 2, rows - 2}, &ui.window);
     if (result != XXWIDGETS_OK) goto cleanup;
     /* Screen (Tab) order: File name, the scan panel, the right column, the
@@ -1515,7 +1634,6 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     ui.recent_button = xxwidgets_file_name_bar_control(ui.file_bar, XXWIDGETS_FILE_NAME_BAR_RECENT);
     result = xxwidgets_recent_files_create(0, &ui.recent);
     if (result != XXWIDGETS_OK) goto cleanup;
-    ui.settings = open_settings();
     recent_load(&ui);
     if (argc == 2) result = xxwidgets_widget_set_text(ui.input, argv[1]);
     /* Without a native chooser (the terminal) Browse does nothing. */
@@ -1527,20 +1645,20 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     ui.report_button = xxwidgets_scan_panel_control(ui.panel, XXWIDGETS_SCAN_PANEL_REPORT);
     ui.log = xxwidgets_scan_panel_control(ui.panel, XXWIDGETS_SCAN_PANEL_LOG);
     result = xxwidgets_widget_set_enabled(ui.log, 0);
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.scan, "Scan (Ctrl+R)");
+    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.scan, TR("Scan (Ctrl+R)"));
     /* The list's box is captioned File type; choosing a type scans again. */
     if (result == XXWIDGETS_OK)
-        result = xxwidgets_widget_set_text(xxwidgets_scan_panel_control(ui.panel, XXWIDGETS_SCAN_PANEL_FILE_TYPE_LABEL), "File type");
+        result = xxwidgets_widget_set_text(xxwidgets_scan_panel_control(ui.panel, XXWIDGETS_SCAN_PANEL_FILE_TYPE_LABEL), TR("File type"));
     if (result == XXWIDGETS_OK)
         result = xxwidgets_widget_set_tooltip(xxwidgets_scan_panel_control(ui.panel, XXWIDGETS_SCAN_PANEL_FILE_TYPE),
-                                              "Scan as this file type (Automatic: DIE's choice)");
+                                              TR("Scan as this file type (Automatic: DIE's choice)"));
     if (result != XXWIDGETS_OK) goto cleanup;
     {
-        static const xxwidgets_side_panel_item side[] = {{SIDE_UNPACK, XXWIDGETS_BUTTON, "Unpack", XXWIDGETS_ICON_EXTRACT, 0},
-                                                         {SIDE_ADVANCED, XXWIDGETS_CHECKBOX, "Advanced", XXWIDGETS_ICON_NONE, 0},
-                                                         {SIDE_OPTIONS, XXWIDGETS_BUTTON, "Options", XXWIDGETS_ICON_OPTION, 1},
-                                                         {SIDE_ABOUT, XXWIDGETS_BUTTON, "About", XXWIDGETS_ICON_INFO, 1},
-                                                         {SIDE_EXIT, XXWIDGETS_BUTTON, "Exit", XXWIDGETS_ICON_EXIT, 1}};
+        const xxwidgets_side_panel_item side[] = {{SIDE_UNPACK, XXWIDGETS_BUTTON, TR("Unpack"), XXWIDGETS_ICON_EXTRACT, 0},
+                                                         {SIDE_ADVANCED, XXWIDGETS_CHECKBOX, TR("Advanced"), XXWIDGETS_ICON_NONE, 0},
+                                                         {SIDE_OPTIONS, XXWIDGETS_BUTTON, TR("Options"), XXWIDGETS_ICON_OPTION, 1},
+                                                         {SIDE_ABOUT, XXWIDGETS_BUTTON, TR("About"), XXWIDGETS_ICON_INFO, 1},
+                                                         {SIDE_EXIT, XXWIDGETS_BUTTON, TR("Exit"), XXWIDGETS_ICON_EXIT, 1}};
         result = xxwidgets_side_panel_create(ui.window, side, sizeof(side) / sizeof(*side), &ui.side);
     }
     if (result != XXWIDGETS_OK) goto cleanup;
@@ -1555,14 +1673,16 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     ui.output = xxwidgets_script_panel_control(ui.script_panel, XXWIDGETS_SCRIPT_PANEL_OUTPUT_PATH);
     ui.browse_output = xxwidgets_script_panel_control(ui.script_panel, XXWIDGETS_SCRIPT_PANEL_OUTPUT_BROWSE);
     if (!xxwidgets_file_dialog_available(ui.app)) result = xxwidgets_widget_set_enabled(ui.browse_output, 0);
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.advanced, "Choose the unpack script and its settings");
+    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.advanced, TR("Choose the unpack script and its settings"));
     if (result != XXWIDGETS_OK) goto cleanup;
     /* The shortcuts are in the tooltips. */
-    result = xxwidgets_widget_set_tooltip(ui.unpack, "Scan and unpack (Ctrl+U)");
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.options, "Options (Ctrl+O)");
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.about, "About (F1)");
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.quit, "Exit (Ctrl+Q)");
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_create(ui.app, ui.window, XXWIDGETS_LABEL, "Ready.", (xxwidgets_rect){1, 23, 60, 1}, &ui.status);
+    result = xxwidgets_widget_set_tooltip(ui.unpack, TR("Scan and unpack (Ctrl+U)"));
+    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.options, TR("Options (Ctrl+O)"));
+    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.about, TR("About (F1)"));
+    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.quit, TR("Exit (Ctrl+Q)"));
+    if (result == XXWIDGETS_OK) result = xxwidgets_widget_create(ui.app, ui.window, XXWIDGETS_LABEL, TR("Ready."), (xxwidgets_rect){1, 23, 60, 1}, &ui.status);
+    if (result == XXWIDGETS_OK && ui.catalog_failed)
+        result = xxwidgets_widget_set_text(ui.status, "The translation for the chosen language cannot be loaded; using English.");
     if (result == XXWIDGETS_OK) result = size_window(&ui, 1);
     if (result != XXWIDGETS_OK) goto cleanup;
     result = xxwidgets_font_options_init(&ui.fonts);
@@ -1611,6 +1731,7 @@ cleanup:
     xxwidgets_recent_files_destroy(ui.recent);
     if (ui.settings) xx_settings_destroy(ui.settings);
     if (ui.window) (void)xxwidgets_widget_destroy(ui.window);
+    cxvolkolak_tr_bind(NULL);
     if (ui.app) (void)xxwidgets_app_destroy(ui.app);
     if (result != XXWIDGETS_OK) fprintf(stderr, "%s: %s\n", program, xxwidgets_status_string(result));
     return exit_code;

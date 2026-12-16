@@ -179,6 +179,16 @@ static char *asset_root(const char *program, const char *override, const char *n
     return xx_fs_path_native(source);
 }
 
+char *cxvolkolak_translations_dir(const char *program)
+{
+    char *root = asset_root(program, NULL, "translations", CXVOLKOLAK_SOURCE_TRANSLATIONS);
+    if (root && !xx_fs_is_dir(root)) {
+        xx_mem_free(root);
+        root = NULL;
+    }
+    return root;
+}
+
 const char *cxvolkolak_script_folder(const char *input)
 {
     unsigned char h[64] = {0};
