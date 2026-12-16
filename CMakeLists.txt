@@ -352,16 +352,31 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
     endif()
     cxvolkolak_configure(cxvolkolak_ui)
 
+    # XVolkolak's application icon: Contents/Resources in the macOS bundle,
+    # icon resource 1 in the Windows executables (res/, src/cxvolkolak.rc).
+    set(_cxv_icon_icns "${CMAKE_CURRENT_SOURCE_DIR}/res/macos/cxvolkolak.icns")
+    set(_cxv_icon_rc)
+    if(WIN32)
+        set(_cxv_icon_rc src/cxvolkolak.rc)
+        set_property(SOURCE src/cxvolkolak.rc APPEND PROPERTY OBJECT_DEPENDS
+            "${CMAKE_CURRENT_SOURCE_DIR}/res/windows/cxvolkolak.ico")
+    endif()
+
     if(CXVOLKOLAK_BUILD_TUI)
-        add_executable(CXVolkolakTUI src/tui.c)
+        add_executable(CXVolkolakTUI src/tui.c ${_cxv_icon_rc})
         target_link_libraries(CXVolkolakTUI PRIVATE cxvolkolak_ui)
         cxvolkolak_configure(CXVolkolakTUI)
         list(APPEND _cxv_frontends CXVolkolakTUI)
     endif()
     if(CXVOLKOLAK_BUILD_GUI)
-        add_executable(CXVolkolakGUI WIN32 MACOSX_BUNDLE src/gui.c)
+        add_executable(CXVolkolakGUI WIN32 MACOSX_BUNDLE src/gui.c ${_cxv_icon_rc})
+        if(APPLE)
+            target_sources(CXVolkolakGUI PRIVATE "${_cxv_icon_icns}")
+            set_source_files_properties("${_cxv_icon_icns}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+        endif()
         target_link_libraries(CXVolkolakGUI PRIVATE cxvolkolak_ui)
         set_target_properties(CXVolkolakGUI PROPERTIES
+            MACOSX_BUNDLE_ICON_FILE "cxvolkolak.icns"
             MACOSX_BUNDLE_BUNDLE_NAME "CXVolkolak"
             MACOSX_BUNDLE_GUI_IDENTIFIER "org.horsicq.CXVolkolak"
             MACOSX_BUNDLE_SHORT_VERSION_STRING "${CXVolkolak_VERSION}"
@@ -460,6 +475,14 @@ install(DIRECTORY "${CXVOLKOLAK_XXDEBUGSCRIPT_SOURCE_DIR}/debugscripts/"
     DESTINATION "${CMAKE_INSTALL_DATADIR}/CXVolkolak/debugscripts"
     FILES_MATCHING PATTERN "*.ds" PATTERN "test_*.ds" EXCLUDE)
 install(FILES README.md DESTINATION "${CMAKE_INSTALL_DOCDIR}")
+# Linux and other freedesktop systems: the menu entry and its icons.
+if(TARGET CXVolkolakGUI AND NOT WIN32 AND NOT APPLE)
+    install(FILES res/linux/cxvolkolak.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")
+    foreach(_cxv_icon_size 16 20 24 32 48 256)
+        install(FILES "res/linux/hicolor/${_cxv_icon_size}x${_cxv_icon_size}/apps/cxvolkolak.png"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/${_cxv_icon_size}x${_cxv_icon_size}/apps")
+    endforeach()
+endif()
 
 set(CPACK_GENERATOR ZIP)
 set(CPACK_PACKAGE_NAME CXVolkolak)

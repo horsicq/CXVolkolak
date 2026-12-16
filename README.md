@@ -165,6 +165,12 @@ On Windows, run the dependency command in Git Bash. On Linux, the GUI needs
 GTK 3 development libraries. Use `-DCXVOLKOLAK_BUILD_GUI=OFF` for a build without
 the desktop frontend. See [packaging](packaging/README.md) for portable ZIPs.
 
+The application icon is XVolkolak's, in `res/`: `res/macos/cxvolkolak.icns` is
+the macOS bundle icon, `res/windows/cxvolkolak.ico` is icon resource 1 of the
+Windows executables (`src/cxvolkolak.rc`), which xxwidgets gives its windows,
+and on Linux `cmake --install` adds `res/linux/cxvolkolak.desktop` with the
+hicolor icons.
+
 The ownCloud source tree uses the adjacent `_mylibs` folder. Set
 `CXVOLKOLAK_*_SOURCE_DIR` and `CXVOLKOLAK_DIE_DB` to override dependency paths.
 For this ownCloud checkout on Windows, `F:\owncloud_build\CXVolkolak\build.bat`

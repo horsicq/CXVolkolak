@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CXVolkolak
+GenericName=Unpacker
+Comment=Unpack executables with Detect It Easy scripts and an emulator
+Exec=CXVolkolakGUI %f
+Icon=cxvolkolak
+Terminal=false
+Categories=Development;Utility;
