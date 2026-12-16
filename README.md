@@ -20,7 +20,11 @@ CXVolkolakTUI
 The GUI and TUI main window follows Detect It Easy's layout:
 
 - a **File name** bar at the top, with a browse button (a file picker in the
-  GUI);
+  GUI) and, as in Detect It Easy, a **Recent files** button on its left. It
+  lists the last 16 files opened or scanned, most recent first, and ends with
+  *Clear recent files*; it is greyed out while the list is empty. The list is
+  kept in the user's settings (key `RecentFiles`); set `CXVOLKOLAK_SETTINGS`
+  to an INI file path to use that file instead;
 - the scan result view: Detect It Easy's **File type** list, the Endianness,
   Mode, Architecture and Type boxes, the
   result tree, and under it DIE's Flags and Database selectors, **Log**, **>**,
@@ -251,7 +255,7 @@ file exists, CMake compiles it into `CXVolkolakGUISmoke`
 (`CXVOLKOLAK_UI_SMOKE_SCENARIOS`) and adds a test for each
 `private_tests/private_gui_<scenario>.cmake` it finds:
 `CXVolkolak.PrivateGUILayout`, `PrivateGUIErrors`, `PrivateGUIKeys`,
-`PrivateGUIOptions` and `PrivateGUILog`. They press the real controls with
+`PrivateGUIOptions`, `PrivateGUILog` and `PrivateGUIRecent`. They press the real controls with
 xxwidgets' inspection API (`xxwidgets_widget_click`, `xxwidgets_widget_select`,
 `xxwidgets_widget_child`) and drive the modal dialogs through
 `xxwidgets_app_set_modal_poll`. Without the file the smoke build has only the

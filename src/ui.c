@@ -5,11 +5,13 @@
 #include "unpack_summary.h"
 #include <xxfclib/data/xx_pd.h>
 #include <xxfclib/rt/xx_rt.h>
+#include <xxfclib/settings/xx_settings.h>
 #include <xxfclib/scan/xx_scan.h>
 #include <xxfclib/threads/xx_threads.h>
 #include <xxwidgets/xxwidgets_options_pages.h>
 #include <xxwidgets/xxwidgets_process.h>
 #include <xxwidgets/xxwidgets_file_name_bar.h>
+#include <xxwidgets/xxwidgets_recent_files.h>
 #include <xxwidgets/xxwidgets_combobox.h>
 #include <xxwidgets/xxwidgets_scan_panel.h>
 #include <xxwidgets/xxwidgets_script_panel.h>
@@ -20,11 +22,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 
 #ifdef _WIN32
 #include <windows.h>
 #include <shellapi.h>
 #else
+#include <limits.h>
 #include <sys/ioctl.h>
 #include <unistd.h>
 #endif
@@ -45,8 +49,13 @@ enum {
     ACTION_LOG,
     ACTION_REPORT,
     ACTION_ABOUT,
-    ACTION_SCRIPT_INFO
+    ACTION_SCRIPT_INFO,
+    ACTION_RECENT
 };
+
+/* The Recent files list, kept in the settings as Detect It Easy keeps its
+ * own: a string list, most recent first. */
+#define RECENT_FILES_KEY "RecentFiles"
 
 #define SCRIPTS_MAX 256
 /* The embedded About picture (cmake/embed_file.cmake). */
@@ -64,6 +73,11 @@ typedef struct volkolak_ui {
     xxwidgets_widget *window, *input, *output, *status;
     xxwidgets_widget *browse, *browse_output, *unpack, *options, *about, *quit;
     xxwidgets_file_name_bar *file_bar;
+    /* Recent files: the bar's own button, the list and the settings store
+     * that keeps it between runs. */
+    xxwidgets_widget *recent_button;
+    xxwidgets_recent_files *recent;
+    xx_settings *settings;
     xxwidgets_side_panel *side;
     int minimum_columns, minimum_rows;
     /* DIE's result view. scan, report and log are the panel's own (borrowed)
@@ -608,6 +622,75 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     return xxwidgets_widget_set_text(ui->status, "Options saved for this session.");
 }
 
+/* The settings store: CXVOLKOLAK_SETTINGS names an INI file to use instead
+ * of the user's own settings. The smoke build never touches those: without
+ * the variable it keeps its settings in memory. */
+static xx_settings *open_settings(void)
+{
+    const char *path = getenv("CXVOLKOLAK_SETTINGS");
+    xx_settings *settings;
+    if (path && *path) settings = xx_settings_create_ini(path);
+    else {
+#ifdef CXVOLKOLAK_UI_SMOKE
+        settings = xx_settings_create_memory();
+#else
+        settings = xx_settings_create_native("horsicq", "CXVolkolak");
+#endif
+    }
+    /* A missing store is an empty one. */
+    if (settings) (void)xx_settings_load(settings);
+    return settings;
+}
+
+/* Recent files is greyed out while its list is empty. */
+static void recent_show(volkolak_ui *ui)
+{
+    if (ui->file_bar) (void)xxwidgets_file_name_bar_set_recent_available(ui->file_bar, xxwidgets_recent_files_count(ui->recent) != 0);
+}
+
+static void recent_load(volkolak_ui *ui)
+{
+    const xx_settings_value *value = ui->settings ? xx_settings_get(ui->settings, RECENT_FILES_KEY) : NULL;
+    if (value && value->type == XX_SETTINGS_VALUE_STRING_LIST)
+        (void)xxwidgets_recent_files_set_all(ui->recent, value->data.list.items, value->data.list.count);
+    recent_show(ui);
+}
+
+static void recent_save(volkolak_ui *ui)
+{
+    const char *items[XXWIDGETS_RECENT_FILES_MAX_LIMIT];
+    size_t count = xxwidgets_recent_files_count(ui->recent);
+    recent_show(ui);
+    if (!ui->settings) return;
+    for (size_t i = 0; i < count; ++i) items[i] = xxwidgets_recent_files_get(ui->recent, i);
+    if (count) {
+        xx_settings_value value;
+        memset(&value, 0, sizeof(value));
+        value.type = XX_SETTINGS_VALUE_STRING_LIST;
+        value.data.list.items = items;
+        value.data.list.count = count;
+        if (xx_settings_set(ui->settings, RECENT_FILES_KEY, &value) != XXFC_OK) return;
+    } else (void)xx_settings_remove(ui->settings, RECENT_FILES_KEY);
+    (void)xx_settings_save(ui->settings);
+}
+
+/* An existing file that was opened (Browse) or scanned goes to the top of
+ * Recent files, by its full path. A path that names no file is left out. */
+static void recent_remember(volkolak_ui *ui, const char *path)
+{
+    struct stat info;
+    if (!ui->recent || !path || !*path || stat(path, &info) != 0 || !(info.st_mode & S_IFREG)) return;
+#ifdef _WIN32
+    char full[4096];
+    if (!_fullpath(full, path, sizeof(full))) return;
+    if (xxwidgets_recent_files_add(ui->recent, full) == XXWIDGETS_OK) recent_save(ui);
+#else
+    char *full = realpath(path, NULL);
+    if (full && xxwidgets_recent_files_add(ui->recent, full) == XXWIDGETS_OK) recent_save(ui);
+    free(full);
+#endif
+}
+
 /* Another input file: the last file's results (tree, file information,
  * Log) no longer apply, as in Detect It Easy when it opens a file. */
 static void forget_results(volkolak_ui *ui)
@@ -830,6 +913,23 @@ static xxwidgets_status update_job(volkolak_ui *ui)
         ui->requested = 0;
         return log ? xxwidgets_text_dialog(ui->window, "Log", ui->report) : xxwidgets_scan_panel_show_report(ui->panel);
     }
+    if (ui->requested == ACTION_RECENT) {
+        char path[4096];
+        xxwidgets_recent_files_outcome outcome = XXWIDGETS_RECENT_FILES_CANCELLED;
+        ui->requested = 0;
+        xxwidgets_status result = xxwidgets_recent_files_dialog(ui->window, ui->recent, path, sizeof(path), &outcome);
+        if (result == XXWIDGETS_OK && outcome == XXWIDGETS_RECENT_FILES_CHOSEN) {
+            /* As Browse: the file is the new input; Scan or Unpack it next. */
+            result = xxwidgets_widget_set_text(ui->input, path);
+            ui->scripts_stale = ui->types_stale = 1;
+            forget_results(ui);
+            recent_save(ui);
+        } else if (result == XXWIDGETS_OK && outcome == XXWIDGETS_RECENT_FILES_CLEARED) {
+            recent_save(ui);
+            result = xxwidgets_widget_set_text(ui->status, "Recent files cleared.");
+        }
+        return result;
+    }
     if (ui->requested == ACTION_BROWSE || ui->requested == ACTION_BROWSE_OUTPUT) {
         int output = ui->requested == ACTION_BROWSE_OUTPUT;
         char *path = NULL, current[4096] = "";
@@ -843,6 +943,7 @@ static xxwidgets_status update_job(volkolak_ui *ui)
         if (result == XXWIDGETS_OK && accepted && !output) {
             ui->scripts_stale = ui->types_stale = 1;
             forget_results(ui);
+            recent_remember(ui, path);
         }
         free(path);
         return result;
@@ -859,6 +960,7 @@ static xxwidgets_status update_job(volkolak_ui *ui)
     if (!ui->advanced_on) snprintf(ui->output_path, sizeof(ui->output_path), "%s", ui->smoke_output);
 #endif
     if (!*ui->input_path) return xxwidgets_widget_set_text(ui->status, "Enter an input file path.");
+    recent_remember(ui, ui->input_path);
     if (refresh_types(ui, ui->input_path) != XXWIDGETS_OK) return xxwidgets_widget_set_text(ui->status, "Cannot list the file types.");
     ui->request.file_type = chosen_type(ui);
     snprintf(ui->scanned_for, sizeof(ui->scanned_for), "%s", ui->input_path);
@@ -1014,6 +1116,7 @@ static void event_handler(xxwidgets_app *app, const xxwidgets_event *event, void
         if (event->widget == ui->scan) action = ACTION_SCAN;
         else if (event->widget == ui->unpack) action = ACTION_UNPACK;
         else if (event->widget == ui->browse) action = ACTION_BROWSE;
+        else if (event->widget == ui->recent_button) action = ACTION_RECENT;
         else if (event->widget == ui->browse_output) action = ACTION_BROWSE_OUTPUT;
         else if (event->widget == ui->options) action = ACTION_OPTIONS;
         else if (event->widget == ui->about) action = ACTION_ABOUT;
@@ -1399,10 +1502,15 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     if (result != XXWIDGETS_OK) goto cleanup;
     /* Screen (Tab) order: File name, the scan panel, the right column, the
      * script panel (Advanced), the status line. */
-    result = xxwidgets_file_name_bar_create(ui.window, XXWIDGETS_FILE_NAME_BAR_NO_RECENT, &ui.file_bar);
+    result = xxwidgets_file_name_bar_create(ui.window, 0, &ui.file_bar);
     if (result != XXWIDGETS_OK) goto cleanup;
     ui.input = xxwidgets_file_name_bar_control(ui.file_bar, XXWIDGETS_FILE_NAME_BAR_PATH);
     ui.browse = xxwidgets_file_name_bar_control(ui.file_bar, XXWIDGETS_FILE_NAME_BAR_BROWSE);
+    ui.recent_button = xxwidgets_file_name_bar_control(ui.file_bar, XXWIDGETS_FILE_NAME_BAR_RECENT);
+    result = xxwidgets_recent_files_create(0, &ui.recent);
+    if (result != XXWIDGETS_OK) goto cleanup;
+    ui.settings = open_settings();
+    recent_load(&ui);
     if (argc == 2) result = xxwidgets_widget_set_text(ui.input, argv[1]);
     /* Without a native chooser (the terminal) Browse does nothing. */
     if (result == XXWIDGETS_OK && !xxwidgets_file_dialog_available(ui.app)) result = xxwidgets_widget_set_enabled(ui.browse, 0);
@@ -1494,6 +1602,8 @@ cleanup:
     if (ui.side) (void)xxwidgets_side_panel_destroy(ui.side);
     if (ui.panel) (void)xxwidgets_scan_panel_destroy(ui.panel);
     if (ui.file_bar) (void)xxwidgets_file_name_bar_destroy(ui.file_bar);
+    xxwidgets_recent_files_destroy(ui.recent);
+    if (ui.settings) xx_settings_destroy(ui.settings);
     if (ui.window) (void)xxwidgets_widget_destroy(ui.window);
     if (ui.app) (void)xxwidgets_app_destroy(ui.app);
     if (result != XXWIDGETS_OK) fprintf(stderr, "%s: %s\n", program, xxwidgets_status_string(result));

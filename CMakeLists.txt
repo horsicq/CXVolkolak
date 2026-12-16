@@ -325,8 +325,28 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
         DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/images/about.png" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/embed_file.cmake"
         VERBATIM)
     set(_cxv_about_sources "${CMAKE_CURRENT_BINARY_DIR}/cxvolkolak_about_image.c" src/about_png.c src/about_png.h)
+    # The GUI keeps Recent files in xxfclib settings, which xxfclib's
+    # native_emul profile leaves out: build just the settings store here.
+    set(_cxv_settings_dir "${CXVOLKOLAK_XXFCLIB_SOURCE_DIR}/src/settings")
+    set(_cxv_settings_sources
+        "${_cxv_settings_dir}/xx_settings.c"
+        "${_cxv_settings_dir}/xx_settings_ini.c"
+        "${_cxv_settings_dir}/xx_settings_value.c"
+        "${CXVOLKOLAK_XXFCLIB_SOURCE_DIR}/src/global/xx_settings_global.c")
+    if(WIN32)
+        list(APPEND _cxv_settings_sources "${_cxv_settings_dir}/platforms/xx_settings_file_windows.c" "${_cxv_settings_dir}/platforms/xx_settings_windows.c")
+    elseif(APPLE)
+        list(APPEND _cxv_settings_sources "${_cxv_settings_dir}/platforms/xx_settings_file_posix.c" "${_cxv_settings_dir}/platforms/xx_settings_macos.c")
+    else()
+        list(APPEND _cxv_settings_sources "${_cxv_settings_dir}/platforms/xx_settings_file_posix.c" "${_cxv_settings_dir}/platforms/xx_settings_posix.c")
+    endif()
+    add_library(cxvolkolak_settings STATIC ${_cxv_settings_sources})
+    target_link_libraries(cxvolkolak_settings PUBLIC xxfclib::xxfclib)
+    if(APPLE)
+        target_link_libraries(cxvolkolak_settings PUBLIC "-framework CoreFoundation")
+    endif()
     add_library(cxvolkolak_ui STATIC src/ui.c src/ui.h ${_cxv_about_sources})
-    target_link_libraries(cxvolkolak_ui PUBLIC cxvolkolak_core xxwidgets::xxwidgets)
+    target_link_libraries(cxvolkolak_ui PUBLIC cxvolkolak_core xxwidgets::xxwidgets cxvolkolak_settings)
     if(WIN32)
         target_link_libraries(cxvolkolak_ui PUBLIC shell32)
     endif()
@@ -361,7 +381,7 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
                 target_compile_definitions(CXVolkolakGUISmoke PRIVATE "CXVOLKOLAK_UI_SMOKE_SCENARIOS=\"${_cxv_gui_scenarios}\"")
                 set_property(SOURCE src/ui.c TARGET_DIRECTORY CXVolkolakGUISmoke APPEND PROPERTY OBJECT_DEPENDS "${_cxv_gui_scenarios}")
             endif()
-            target_link_libraries(CXVolkolakGUISmoke PRIVATE cxvolkolak_core xxwidgets::xxwidgets)
+            target_link_libraries(CXVolkolakGUISmoke PRIVATE cxvolkolak_core xxwidgets::xxwidgets cxvolkolak_settings)
             if(WIN32)
                 target_link_libraries(CXVolkolakGUISmoke PRIVATE shell32)
             endif()
@@ -396,7 +416,7 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
             # One test per scenario in gui_smoke_scenarios.c, each with its own
             # script: layout, error paths, shortcuts and busy guards, the
             # Options dialog, the Log and report windows.
-            foreach(_cxv_gui_case layout errors keys options log)
+            foreach(_cxv_gui_case layout errors keys options log recent)
                 set(_cxv_gui_script "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_gui_${_cxv_gui_case}.cmake")
                 if(EXISTS "${_cxv_gui_scenarios}" AND EXISTS "${_cxv_gui_script}")
                     string(SUBSTRING "${_cxv_gui_case}" 0 1 _cxv_first)
