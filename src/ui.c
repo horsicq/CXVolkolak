@@ -1,3 +1,7 @@
+#if !defined(_WIN32) && !defined(_XOPEN_SOURCE)
+#define _XOPEN_SOURCE 700
+#endif
+
 #include "ui.h"
 #include "about_png.h"
 #include "app.h"
@@ -679,12 +683,14 @@ static void recent_save(volkolak_ui *ui)
 static void recent_remember(volkolak_ui *ui, const char *path)
 {
     struct stat info;
-    if (!ui->recent || !path || !*path || stat(path, &info) != 0 || !(info.st_mode & S_IFREG)) return;
+    if (!ui->recent || !path || !*path || stat(path, &info) != 0) return;
 #ifdef _WIN32
     char full[4096];
+    if ((info.st_mode & _S_IFMT) != _S_IFREG) return;
     if (!_fullpath(full, path, sizeof(full))) return;
     if (xxwidgets_recent_files_add(ui->recent, full) == XXWIDGETS_OK) recent_save(ui);
 #else
+    if (!S_ISREG(info.st_mode)) return;
     char *full = realpath(path, NULL);
     if (full && xxwidgets_recent_files_add(ui->recent, full) == XXWIDGETS_OK) recent_save(ui);
     free(full);
