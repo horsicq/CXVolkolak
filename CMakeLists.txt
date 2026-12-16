@@ -416,7 +416,7 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
             # One test per scenario in gui_smoke_scenarios.c, each with its own
             # script: layout, error paths, shortcuts and busy guards, the
             # Options dialog, the Log and report windows.
-            foreach(_cxv_gui_case layout errors keys options log recent)
+            foreach(_cxv_gui_case layout errors keys options log recent autoscan)
                 set(_cxv_gui_script "${CMAKE_CURRENT_SOURCE_DIR}/private_tests/private_gui_${_cxv_gui_case}.cmake")
                 if(EXISTS "${_cxv_gui_scenarios}" AND EXISTS "${_cxv_gui_script}")
                     string(SUBSTRING "${_cxv_gui_case}" 0 1 _cxv_first)

@@ -84,11 +84,14 @@ the full message log (script output, the output paths and any errors).
 - **Scan**: DIE's flags (deep, heuristic, verbose, aggressive, hide unknown,
   format) and the custom database, which loads the `db_custom` folder next to
   the database folder. These are the same settings as the selectors under the
-  result view.
+  result view. Under them, **Scan after open** (on by default, as in Detect It
+  Easy): a file opened with Browse, from Recent files or on the command line
+  is scanned at once.
 - **Unpack**: the xxdebug emulator adapter (`--debug-emul`) and script options.
 - **Fonts**: the application fonts.
 
-Options last for the session; they aren't saved.
+Scan after open is saved in the settings (key `ScanAfterOpen`), with Recent
+files; the other options last for the session only.
 
 **About** (F1) opens a modal About dialog laid out as Detect It Easy's: its
 picture on the left (`src/images/about.png`, a plain green placeholder for now,
@@ -255,7 +258,7 @@ file exists, CMake compiles it into `CXVolkolakGUISmoke`
 (`CXVOLKOLAK_UI_SMOKE_SCENARIOS`) and adds a test for each
 `private_tests/private_gui_<scenario>.cmake` it finds:
 `CXVolkolak.PrivateGUILayout`, `PrivateGUIErrors`, `PrivateGUIKeys`,
-`PrivateGUIOptions`, `PrivateGUILog` and `PrivateGUIRecent`. They press the real controls with
+`PrivateGUIOptions`, `PrivateGUILog`, `PrivateGUIRecent` and `PrivateGUIAutoscan`. They press the real controls with
 xxwidgets' inspection API (`xxwidgets_widget_click`, `xxwidgets_widget_select`,
 `xxwidgets_widget_child`) and drive the modal dialogs through
 `xxwidgets_app_set_modal_poll`. Without the file the smoke build has only the
