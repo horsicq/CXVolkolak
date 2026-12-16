@@ -478,10 +478,12 @@ install(FILES README.md DESTINATION "${CMAKE_INSTALL_DOCDIR}")
 # Linux and other freedesktop systems: the menu entry and its icons.
 if(TARGET CXVolkolakGUI AND NOT WIN32 AND NOT APPLE)
     install(FILES res/linux/cxvolkolak.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications")
-    foreach(_cxv_icon_size 16 20 24 32 48 256)
+    foreach(_cxv_icon_size 16 20 24 32 48 64 128 256 512)
         install(FILES "res/linux/hicolor/${_cxv_icon_size}x${_cxv_icon_size}/apps/cxvolkolak.png"
             DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/${_cxv_icon_size}x${_cxv_icon_size}/apps")
     endforeach()
+    install(FILES res/linux/hicolor/scalable/apps/cxvolkolak.svg
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps")
 endif()
 
 set(CPACK_GENERATOR ZIP)
