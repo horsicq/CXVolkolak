@@ -1,4 +1,0 @@
-/* cxvolkolak.rc - Windows resources for the CXVolkolak frontends: the
- * application icon (XVolkolak's). xxwidgets gives its windows icon 1. */
-
-1 ICON "../res/windows/cxvolkolak.ico"

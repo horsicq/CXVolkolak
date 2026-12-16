@@ -60,8 +60,6 @@ enum {
 /* The Recent files list, kept in the settings as Detect It Easy keeps its
  * own: a string list, most recent first. */
 #define RECENT_FILES_KEY "RecentFiles"
-/* Options > Scan > Scan after open, as in Detect It Easy (on by default). */
-#define SCAN_AFTER_OPEN_KEY "ScanAfterOpen"
 
 #define SCRIPTS_MAX 256
 /* The embedded About picture (cmake/embed_file.cmake). */
@@ -114,8 +112,6 @@ typedef struct volkolak_ui {
     long long started_ms;
     /* Options > Unpack and Fonts. */
     int debug_emul;
-    /* Opening a file (Browse, Recent files, the command line) scans it. */
-    int scan_after_open;
     char script_options[1024];
     xxwidgets_font_options fonts;
     size_t options_page;
@@ -591,12 +587,8 @@ static xxwidgets_status about_dialog(volkolak_ui *ui)
 
 /* Options: Detect It Easy's common dialog with its Scan and Fonts pages and
  * CXVolkolak's Unpack page. Scan edits the scan bar's Flags and Database. */
-static void save_scan_after_open(volkolak_ui *ui);
-static void forget_results(volkolak_ui *ui);
-
 static xxwidgets_status options_dialog(volkolak_ui *ui)
 {
-    xxwidgets_scan_page_values scan_values;
     xxwidgets_scan_options scan;
     xxwidgets_font_options fonts = ui->fonts;
     char script_options[sizeof(ui->script_options)];
@@ -613,9 +605,7 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     memcpy(script_options, ui->script_options, sizeof(script_options));
     xxwidgets_status result = xxwidgets_scan_panel_get_flags(ui->panel, &scan.flags);
     if (result == XXWIDGETS_OK) result = xxwidgets_scan_panel_get_databases(ui->panel, &scan.databases);
-    scan_values.options = scan;
-    scan_values.scan_after_open = ui->scan_after_open != 0;
-    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_scan_values(&pages[0], "Scan", &scan_values);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_scan(&pages[0], "Scan", &scan);
     if (result == XXWIDGETS_OK) result = xxwidgets_options_page_form(&pages[1], "Unpack", &unpack_values);
     if (result == XXWIDGETS_OK) result = xxwidgets_options_page_fonts(&pages[2], "Fonts", &fonts);
     if (result == XXWIDGETS_OK) {
@@ -623,7 +613,6 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
         result = xxwidgets_options_pages_dialog(ui->window, "Options", pages, 3, &ui->options_page, &accepted);
     }
     if (result != XXWIDGETS_OK || !accepted) return result;
-    scan = scan_values.options;
     result = xxwidgets_scan_panel_set_flags(ui->panel, scan.flags);
     if (result == XXWIDGETS_OK) result = xxwidgets_scan_panel_set_databases(ui->panel, scan.databases);
     if (result == XXWIDGETS_OK) result = xxwidgets_app_set_font_options(ui->app, &fonts);
@@ -633,10 +622,6 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     if (result != XXWIDGETS_OK) return result;
     ui->fonts = fonts;
     ui->debug_emul = unpack[UNPACK_DEBUG_EMUL].value;
-    if (ui->scan_after_open != scan_values.scan_after_open) {
-        ui->scan_after_open = scan_values.scan_after_open;
-        save_scan_after_open(ui);
-    }
     memcpy(ui->script_options, script_options, sizeof(ui->script_options));
     return xxwidgets_widget_set_text(ui->status, "Options saved for this session.");
 }
@@ -659,32 +644,6 @@ static xx_settings *open_settings(void)
     /* A missing store is an empty one. */
     if (settings) (void)xx_settings_load(settings);
     return settings;
-}
-
-/* Scan after open is kept in the settings; it is on unless turned off. */
-static void load_scan_after_open(volkolak_ui *ui)
-{
-    const xx_settings_value *value = ui->settings ? xx_settings_get(ui->settings, SCAN_AFTER_OPEN_KEY) : NULL;
-    ui->scan_after_open = value && value->type == XX_SETTINGS_VALUE_BOOL ? value->data.boolean : 1;
-}
-
-static void save_scan_after_open(volkolak_ui *ui)
-{
-    xx_settings_value value;
-    if (!ui->settings) return;
-    memset(&value, 0, sizeof(value));
-    value.type = XX_SETTINGS_VALUE_BOOL;
-    value.data.boolean = ui->scan_after_open != 0;
-    if (xx_settings_set(ui->settings, SCAN_AFTER_OPEN_KEY, &value) == XXFC_OK) (void)xx_settings_save(ui->settings);
-}
-
-/* A file was opened: a new input, so the last results go. With Scan after
- * open it is scanned at once; otherwise Scan or Unpack it next. */
-static void file_opened(volkolak_ui *ui)
-{
-    ui->scripts_stale = ui->types_stale = 1;
-    forget_results(ui);
-    if (ui->scan_after_open) ui->requested = ACTION_SCAN;
 }
 
 /* Recent files is greyed out while its list is empty. */
@@ -966,10 +925,11 @@ static xxwidgets_status update_job(volkolak_ui *ui)
         ui->requested = 0;
         xxwidgets_status result = xxwidgets_recent_files_dialog(ui->window, ui->recent, path, sizeof(path), &outcome);
         if (result == XXWIDGETS_OK && outcome == XXWIDGETS_RECENT_FILES_CHOSEN) {
-            /* As Browse: the file is the new input. */
+            /* As Browse: the file is the new input; Scan or Unpack it next. */
             result = xxwidgets_widget_set_text(ui->input, path);
+            ui->scripts_stale = ui->types_stale = 1;
+            forget_results(ui);
             recent_save(ui);
-            if (result == XXWIDGETS_OK) file_opened(ui);
         } else if (result == XXWIDGETS_OK && outcome == XXWIDGETS_RECENT_FILES_CLEARED) {
             recent_save(ui);
             result = xxwidgets_widget_set_text(ui->status, "Recent files cleared.");
@@ -987,8 +947,9 @@ static xxwidgets_status update_job(volkolak_ui *ui)
                                                        output ? "Choose the output directory" : "Open executable", current, &path, &accepted);
         if (result == XXWIDGETS_OK && accepted) result = xxwidgets_widget_set_text(target, path);
         if (result == XXWIDGETS_OK && accepted && !output) {
+            ui->scripts_stale = ui->types_stale = 1;
+            forget_results(ui);
             recent_remember(ui, path);
-            file_opened(ui);
         }
         free(path);
         return result;
@@ -1556,7 +1517,6 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     if (result != XXWIDGETS_OK) goto cleanup;
     ui.settings = open_settings();
     recent_load(&ui);
-    load_scan_after_open(&ui);
     if (argc == 2) result = xxwidgets_widget_set_text(ui.input, argv[1]);
     /* Without a native chooser (the terminal) Browse does nothing. */
     if (result == XXWIDGETS_OK && !xxwidgets_file_dialog_available(ui.app)) result = xxwidgets_widget_set_enabled(ui.browse, 0);
@@ -1615,9 +1575,6 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     if (result != XXWIDGETS_OK) goto cleanup;
     result = xxwidgets_widget_focus(ui.input);
     if (result != XXWIDGETS_OK) goto cleanup;
-    /* A file given on the command line is opened: with Scan after open it is
-     * scanned as soon as the window is up. */
-    if (argc == 2 && ui.scan_after_open) ui.requested = ACTION_SCAN;
     while (ui.running) {
         if (backend == XXWIDGETS_BACKEND_TUI) {
             result = terminal_resize(&ui);

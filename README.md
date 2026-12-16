@@ -84,14 +84,11 @@ the full message log (script output, the output paths and any errors).
 - **Scan**: DIE's flags (deep, heuristic, verbose, aggressive, hide unknown,
   format) and the custom database, which loads the `db_custom` folder next to
   the database folder. These are the same settings as the selectors under the
-  result view. Under them, **Scan after open** (on by default, as in Detect It
-  Easy): a file opened with Browse, from Recent files or on the command line
-  is scanned at once.
+  result view.
 - **Unpack**: the xxdebug emulator adapter (`--debug-emul`) and script options.
 - **Fonts**: the application fonts.
 
-Scan after open is saved in the settings (key `ScanAfterOpen`), with Recent
-files; the other options last for the session only.
+Options last for the session; they aren't saved.
 
 **About** (F1) opens a modal About dialog laid out as Detect It Easy's: its
 picture on the left (`src/images/about.png`, a plain green placeholder for now,
@@ -164,15 +161,6 @@ cmake --build build --config Release
 On Windows, run the dependency command in Git Bash. On Linux, the GUI needs
 GTK 3 development libraries. Use `-DCXVOLKOLAK_BUILD_GUI=OFF` for a build without
 the desktop frontend. See [packaging](packaging/README.md) for portable ZIPs.
-
-The application icon is XVolkolak's wolf, redrawn as a vector in `res/`:
-`res/cxvolkolak.svg`, and `res/macos/cxvolkolak.svg` with the macOS rounded
-tile. `sh res/tools/make_icons.sh` (macOS 14 or later) renders the rest from
-them: `res/macos/cxvolkolak.icns` (16 to 1024 px) is the macOS bundle icon,
-`res/windows/cxvolkolak.ico` (16 to 256 px) is icon resource 1 of the Windows
-executables (`src/cxvolkolak.rc`), which xxwidgets gives its windows, and on
-Linux `cmake --install` adds `res/linux/cxvolkolak.desktop` with the hicolor
-PNGs and the scalable SVG.
 
 The ownCloud source tree uses the adjacent `_mylibs` folder. Set
 `CXVOLKOLAK_*_SOURCE_DIR` and `CXVOLKOLAK_DIE_DB` to override dependency paths.
@@ -267,7 +255,7 @@ file exists, CMake compiles it into `CXVolkolakGUISmoke`
 (`CXVOLKOLAK_UI_SMOKE_SCENARIOS`) and adds a test for each
 `private_tests/private_gui_<scenario>.cmake` it finds:
 `CXVolkolak.PrivateGUILayout`, `PrivateGUIErrors`, `PrivateGUIKeys`,
-`PrivateGUIOptions`, `PrivateGUILog`, `PrivateGUIRecent` and `PrivateGUIAutoscan`. They press the real controls with
+`PrivateGUIOptions`, `PrivateGUILog` and `PrivateGUIRecent`. They press the real controls with
 xxwidgets' inspection API (`xxwidgets_widget_click`, `xxwidgets_widget_select`,
 `xxwidgets_widget_child`) and drive the modal dialogs through
 `xxwidgets_app_set_modal_poll`. Without the file the smoke build has only the
