@@ -81,6 +81,31 @@ int main(void)
         {"PE: Installer: PackageForTheWeb (2.02.001) [InstallShield]", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE: SFX: PowerArchiver SFX Maker", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/sfx_PowerArchiver_SFX_Maker.ds"},
         {"PE: SFX: PowerArchiver Workshop", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/sfx_PowerArchiver_Workshop.ds"},
+        /* Changed and newly added PE signatures covered by debug scripts. */
+        {"PE32: Packer: MPRESS (2.01-2.19)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_MPRESS_win.ds"},
+        {"PE32: Packer: JExeCompressor(1.0)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_JExeCompressor_win.ds"},
+        {"PE32: Cryptor: ExeSax(0.9.1)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_ExeSax_win.ds"},
+        {"PE32: Protector: HidePE(0.1 by BGCorp)[VBOX 4.3 MTE]", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_HidePE_win.ds"},
+        {"PE32: Protector: HidePE (0.1 by BGCorp) [ASProtect 1.2 New Strain]", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_HidePE_win.ds"},
+        {"PE32: Protector: HidePE by BGCorp(0.1)[VBOX 4.3 MTE]", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE32: Protector: PESpin(1.33)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_PESpin_win.ds"},
+        {"PE32: Protector: Break-Into-Pattern(0.1)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/packer_BIP_win.ds"},
+        {"PE32: Cryptor: Anslym Crypter", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_AnslymPacker_win.ds"},
+        {"PE32: Protector: AnslymPacker[TEST]", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_AnslymPacker_win.ds"},
+        {"PE32: Protector: EazFuscator", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Eazfuscator_dotnet.ds"},
+        {"PE64: Protector: Oreans CodeVirtualizer", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Oreans_CodeVirtualizer_win.ds"},
+        {"PE64: Obfuscator: OLLVM", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/obfuscator_OLLVM_win.ds"},
+        {"PE64: Obfuscator: xVMP", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/obfuscator_xVMP_win.ds"},
+        {"PE64: Obfuscator: binprotect", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/obfuscator_binprotect_win.ds"},
+        {"PE64: Protector: Alcatraz", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Alcatraz_win.ds"},
+        {"PE64: Obfuscator: PERSES", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/obfuscator_PERSES_win.ds"},
+        {"PE64: Obfuscator: es3n1n/obfuscator", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/obfuscator_es3n1n_win.ds"},
+        /* New detections without a debug script stay unrouted. */
+        {"PE32: Protector: Venium(1.0)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE32: Packer: StosanPack(1.0.0)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE32: Protector: Bat2Exe", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE32: Obfuscator: CobraObfuscator", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE32: Protector: Enigma(5.70)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE: Compiler: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE: ../UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"ZIP: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
@@ -95,6 +120,26 @@ int main(void)
         if ((actual == NULL) != (cases[i].path == NULL) ||
             (actual && strcmp(actual, cases[i].path) != 0)) {
             fprintf(stderr, "Unexpected route for %s: %s\n", cases[i].detection, actual ? actual : "(none)");
+            return 1;
+        }
+    }
+    /* Specific routes win over overlapping generic detections (UPX, ASProtect). */
+    static const struct {
+        const char *detection;
+        int priority;
+    } priorities[] = {
+        {"PE32: Packer: JExeCompressor(1.0)", 1},
+        {"PE32: Protector: HidePE(0.1 by BGCorp)[VBOX 4.3 MTE]", 1},
+        {"PE32: Packer: ASPack(2.12-2.42)", 1},
+        {"PE32: Packer: FSG(1.0)", 1},
+        {"PE32: Packer: RLPack(1.16)[UPX 0.8x-1.2]", 2},
+        {"PE32: Packer: UPX(2.90)[NRV, brute]", 0},
+        {"PE32: Protector: ASProtect(1.23-2.56)", 0},
+    };
+    for (size_t i = 0; i < sizeof(priorities) / sizeof(*priorities); ++i) {
+        const xxdebugscript_die_route *route = xxdebugscript_die_lookup_text(priorities[i].detection, XXDEBUGSCRIPT_DIE_DEFAULT);
+        if (!route || route->priority != priorities[i].priority) {
+            fprintf(stderr, "Unexpected priority for %s: %d\n", priorities[i].detection, route ? route->priority : -1);
             return 1;
         }
     }
