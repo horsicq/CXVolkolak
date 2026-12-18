@@ -111,6 +111,7 @@ int main(void)
         {"PE32: Protector: Enigma (1.52 build 2008.11.28 1:47:15)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Enigma155_win.ds"},
         {"PE32: Protector: Enigma (1.52 build 2009.7.25 14:2:48)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Enigma168_win.ds"},
         {"PE32: Protector: Enigma (1.52 build 2010.1.1 0:0:0)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE64: Protector: Enigma", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Enigma820_win.ds"},
         /* New detections without a debug script stay unrouted. */
         {"PE32: Protector: Venium(1.0)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE32: Packer: StosanPack(1.0.0)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
@@ -149,6 +150,7 @@ int main(void)
         {"PE32: Protector: Obsidium", 1},
         {"PE32: Protector: Armadillo", 1},
         {"PE32: Protector: Enigma", 1},
+        {"PE64: Protector: Enigma", 1},
     };
     for (size_t i = 0; i < sizeof(priorities) / sizeof(*priorities); ++i) {
         const xxdebugscript_die_route *route = xxdebugscript_die_lookup_text(priorities[i].detection, XXDEBUGSCRIPT_DIE_DEFAULT);
