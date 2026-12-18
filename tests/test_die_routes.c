@@ -102,12 +102,17 @@ int main(void)
         {"PE64: Obfuscator: es3n1n/obfuscator", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/obfuscator_es3n1n_win.ds"},
         {"PE32: Protector: NTkrnl Protector (0.1)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_NTkrnl_win.ds"},
         {"PE32: Protector: NTkrnl Protector (0.15)", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_NTkrnl_win.ds"},
+        {"PE32: Protector: Obsidium", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Obsidium_win.ds"},
+        {"PE32: Protector: Armadillo", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Armadillo_win.ds"},
+        {"PE32: Protector: Armadillo (6.X-9.X)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE32: Protector: Armadillo (3.X-9.X)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
+        {"PE32: Protector: Enigma", XXDEBUGSCRIPT_DIE_DEFAULT, "PE/protector_Enigma_win.ds"},
+        {"PE32: Protector: Enigma(5.70)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         /* New detections without a debug script stay unrouted. */
         {"PE32: Protector: Venium(1.0)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE32: Packer: StosanPack(1.0.0)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE32: Protector: Bat2Exe", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE32: Obfuscator: CobraObfuscator", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
-        {"PE32: Protector: Enigma(5.70)", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE: Compiler: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"PE: ../UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
         {"ZIP: UPX", XXDEBUGSCRIPT_DIE_DEFAULT, NULL},
@@ -138,6 +143,9 @@ int main(void)
         {"PE32: Packer: UPX(2.90)[NRV, brute]", 0},
         {"PE32: Protector: ASProtect(1.23-2.56)", 0},
         {"PE32: Protector: NTkrnl Protector (0.1)", 1},
+        {"PE32: Protector: Obsidium", 1},
+        {"PE32: Protector: Armadillo", 1},
+        {"PE32: Protector: Enigma", 1},
     };
     for (size_t i = 0; i < sizeof(priorities) / sizeof(*priorities); ++i) {
         const xxdebugscript_die_route *route = xxdebugscript_die_lookup_text(priorities[i].detection, XXDEBUGSCRIPT_DIE_DEFAULT);
