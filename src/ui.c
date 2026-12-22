@@ -611,7 +611,7 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     xxwidgets_font_options fonts = ui->fonts;
     char script_options[sizeof(ui->script_options)];
     enum { UNPACK_DEBUG_EMUL = 1 };
-    xxwidgets_form_field unpack[] = {
+    xxwidgets_options_form_field unpack[] = {
         {XXWIDGETS_FORM_SECTION, TR("Emulator"), 0, 0, NULL, 0, NULL, NULL, 0},
         {XXWIDGETS_FORM_CHECKBOX, TR("Use the xxdebug emulator adapter (--debug-emul)"), ui->debug_emul, 0, NULL, 0, NULL, NULL, 0},
         {XXWIDGETS_FORM_SECTION, TR("Unpack script"), 0, 0, NULL, 0, NULL, NULL, 0},
@@ -636,7 +636,7 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     }
     for (size_t i = 0; i < language_count; ++i)
         if (strcmp(language_codes[i], ui->language) == 0) language_index = (int)i;
-    xxwidgets_form_field appearance[] = {
+    xxwidgets_options_form_field appearance[] = {
         {XXWIDGETS_FORM_COMBOBOX, TR(N_("Language")), language_index, strcmp(DEFAULT_LANGUAGE, CXVOLKOLAK_LANGUAGE_ENGLISH) == 0, NULL, 0, NULL,
          language_items, language_count},
         {XXWIDGETS_FORM_LABEL, TR(N_("Language changes apply after restarting.")), 0, 0, NULL, 0, NULL, NULL, 0}};
