@@ -22,7 +22,6 @@
 #include <xxwidgets/xxwidgets_scan_panel.h>
 #include <xxwidgets/xxwidgets_script_panel.h>
 #include <xxwidgets/xxwidgets_side_panel.h>
-#include <xxwidgets/xxwidgets_translation.h>
 
 #include <stdint.h>
 
@@ -600,9 +599,9 @@ static void save_language(volkolak_ui *ui);
 /* The language before any choice: the system's, as in Detect It Easy. The
  * smoke build starts in English so its checks see the English captions. */
 #ifdef CXVOLKOLAK_UI_SMOKE
-#define DEFAULT_LANGUAGE CXVOLKOLAK_LANGUAGE_ENGLISH
+#define DEFAULT_LANGUAGE XXWIDGETS_TR_ENGLISH
 #else
-#define DEFAULT_LANGUAGE CXVOLKOLAK_LANGUAGE_SYSTEM
+#define DEFAULT_LANGUAGE XXWIDGETS_TR_SYSTEM
 #endif
 
 static xxwidgets_status options_dialog(volkolak_ui *ui)
@@ -624,12 +623,12 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     const char *language_codes[2 + 64];
     size_t language_count = 0;
     int language_index = 0;
-    language_codes[language_count] = CXVOLKOLAK_LANGUAGE_SYSTEM;
+    language_codes[language_count] = XXWIDGETS_TR_SYSTEM;
     language_items[language_count++] = TR(N_("System"));
-    language_codes[language_count] = CXVOLKOLAK_LANGUAGE_ENGLISH;
+    language_codes[language_count] = XXWIDGETS_TR_ENGLISH;
     language_items[language_count++] = "English";
-    for (size_t i = 0; i < cxvolkolak_language_count() && language_count < sizeof(language_items) / sizeof(*language_items); ++i) {
-        const cxvolkolak_language *language = cxvolkolak_language_at(i);
+    for (size_t i = 0; i < xxwidgets_tr_language_count() && language_count < sizeof(language_items) / sizeof(*language_items); ++i) {
+        const xxwidgets_tr_language *language = xxwidgets_tr_language_at(i);
         if (!cxvolkolak_language_available(ui->request.program, language->code)) continue;
         language_codes[language_count] = language->code;
         language_items[language_count++] = language->name;
@@ -637,7 +636,7 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     for (size_t i = 0; i < language_count; ++i)
         if (strcmp(language_codes[i], ui->language) == 0) language_index = (int)i;
     xxwidgets_options_form_field appearance[] = {
-        {XXWIDGETS_FORM_COMBOBOX, TR(N_("Language")), language_index, strcmp(DEFAULT_LANGUAGE, CXVOLKOLAK_LANGUAGE_ENGLISH) == 0, NULL, 0, NULL,
+        {XXWIDGETS_FORM_COMBOBOX, TR(N_("Language")), language_index, strcmp(DEFAULT_LANGUAGE, XXWIDGETS_TR_ENGLISH) == 0, NULL, 0, NULL,
          language_items, language_count},
         {XXWIDGETS_FORM_LABEL, TR(N_("Language changes apply after restarting.")), 0, 0, NULL, 0, NULL, NULL, 0}};
     xxwidgets_form_page_values appearance_values = {appearance, sizeof(appearance) / sizeof(*appearance)};
@@ -705,7 +704,7 @@ static void load_language(volkolak_ui *ui)
         stored[value->data.buffer.size] = 0;
     }
     const char *text = stored[0] ? stored : fallback;
-    if (strcmp(text, CXVOLKOLAK_LANGUAGE_SYSTEM) != 0 && strcmp(text, CXVOLKOLAK_LANGUAGE_ENGLISH) != 0 && !cxvolkolak_language_find(text)) text = fallback;
+    if (strcmp(text, XXWIDGETS_TR_SYSTEM) != 0 && strcmp(text, XXWIDGETS_TR_ENGLISH) != 0 && !xxwidgets_tr_language_find(text)) text = fallback;
     snprintf(ui->language, sizeof(ui->language), "%s", text);
 }
 
@@ -727,7 +726,7 @@ static xxwidgets_status open_translation(volkolak_ui *ui, const char *program, c
 {
     size_t line = 0;
     xxwidgets_status status;
-    cxvolkolak_tr_bind(ui->app);
+    xxwidgets_tr_bind(ui->app);
     if (explicit_path) {
         status = xxwidgets_app_load_po_file(ui->app, explicit_path, &line);
         if (status != XXWIDGETS_OK) {
@@ -742,8 +741,8 @@ static xxwidgets_status open_translation(volkolak_ui *ui, const char *program, c
     if (path) {
         if (xxwidgets_app_load_po_file(ui->app, path, &line) == XXWIDGETS_OK) snprintf(ui->catalog, sizeof(ui->catalog), "%s", path);
         else ui->catalog_failed = 1;
-        xx_mem_free(path);
-    } else if (strcmp(ui->language, CXVOLKOLAK_LANGUAGE_SYSTEM) != 0 && strcmp(ui->language, CXVOLKOLAK_LANGUAGE_ENGLISH) != 0)
+        free(path);
+    } else if (strcmp(ui->language, XXWIDGETS_TR_SYSTEM) != 0 && strcmp(ui->language, XXWIDGETS_TR_ENGLISH) != 0)
         ui->catalog_failed = 1;
     return XXWIDGETS_OK;
 }
@@ -1553,7 +1552,7 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     /* --translation FILE (or CXVOLKOLAK_TRANSLATION) picks a catalog for this
      * run, ahead of the Language setting, as cdie's --translation. */
     const char *translation = NULL;
-    if (!cxvolkolak_translation_arguments(&argc, argv, &translation)) {
+    if (!xxwidgets_tr_arguments(&argc, argv, &translation)) {
         fprintf(stderr, "%s: --translation needs a catalog path\n", program);
         return 2;
     }
@@ -1731,7 +1730,7 @@ cleanup:
     xxwidgets_recent_files_destroy(ui.recent);
     if (ui.settings) xx_settings_destroy(ui.settings);
     if (ui.window) (void)xxwidgets_widget_destroy(ui.window);
-    cxvolkolak_tr_bind(NULL);
+    xxwidgets_tr_bind(NULL);
     if (ui.app) (void)xxwidgets_app_destroy(ui.app);
     if (result != XXWIDGETS_OK) fprintf(stderr, "%s: %s\n", program, xxwidgets_status_string(result));
     return exit_code;
