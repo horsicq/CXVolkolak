@@ -294,55 +294,55 @@ msgstr ""
 msgid "Scanning..."
 msgstr "در حال اسکن..."
 
-#: src/ui.c:1217
+#: src/ui.c:1225
 msgid "Enter a value, as in the Default column."
 msgstr ""
 
-#: src/ui.c:1218
+#: src/ui.c:1226
 msgid "Setting changed."
 msgstr ""
 
-#: src/ui.c:1647
+#: src/ui.c:1655
 msgid "Scan (Ctrl+R)"
 msgstr ""
 
-#: src/ui.c:1650
+#: src/ui.c:1658
 msgid "File type"
 msgstr "نوع فایل"
 
-#: src/ui.c:1653
+#: src/ui.c:1661
 msgid "Scan as this file type (Automatic: DIE's choice)"
 msgstr ""
 
-#: src/ui.c:1657
+#: src/ui.c:1665
 msgid "Advanced"
 msgstr "پیشرفته"
 
-#: src/ui.c:1659
+#: src/ui.c:1667
 msgid "About"
 msgstr "درباره"
 
-#: src/ui.c:1660
+#: src/ui.c:1668
 msgid "Exit"
 msgstr "خروج"
 
-#: src/ui.c:1675
+#: src/ui.c:1683
 msgid "Choose the unpack script and its settings"
 msgstr ""
 
-#: src/ui.c:1678
+#: src/ui.c:1686
 msgid "Scan and unpack (Ctrl+U)"
 msgstr ""
 
-#: src/ui.c:1679
+#: src/ui.c:1687
 msgid "Options (Ctrl+O)"
 msgstr ""
 
-#: src/ui.c:1680
+#: src/ui.c:1688
 msgid "About (F1)"
 msgstr ""
 
-#: src/ui.c:1681
+#: src/ui.c:1689
 msgid "Exit (Ctrl+Q)"
 msgstr ""
 
@@ -1083,6 +1083,10 @@ msgstr[1] "ساختارها"
 msgid "Select a structure to inspect its fields"
 msgstr "برای بررسی فیلدها یک ساختار انتخاب کنید"
 
+#: xxwidgets/src/xxwidgets_file_information.c:114
+msgid "No structures"
+msgstr ""
+
 #: xxwidgets/src/xxwidgets_file_information.c:245
 msgid "Cannot copy that much data"
 msgstr "این مقدار داده کپی نمی‌شود"
@@ -1559,9 +1563,34 @@ msgstr "پیدا کردن"
 msgid "Find All"
 msgstr "پیدا کردن همه"
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:195
+#, c-format
+msgid "%s is already used by \"%s\"."
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:225
+msgid "Press Ctrl, Alt or Meta with a key, or a function key."
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:270
 msgid "Shortcut"
 msgstr "میانبر"
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:272
+msgid "Press the new shortcut"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:273
+msgid "Clear"
+msgstr "پاک کردن"
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:276
+msgid "Reset All"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:337
+msgid "Shortcuts Editor"
+msgstr ""
 
 #: xxwidgets/src/xxwidgets_strings.c:82
 msgid "No string selected"
@@ -1771,69 +1800,69 @@ msgstr "چسباندن"
 msgid "Select All"
 msgstr "انتخاب همه"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2844
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2913
 #, c-format
 msgid "Hide %s"
 msgstr "پنهان کردن %s"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2846
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2915
 msgid "Hide Others"
 msgstr "پنهان کردن بقیه"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2849
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2918
 msgid "Show All"
 msgstr "دیدن همه"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2852
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2921
 #, c-format
 msgid "Quit %s"
 msgstr "خروج از %s"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2858
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2927
 msgid "Edit"
 msgstr "ویرایش"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2874
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2943
 msgid "Window"
 msgstr "پنجره"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2876
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2945
 msgid "Minimize"
 msgstr "کوچک کردن"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2877
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2946
 msgid "Zoom"
 msgstr "بزرگنمایی"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3279
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3351
 msgid "DIE signature source editor"
 msgstr "ویرایشگر منبع امضاهای DIE"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3280
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3352
 msgid "JavaScript signature editor. Tab indents; Control-Tab moves focus."
 msgstr "ویرایشگر امضای JavaScript. Tab تورفتگی می‌دهد؛ Control-Tab فوکوس را جابه‌جا می‌کند."
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3289
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3361
 msgid "Source code"
 msgstr "سورس کد"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3393
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3466
 msgid "File overview"
 msgstr "نمای کلی فایل"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3394
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3467
 msgid "File overview: click or drag to go to a file offset"
 msgstr "نمای کلی فایل: برای رفتن به یک آفست کلیک کنید یا بکشید"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3479
 msgid "Binary canvas. Arrow keys select pixels."
 msgstr "بوم دودویی. کلیدهای جهت‌دار پیکسل‌ها را انتخاب می‌کنند."
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3479
 msgid "Resizable panel splitter"
 msgstr "جداکننده پنل با اندازه قابل تغییر"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3410
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3483
 msgid "Entropy diagram. Click for sample details."
 msgstr "نمودار انتروپی. برای جزئیات نمونه کلیک کنید."
 
@@ -2245,11 +2274,11 @@ msgstr "_انتخاب"
 msgid "_Open"
 msgstr "_باز کردن"
 
-#: xxwidgets/src/backends/xxwidgets_win32.c:6029
+#: xxwidgets/src/backends/xxwidgets_win32.c:6037
 msgid "The value copied to clipboard"
 msgstr "مقدار در کلیپبورد کپی شد"
 
-#: xxwidgets/src/backends/xxwidgets_win32.c:6405
+#: xxwidgets/src/backends/xxwidgets_win32.c:6413
 msgid "Check updates"
 msgstr "بررسی به‌روزرسانی‌ها"
 
@@ -2626,10 +2655,6 @@ msgstr "پایان انتخاب"
 #: xxwidgets/src/hex/xxwidgets_hex_columns.c:391
 msgid "Row"
 msgstr "ردیف"
-
-#: xxwidgets/src/hex/xxwidgets_hex_columns.c:392
-msgid "Clear"
-msgstr "پاک کردن"
 
 #: xxwidgets/src/hex/xxwidgets_hex_columns.c:394
 msgid "Text"

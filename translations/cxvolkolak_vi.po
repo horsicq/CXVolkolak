@@ -294,55 +294,55 @@ msgstr ""
 msgid "Scanning..."
 msgstr "Đang quét..."
 
-#: src/ui.c:1217
+#: src/ui.c:1225
 msgid "Enter a value, as in the Default column."
 msgstr ""
 
-#: src/ui.c:1218
+#: src/ui.c:1226
 msgid "Setting changed."
 msgstr ""
 
-#: src/ui.c:1647
+#: src/ui.c:1655
 msgid "Scan (Ctrl+R)"
 msgstr ""
 
-#: src/ui.c:1650
+#: src/ui.c:1658
 msgid "File type"
 msgstr "Định dạng"
 
-#: src/ui.c:1653
+#: src/ui.c:1661
 msgid "Scan as this file type (Automatic: DIE's choice)"
 msgstr ""
 
-#: src/ui.c:1657
+#: src/ui.c:1665
 msgid "Advanced"
 msgstr "Nâng cao"
 
-#: src/ui.c:1659
+#: src/ui.c:1667
 msgid "About"
 msgstr "Giới thiệu"
 
-#: src/ui.c:1660
+#: src/ui.c:1668
 msgid "Exit"
 msgstr "Kết thúc"
 
-#: src/ui.c:1675
+#: src/ui.c:1683
 msgid "Choose the unpack script and its settings"
 msgstr ""
 
-#: src/ui.c:1678
+#: src/ui.c:1686
 msgid "Scan and unpack (Ctrl+U)"
 msgstr ""
 
-#: src/ui.c:1679
+#: src/ui.c:1687
 msgid "Options (Ctrl+O)"
 msgstr ""
 
-#: src/ui.c:1680
+#: src/ui.c:1688
 msgid "About (F1)"
 msgstr ""
 
-#: src/ui.c:1681
+#: src/ui.c:1689
 msgid "Exit (Ctrl+Q)"
 msgstr ""
 
@@ -1079,6 +1079,10 @@ msgstr[0] "cấu trúc"
 msgid "Select a structure to inspect its fields"
 msgstr "Chọn một cấu trúc để xem các trường của nó"
 
+#: xxwidgets/src/xxwidgets_file_information.c:114
+msgid "No structures"
+msgstr ""
+
 #: xxwidgets/src/xxwidgets_file_information.c:245
 msgid "Cannot copy that much data"
 msgstr "Không thể sao chép nhiều dữ liệu như vậy"
@@ -1552,9 +1556,34 @@ msgstr "Tìm kiếm"
 msgid "Find All"
 msgstr "Tìm tất cả"
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:195
+#, c-format
+msgid "%s is already used by \"%s\"."
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:225
+msgid "Press Ctrl, Alt or Meta with a key, or a function key."
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:270
 msgid "Shortcut"
 msgstr "Đường tắt"
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:272
+msgid "Press the new shortcut"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:273
+msgid "Clear"
+msgstr "Xóa"
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:276
+msgid "Reset All"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:337
+msgid "Shortcuts Editor"
+msgstr ""
 
 #: xxwidgets/src/xxwidgets_strings.c:82
 msgid "No string selected"
@@ -1762,69 +1791,69 @@ msgstr "Dán"
 msgid "Select All"
 msgstr "Chọn tất cả"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2844
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2913
 #, c-format
 msgid "Hide %s"
 msgstr "Ẩn %s"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2846
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2915
 msgid "Hide Others"
 msgstr "Ẩn ứng dụng khác"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2849
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2918
 msgid "Show All"
 msgstr "Hiển thị tất cả"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2852
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2921
 #, c-format
 msgid "Quit %s"
 msgstr "Thoát %s"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2858
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2927
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2874
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2943
 msgid "Window"
 msgstr "Cửa sổ"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2876
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2945
 msgid "Minimize"
 msgstr "Thu nhỏ"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2877
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2946
 msgid "Zoom"
 msgstr "Zoom"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3279
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3351
 msgid "DIE signature source editor"
 msgstr "Trình soạn mã nguồn chữ ký DIE"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3280
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3352
 msgid "JavaScript signature editor. Tab indents; Control-Tab moves focus."
 msgstr "Trình soạn chữ ký JavaScript. Tab thụt lề; Control-Tab chuyển tiêu điểm."
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3289
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3361
 msgid "Source code"
 msgstr "Mã nguồn"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3393
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3466
 msgid "File overview"
 msgstr "Tổng quan tệp"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3394
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3467
 msgid "File overview: click or drag to go to a file offset"
 msgstr "Tổng quan tệp: nhấp hoặc kéo để đi tới một offset trong tệp"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3479
 msgid "Binary canvas. Arrow keys select pixels."
 msgstr "Khung vẽ nhị phân. Phím mũi tên chọn điểm ảnh."
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3479
 msgid "Resizable panel splitter"
 msgstr "Thanh chia bảng có thể đổi kích thước"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3410
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3483
 msgid "Entropy diagram. Click for sample details."
 msgstr "Biểu đồ entropy. Nhấp để xem chi tiết mẫu."
 
@@ -2236,11 +2265,11 @@ msgstr "_Chọn"
 msgid "_Open"
 msgstr "_Mở"
 
-#: xxwidgets/src/backends/xxwidgets_win32.c:6029
+#: xxwidgets/src/backends/xxwidgets_win32.c:6037
 msgid "The value copied to clipboard"
 msgstr "Giá trị đã sao chép vào clipboard"
 
-#: xxwidgets/src/backends/xxwidgets_win32.c:6405
+#: xxwidgets/src/backends/xxwidgets_win32.c:6413
 msgid "Check updates"
 msgstr "Kiểm tra cập nhật"
 
@@ -2616,10 +2645,6 @@ msgstr "Cuối lựa chọn"
 #: xxwidgets/src/hex/xxwidgets_hex_columns.c:391
 msgid "Row"
 msgstr "Hàng"
-
-#: xxwidgets/src/hex/xxwidgets_hex_columns.c:392
-msgid "Clear"
-msgstr "Xóa"
 
 #: xxwidgets/src/hex/xxwidgets_hex_columns.c:394
 msgid "Text"

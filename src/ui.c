@@ -1198,6 +1198,14 @@ static void event_handler(xxwidgets_app *app, const xxwidgets_event *event, void
         }
         return;
     }
+    /* A dropped file is the new input, as with Browse; Scan or Unpack it next. */
+    if (event->type == XXWIDGETS_EVENT_DROP_FILES && event->widget == ui->window) {
+        if (ui->worker || !event->path_count || xxwidgets_widget_set_text(ui->input, event->paths[0]) != XXWIDGETS_OK) return;
+        ui->scripts_stale = ui->types_stale = 1;
+        forget_results(ui);
+        recent_remember(ui, event->paths[0]);
+        return;
+    }
     if (event->widget == ui->input && event->type == XXWIDGETS_EVENT_CHANGE) {
         ui->scripts_stale = 1;
         ui->types_stale = 1;
@@ -1692,6 +1700,7 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     if (result != XXWIDGETS_OK) goto cleanup;
     result = xxwidgets_window_set_shortcuts(ui.window, shortcuts, sizeof(shortcuts) / sizeof(*shortcuts));
     if (result != XXWIDGETS_OK) goto cleanup;
+    if (backend != XXWIDGETS_BACKEND_TUI) (void)xxwidgets_window_set_accept_file_drops(ui.window, 1);
     result = xxwidgets_widget_focus(ui.input);
     if (result != XXWIDGETS_OK) goto cleanup;
     while (ui.running) {
