@@ -675,6 +675,11 @@ static int unpack(const cxvolkolak_request *request, const xxdebugscript_die_rou
         emit(report, context, "Unpack failed: %s", error ? error : "script error");
         goto done;
     }
+    /* The poll runs every 200 ms: a stop asked for after the last one counts too. */
+    if (xx_pd_is_stopped(request->progress)) {
+        status = cancelled(request, work, report, context);
+        goto done;
+    }
     if ((destination && !xx_fs_is_file(destination)) ||
         (!destination && script_directory && !xx_fs_is_dir(script_directory)) ||
         (!destination && !script_directory && xxdebug_script_exit_code(runner) != 0)) {
