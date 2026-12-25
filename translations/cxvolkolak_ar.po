@@ -7,2417 +7,3008 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : (n%100>=3 && n%100<=10) ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: src/ui.c:205
+#: src/ui.c:204
 msgid "Required companion file check failed."
 msgstr ""
 
-#: src/ui.c:321
+#: src/ui.c:320
 msgid "Unpack cancelled."
 msgstr ""
 
-#: src/ui.c:321
+#: src/ui.c:320
 msgid "Scan cancelled."
-msgstr ""
+msgstr "أُلغي الفحص."
 
-#: src/ui.c:322
+#: src/ui.c:321
 msgid "See the result for details."
 msgstr ""
 
-#: src/ui.c:323
+#: src/ui.c:322
 msgid "Unpack complete."
 msgstr ""
 
-#: src/ui.c:323
+#: src/ui.c:322
 msgid "Scan complete."
 msgstr ""
 
-#: src/ui.c:440
+#: src/ui.c:439
 #, c-format
 msgid "%s → %s (%.1f× larger)"
 msgstr ""
 
-#: src/ui.c:441
+#: src/ui.c:440
 #, c-format
 msgid "%s → %s (%.1f%% smaller)"
 msgstr ""
 
-#: src/ui.c:444
+#: src/ui.c:443
 #, c-format
 msgid "%s → a directory"
 msgstr ""
 
-#: src/ui.c:449
+#: src/ui.c:448
 #, c-format
 msgid "%.1f s"
 msgstr ""
 
-#: src/ui.c:450
+#: src/ui.c:449
 msgid "unknown script"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:450
 msgid "xxdebug emulator adapter"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:450
 msgid "xxemul emulator"
 msgstr ""
 
-#: src/ui.c:452
+#: src/ui.c:451
 #, c-format
 msgid "%s has been unpacked"
 msgstr ""
 
-#: src/ui.c:455
+#: src/ui.c:454
 msgid "File"
 msgstr "ملف"
 
-#: src/ui.c:456
+#: src/ui.c:455
 msgid "Size"
 msgstr "الحجم"
 
-#: src/ui.c:457
+#: src/ui.c:456
 msgid "Detected"
 msgstr ""
 
-#: src/ui.c:458
+#: src/ui.c:457
 msgid "Unpacker used"
 msgstr ""
 
-#: src/ui.c:459
+#: src/ui.c:458
 msgid "Format"
 msgstr "تنسيق"
 
-#: src/ui.c:460
+#: src/ui.c:459
 msgid "Relocs"
 msgstr "إعادة التمركز"
 
-#: src/ui.c:461
+#: src/ui.c:460
 msgid "Time"
 msgstr "الوقت"
 
-#: src/ui.c:462
+#: src/ui.c:461
 msgid "Output"
 msgstr "الناتج"
 
-#: src/ui.c:467
+#: src/ui.c:466
 msgid "Unpack complete"
 msgstr ""
 
-#: src/ui.c:467
+#: src/ui.c:466
 msgid "OK"
 msgstr "نعم"
 
-#: src/ui.c:482
+#: src/ui.c:481
 #, c-format
 msgid "Unpacking %s"
 msgstr ""
 
-#: src/ui.c:534
+#: src/ui.c:520
+msgid "Bugreports:"
+msgstr "تقارير الأخطاء:"
+
+#: src/ui.c:521
+msgid "Website:"
+msgstr "موقع إلكتروني:"
+
+#: src/ui.c:522
+msgid "Donate(Paypal):"
+msgstr ""
+
+#: src/ui.c:523
+msgid "Donate(BTC):"
+msgstr ""
+
+#: src/ui.c:524
+msgid "Source code:"
+msgstr "الشفرة المصدرية:"
+
+#: src/ui.c:533
 msgid "About CXVolkolak"
 msgstr ""
 
-#: src/ui.c:539
+#: src/ui.c:538
 msgid "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script unpacks it in the xxemul emulator."
 msgstr ""
 
-#: src/ui.c:569
+#: src/ui.c:568
 msgid "native widgets and dialogs"
 msgstr ""
 
-#: src/ui.c:570
+#: src/ui.c:569
 msgid "signature database"
 msgstr ""
 
-#: src/ui.c:615
+#: src/ui.c:614
 msgid "Emulator"
 msgstr ""
 
-#: src/ui.c:616
+#: src/ui.c:615
 msgid "Use the xxdebug emulator adapter (--debug-emul)"
 msgstr ""
 
-#: src/ui.c:617
+#: src/ui.c:616
 msgid "Unpack script"
 msgstr ""
 
-#: src/ui.c:618
+#: src/ui.c:617
 msgid "Script options (NAME=value;NAME=value)"
 msgstr ""
 
-#: src/ui.c:619
+#: src/ui.c:618
 msgid "Script options override the selected script's defaults."
 msgstr ""
 
-#: src/ui.c:812
+#: src/ui.c:627
+msgid "System"
+msgstr ""
+
+#: src/ui.c:639
+msgid "Language"
+msgstr "لغة"
+
+#: src/ui.c:641
+msgid "Language changes apply after restarting."
+msgstr ""
+
+#: src/ui.c:648
+msgid "Scan"
+msgstr "فحص"
+
+#: src/ui.c:649
+msgid "Unpack"
+msgstr "فك حزم"
+
+#: src/ui.c:650
+msgid "Appearance"
+msgstr "المظهر"
+
+#: src/ui.c:651
+msgid "Fonts"
+msgstr "الخطوط"
+
+#: src/ui.c:654
+msgid "Options"
+msgstr "خيارات"
+
+#: src/ui.c:672
+msgid "Restart CXVolkolak to use the new language."
+msgstr ""
+
+#: src/ui.c:672
+msgid "Options saved for this session."
+msgstr ""
+
+#: src/ui.c:811
 msgid "Ready."
 msgstr ""
 
-#: src/ui.c:858
+#: src/ui.c:857
 #, c-format
 msgid "Cannot read the script: %s"
 msgstr ""
 
-#: src/ui.c:858
+#: src/ui.c:857
 msgid "unknown error"
 msgstr ""
 
-#: src/ui.c:864
+#: src/ui.c:863
 msgid "The script's default options cannot be shown."
 msgstr ""
 
-#: src/ui.c:897
+#: src/ui.c:896
 msgid "Advanced: choose the script and its settings, then Unpack."
 msgstr ""
 
-#: src/ui.c:898
+#: src/ui.c:897
 msgid "No unpack scripts for this file's format."
 msgstr ""
 
-#: src/ui.c:898
+#: src/ui.c:897
 msgid "Enter an input file path to list its scripts."
 msgstr ""
 
-#: src/ui.c:987
+#: src/ui.c:986
 msgid "Required companion file check"
 msgstr ""
 
-#: src/ui.c:1022
+#: src/ui.c:1021
 msgid "Log"
 msgstr "سجل"
 
-#: src/ui.c:1037
+#: src/ui.c:1036
 msgid "Recent files cleared."
 msgstr ""
 
-#: src/ui.c:1049
+#: src/ui.c:1048
 msgid "Choose the output directory"
 msgstr ""
 
-#: src/ui.c:1049
+#: src/ui.c:1048
 msgid "Open executable"
 msgstr ""
 
-#: src/ui.c:1065
+#: src/ui.c:1064
 msgid "A path is too long."
 msgstr ""
 
-#: src/ui.c:1070
+#: src/ui.c:1069
 msgid "Enter an input file path."
 msgstr ""
 
-#: src/ui.c:1072
+#: src/ui.c:1071
 msgid "Cannot list the file types."
 msgstr ""
 
-#: src/ui.c:1084
+#: src/ui.c:1083
 msgid "Cannot read the scan settings."
 msgstr ""
 
-#: src/ui.c:1096
+#: src/ui.c:1095
 msgid "Choose a script."
 msgstr ""
 
-#: src/ui.c:1099
+#: src/ui.c:1098
 msgid "The script settings are too long."
 msgstr ""
 
-#: src/ui.c:1123
+#: src/ui.c:1122
 msgid "Unable to start the operation."
 msgstr ""
 
-#: src/ui.c:1124
+#: src/ui.c:1123
 msgid "Scanning and unpacking..."
 msgstr ""
 
-#: src/ui.c:1124
+#: src/ui.c:1123
 msgid "Scanning..."
-msgstr ""
+msgstr "جارٍ الفحص..."
 
-#: src/ui.c:1218
+#: src/ui.c:1217
 msgid "Enter a value, as in the Default column."
 msgstr ""
 
-#: src/ui.c:1219
+#: src/ui.c:1218
 msgid "Setting changed."
 msgstr ""
 
-#: src/ui.c:1648
+#: src/ui.c:1647
 msgid "Scan (Ctrl+R)"
 msgstr ""
 
-#: src/ui.c:1651
+#: src/ui.c:1650
 msgid "File type"
 msgstr "نوع الملف"
 
-#: src/ui.c:1654
+#: src/ui.c:1653
 msgid "Scan as this file type (Automatic: DIE's choice)"
 msgstr ""
 
 #: src/ui.c:1657
-msgid "Unpack"
-msgstr "فك حزم"
-
-#: src/ui.c:1658
 msgid "Advanced"
 msgstr "متقدم"
 
 #: src/ui.c:1659
-msgid "Options"
-msgstr "خيارات"
-
-#: src/ui.c:1660
 msgid "About"
 msgstr "عن"
 
-#: src/ui.c:1661
+#: src/ui.c:1660
 msgid "Exit"
 msgstr "خروج"
 
-#: src/ui.c:1676
+#: src/ui.c:1675
 msgid "Choose the unpack script and its settings"
 msgstr ""
 
-#: src/ui.c:1679
+#: src/ui.c:1678
 msgid "Scan and unpack (Ctrl+U)"
 msgstr ""
 
-#: src/ui.c:1680
+#: src/ui.c:1679
 msgid "Options (Ctrl+O)"
 msgstr ""
 
-#: src/ui.c:1681
+#: src/ui.c:1680
 msgid "About (F1)"
 msgstr ""
 
-#: src/ui.c:1682
+#: src/ui.c:1681
 msgid "Exit (Ctrl+Q)"
 msgstr ""
 
-#: src/ui.c:521
-msgid "Bugreports:"
-msgstr "تقارير الأخطاء:"
-
-#: src/ui.c:522
-msgid "Website:"
-msgstr "موقع إلكتروني:"
-
-#: src/ui.c:523
-msgid "Donate(Paypal):"
-msgstr ""
-
-#: src/ui.c:524
-msgid "Donate(BTC):"
-msgstr ""
-
-#: src/ui.c:525
-msgid "Source code:"
-msgstr "الشفرة المصدرية:"
-
-#: src/ui.c:628
-msgid "System"
-msgstr ""
-
-#: src/ui.c:640
-msgid "Language"
-msgstr "لغة"
-
-#: src/ui.c:642
-msgid "Language changes apply after restarting."
-msgstr ""
-
-#: src/ui.c:649
-msgid "Scan"
-msgstr "فحص"
-
-#: src/ui.c:651
-msgid "Appearance"
-msgstr "المظهر"
-
-#: src/ui.c:652
-msgid "Fonts"
-msgstr "الخطوط"
-
-#: src/ui.c:673
-msgid "Restart CXVolkolak to use the new language."
-msgstr ""
-
-#: src/ui.c:673
-msgid "Options saved for this session."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Type"
 msgstr "نوع"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Name"
 msgstr "اسم"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Offset"
 msgstr "الإزاحة"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Library"
 msgstr "مكتبة"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Ordinal"
-msgstr ""
+msgstr "الترتيبي"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Address"
 msgstr "عنوان"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Kind"
-msgstr ""
+msgstr "النوع"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:44
+#: xxwidgets/src/xxwidget_binaryviewer.c:44
 msgid "Forwarder"
-msgstr ""
+msgstr "مُعيد التوجيه"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+#: xxwidgets/src/xxwidget_binaryviewer.c:50
 msgid "Value"
 msgstr "قيمة"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+#: xxwidgets/src/xxwidget_binaryviewer.c:50
 msgid "Binding"
 msgstr "ربط"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:289
+#: xxwidgets/src/xxwidget_systemprocessesviewer.c:289
 msgid "Dump saved"
-msgstr ""
+msgstr "تم حفظ التفريغ"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:311
+#: xxwidgets/src/xxwidget_systemprocessesviewer.c:311
 msgid "Dump failed"
-msgstr ""
+msgstr "فشل التفريغ"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
+#: xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
 msgid "Hex view unavailable"
-msgstr ""
+msgstr "عرض Hex غير متاح"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:190
-msgid "No selection"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:411
-msgid "Field"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:412
-msgid "Before"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:413
-msgid "After"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Context"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Added"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Removed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Modified"
-msgstr ""
+msgstr "تاريخ التعديل"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Kind changed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Access changed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+#: xxwidgets/src/xxwidget_treediffviewer.c:190
+msgid "No selection"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:193
+msgid "field"
+msgid_plural "fields"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Path"
 msgstr "Path"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+#: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Changes"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:386
+#: xxwidgets/src/xxwidget_treediffviewer.c:386
 msgid "Value bytes"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_about.c:287
+#: xxwidgets/src/xxwidget_treediffviewer.c:387
+msgid "Before"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:387
+msgid "After"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:411
+msgid "Field"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copied"
-msgstr ""
+msgstr "تم النسخ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:287
+#: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copy failed"
-msgstr ""
+msgstr "فشل النسخ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:302
+#: xxwidgets/src/xxwidgets_about.c:302
 msgid "About text"
-msgstr ""
+msgstr "نص «عن»"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:508
+#: xxwidgets/src/xxwidgets_about.c:508
 msgid "Thanks"
 msgstr "شكراً"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:509
+#: xxwidgets/src/xxwidgets_about.c:509
 msgid "Check for updates"
 msgstr "تفقد التحديث"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Info"
 msgstr "معلومات"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Libraries"
 msgstr "مكتبات"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Social Media"
 msgstr "Social Media"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:574
+#: xxwidgets/src/xxwidgets_about.c:574
 msgid "Follow me"
 msgstr "تابعني"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:708
+#: xxwidgets/src/xxwidgets_about.c:709
 msgid "Copy all"
-msgstr ""
+msgstr "نسخ الكل"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:769
+#: xxwidgets/src/xxwidgets_about.c:770
 msgid "Close"
 msgstr "إغلاق"
 
-#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+#: xxwidgets/src/xxwidgets_archivebrowser.c:788
 msgid "Packed Size"
-msgstr ""
+msgstr "الحجم المضغوط"
 
-#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+#: xxwidgets/src/xxwidgets_archivebrowser.c:788
 msgid "Attributes"
 msgstr "Attributes"
 
-#: dep/xxwidgets/src/xxwidgets_combobox.c:448
+#: xxwidgets/src/xxwidgets_combobox.c:448
 msgid "None selected"
-msgstr ""
+msgstr "لا شيء محدد"
 
-#: dep/xxwidgets/src/xxwidgets_combobox.c:452
+#: xxwidgets/src/xxwidgets_combobox.c:452
 #, c-format
 msgid "%zu selected"
-msgstr ""
+msgstr "%zu محددة"
 
-#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:414
 msgid "Enable Explorer context menu"
-msgstr ""
+msgstr "تفعيل قائمة سياق المستكشف"
 
-#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:414
 msgid "Apply"
-msgstr ""
+msgstr "تطبيق"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:429
+#: xxwidgets/src/xxwidgets_data_struct_table.c:429
 msgid "Version"
 msgstr "إصدار"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+#: xxwidgets/src/xxwidgets_data_struct_table.c:430
 msgid "Relative offset"
-msgstr ""
+msgstr "الإزاحة النسبية"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+#: xxwidgets/src/xxwidgets_data_struct_table.c:430
 msgid "File offset"
 msgstr "إزاحة الملف"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Role"
-msgstr ""
+msgstr "الدور"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Raw"
 msgstr "Raw"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Comment"
 msgstr "تعليق"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+#: xxwidgets/src/xxwidgets_data_struct_table.c:433
 msgid "Entropy"
 msgstr "مقياس العشوائية"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+#: xxwidgets/src/xxwidgets_data_struct_table.c:433
 msgid "Status"
 msgstr "الحالة"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+#: xxwidgets/src/xxwidgets_data_struct_table.c:434
 msgid "Byte"
 msgstr "بايت"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+#: xxwidgets/src/xxwidgets_data_struct_table.c:434
 msgid "Count"
 msgstr "عدد"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:436
+#: xxwidgets/src/xxwidgets_data_struct_table.c:436
 msgid "PID"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structures"
-msgstr ""
+msgstr "بنى البيانات"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Structure fields"
-msgstr ""
+msgstr "حقول البنية"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structure details"
-msgstr ""
+msgstr "تفاصيل بنية البيانات"
 
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:101
-msgid "Browse..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:105
-msgid "Empty paths use the default signature folders."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:109
-msgid "Defaults"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:112
-msgid "Cancel"
-msgstr "إلغاء"
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:150
-msgid "Cannot load databases. Check the main folder and try again."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:155
-msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+#: xxwidgets/src/xxwidgets_database_paths.c:61
 msgid "Main database"
-msgstr ""
+msgstr "قاعدة البيانات الرئيسية"
 
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+#: xxwidgets/src/xxwidgets_database_paths.c:61
 msgid "Custom database"
 msgstr "قاعدة بيانات مخصصة"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:107
-msgid "Disassembly"
-msgstr ""
+#: xxwidgets/src/xxwidgets_database_paths.c:101
+msgid "Browse..."
+msgstr "استعراض..."
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:108
+#: xxwidgets/src/xxwidgets_database_paths.c:105
+msgid "Empty paths use the default signature folders."
+msgstr "المسارات الفارغة تستخدم مجلدات التواقيع الافتراضية."
+
+#: xxwidgets/src/xxwidgets_database_paths.c:109
+msgid "Defaults"
+msgstr "الإعدادات الافتراضية"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:112
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:150
+msgid "Cannot load databases. Check the main folder and try again."
+msgstr "تعذّر تحميل قواعد البيانات. تحقق من المجلد الرئيسي وحاول مرة أخرى."
+
+#: xxwidgets/src/xxwidgets_database_paths.c:155
+msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
+msgstr "أدخل مسار UTF-8 صالحاً أقصر من 16384 بايت."
+
+#: xxwidgets/src/xxwidgets_debugger.c:160
+msgid "Disassembly"
+msgstr "فك التجميع"
+
+#: xxwidgets/src/xxwidgets_debugger.c:161
 msgid "Registers"
 msgstr "مسجلات"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:109
+#: xxwidgets/src/xxwidgets_debugger.c:162
 msgid "Hex"
 msgstr "Hex"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:110
+#: xxwidgets/src/xxwidgets_debugger.c:163
 msgid "Stack"
 msgstr "كومة"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:115
+#: xxwidgets/src/xxwidgets_debugger.c:168
 msgid "Resize left and right panes"
-msgstr ""
+msgstr "تغيير حجم اللوحتين اليسرى واليمنى"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:116
+#: xxwidgets/src/xxwidgets_debugger.c:169
 msgid "Resize upper and lower panes"
-msgstr ""
+msgstr "تغيير حجم اللوحتين العلوية والسفلية"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+#: xxwidgets/src/xxwidgets_debugger_tables.c:31
 msgid "Bytes"
 msgstr "بايتات"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+#: xxwidgets/src/xxwidgets_debugger_tables.c:31
 msgid "Instruction"
-msgstr ""
+msgstr "التعليمة"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:45
-msgid "Register"
-msgstr "مسجل"
-
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:38
+#: xxwidgets/src/xxwidgets_die_main_panel.c:38
 msgid "Demangle"
 msgstr "تفكيك"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:39
+#: xxwidgets/src/xxwidgets_die_main_panel.c:39
 msgid "Update database"
-msgstr ""
+msgstr "تحديث قاعدة البيانات"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:40
+#: xxwidgets/src/xxwidgets_die_main_panel.c:40
 msgid "Shortcuts"
 msgstr "الاختصارات"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:45
+#: xxwidgets/src/xxwidgets_die_main_panel.c:45
 msgid "File info"
 msgstr "معلومات الملف"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:46
+#: xxwidgets/src/xxwidgets_die_main_panel.c:46
 msgid "Memory map"
 msgstr "خريطة الذاكرة"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:47
+#: xxwidgets/src/xxwidgets_die_main_panel.c:47
 msgid "Disasm"
 msgstr "فك التجميع"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:49
+#: xxwidgets/src/xxwidgets_die_main_panel.c:49
 msgid "Strings"
 msgstr "السلاسل"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:50
+#: xxwidgets/src/xxwidgets_die_main_panel.c:50
 msgid "Signatures"
 msgstr "التوقيعات"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:51
+#: xxwidgets/src/xxwidgets_die_main_panel.c:51
 msgid "VirusTotal"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:52
+#: xxwidgets/src/xxwidgets_die_main_panel.c:52
 msgid "MIME"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:53
+#: xxwidgets/src/xxwidgets_die_main_panel.c:53
 msgid "Visualization"
 msgstr "تصوري"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:54
+#: xxwidgets/src/xxwidgets_die_main_panel.c:54
 msgid "Search"
 msgstr "بحث"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:55
+#: xxwidgets/src/xxwidgets_die_main_panel.c:55
 msgid "Hash"
 msgstr "التجزئة"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:57
+#: xxwidgets/src/xxwidgets_die_main_panel.c:57
 msgid "Extractor"
 msgstr "مستخرج"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:58
+#: xxwidgets/src/xxwidgets_die_main_panel.c:58
 msgid "YARA"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:89
+#: xxwidgets/src/xxwidgets_die_main_panel.c:89
 msgid "Endianness"
 msgstr "Endianness"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:90
+#: xxwidgets/src/xxwidgets_die_main_panel.c:90
 msgid "Mode"
 msgstr "الوضع"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:91
+#: xxwidgets/src/xxwidgets_die_main_panel.c:91
 msgid "Architecture"
 msgstr "معمارية"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:95
+#: xxwidgets/src/xxwidgets_die_main_panel.c:95
 msgid "Directory"
 msgstr "الدليل"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:345
+#: xxwidgets/src/xxwidgets_die_main_panel.c:345
 msgid "Not available in this version"
-msgstr ""
+msgstr "غير متاح في هذا الإصدار"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+#: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Automatic"
 msgstr "تلقائي"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+#: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Detect It Easy (DiE)"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_disasm.c:108
-msgid "bytes"
-msgstr "بايتات"
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:110
-msgid "Linear disassembly"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:110
-msgid "End of file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:246
-msgid "Choose an instruction mode for this file."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:361
-msgid "Clipboard unavailable"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:366
-msgid "Choose a supported instruction mode."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:367
-msgid "Cannot read/decode that offset; previous page retained."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:195
-msgid "Go"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:196
-msgid "Back"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:197
-msgid "Next"
-msgstr "التالي"
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:198
-msgid "Refresh"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:201
-msgid "Copy row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:203
-msgid "Select a mode"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:48
-msgid "Arrows"
-msgstr "أسهم"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:49
-msgid "Arrows Selected"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:50
-msgid "registers"
-msgstr "مسجلات"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:51
-msgid "Numbers"
-msgstr "أرقام"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:52
-msgid "instruction"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:53
-msgid "Refs"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:54
-msgid "Currentip"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:55
-msgid "x86 registers General"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:56
-msgid "x86 registers Stack"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:57
-msgid "x86 registers Segment"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:58
-msgid "x86 registers Debug"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:59
-msgid "x86 registers Ip"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:60
-msgid "x86 registers Flags"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:61
-msgid "x86 registers Fpu"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:62
-msgid "x86 registers Xmm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:63
-msgid "x86 registers Ymm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:64
-msgid "x86 registers Zmm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:65
-msgid "x86 instruction Call"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:66
-msgid "x86 instruction Ret"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:67
-msgid "x86 instruction Nop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:68
-msgid "x86 instruction Push"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:69
-msgid "x86 instruction Pop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:70
-msgid "x86 instruction Cond Jmp"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:71
-msgid "x86 instruction Jmp"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:72
-msgid "x86 instruction Int3"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:73
-msgid "x86 instruction Syscall"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:74
-msgid "ARM registers General"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:75
-msgid "ARM registers Stack"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:76
-msgid "ARM instruction Branch"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:77
-msgid "ARM instruction Branchlink"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:78
-msgid "ARM instruction Ret"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:79
-msgid "ARM instruction Push"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:80
-msgid "ARM instruction Pop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:81
-msgid "ARM instruction Nop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:268
+#: xxwidgets/src/xxwidgets_disk_write.c:268
 msgid "Destination:"
-msgstr ""
+msgstr "الوجهة:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:270
+#: xxwidgets/src/xxwidgets_disk_write.c:270
 msgid "Current file:"
-msgstr ""
+msgstr "الملف الحالي:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:272
+#: xxwidgets/src/xxwidgets_disk_write.c:272
 msgid "Files"
 msgstr "الملفات"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:279
+#: xxwidgets/src/xxwidgets_disk_write.c:279
 msgid "Writing to disk..."
-msgstr ""
+msgstr "جارٍ الكتابة إلى القرص..."
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:293
+#: xxwidgets/src/xxwidgets_disk_write.c:293
 msgid "undetermined"
-msgstr ""
+msgstr "غير محدد"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:300
+#: xxwidgets/src/xxwidgets_disk_write.c:300
 msgid "Files:"
 msgstr "الملفات:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:308
+#: xxwidgets/src/xxwidgets_disk_write.c:308
 msgid "Bytes:"
 msgstr "بايتات:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:315
+#: xxwidgets/src/xxwidgets_disk_write.c:315
 msgid "Elapsed:"
 msgstr "انقضى:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:321
+#: xxwidgets/src/xxwidgets_disk_write.c:321
 msgid "Speed:"
-msgstr ""
+msgstr "السرعة:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:327
+#: xxwidgets/src/xxwidgets_disk_write.c:327
 msgid "Remaining:"
 msgstr "Remaining:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:330
+#: xxwidgets/src/xxwidgets_disk_write.c:330
 msgid "Stopping safely..."
-msgstr ""
+msgstr "جارٍ الإيقاف بأمان..."
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:347
+#: xxwidgets/src/xxwidgets_disk_write.c:347
 msgid "Stopping..."
-msgstr ""
+msgstr "جارٍ الإيقاف..."
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:402
-msgid "Regions"
-msgstr "المناطق"
+#: xxwidgets/src/xxwidgets_exports.c:70
+msgid "No export selected"
+msgstr "لم يُحدد أي تصدير"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:402
-msgid "Whole file"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:119
+msgid "bytes"
+msgstr "بايتات"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:373
-msgid "Map"
-msgstr "الخريطة"
+#: xxwidgets/src/xxwidgets_exports.c:120
+msgid "export"
+msgid_plural "exports"
+msgstr[0] "تصدير"
+msgstr[1] "تصدير"
+msgstr[2] "تصديران"
+msgstr[3] "تصديرات"
+msgstr[4] "تصدير"
+msgstr[5] "تصدير"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:378
-msgid "Block"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:126
+msgid "Select an export"
+msgstr "حدد تصديراً"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:379
-msgid "Reload"
-msgstr "إعادة تحميل"
+#: xxwidgets/src/xxwidgets_exports.c:126
+msgid "No exports match"
+msgstr "لا توجد تصديرات مطابقة"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:382
-msgid "not packed (0%)"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:383
-msgid "Save"
-msgstr "حفظ"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:384
-msgid "Save diagram"
-msgstr "حفظ الرسم التخطيطي"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:387
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Filter"
 msgstr "منقي"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:391
-msgid "Grid"
-msgstr "شبكة"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:393
-msgid "Entropy diagram"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_entropy_dialog.c:19
-msgid "Cannot copy"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:70
-msgid "No export selected"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:126
-msgid "Select an export"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:126
-msgid "No exports match"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:382
-msgid "Cannot apply filter (maximum 256 bytes)"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:393
-msgid "Cannot copy that many exports"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Reset"
-msgstr ""
+msgstr "إعادة تعيين"
 
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Exports"
-msgstr ""
+msgstr "التصديرات"
 
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
+msgid "Copy row"
+msgstr "نسخ الصف"
+
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Copy visible"
-msgstr ""
+msgstr "نسخ المرئي"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:141
-msgid "Saving extractor results"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:382
+msgid "Cannot apply filter (maximum 256 bytes)"
+msgstr "تعذّر تطبيق التصفية (256 بايت كحد أقصى)"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:141
-msgid "Dumping objects"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:393
+msgid "Cannot copy that many exports"
+msgstr "تعذّر نسخ هذا العدد من التصديرات"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:159
-msgid "Scanning extractable objects"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:399
+msgid "Clipboard unavailable"
+msgstr "الحافظة غير متاحة"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:161
-msgid "Extracting objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:278
-msgid "Page"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:306
-msgid "Heuristic"
-msgstr "إرشادي"
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:330
-msgid "Binary"
-msgstr "ثنائي"
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:573
-msgid "Extractor types"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:634
-msgid "Dump all extractor objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:677
-msgid "Scan complete"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:680
-msgid "Scan cancelled; previous results retained"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:681
-msgid "Cannot scan extractable objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:696
-msgid "Cannot read selected object's source bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:712
-msgid "Select an object to dump"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:720
-msgid "Save extractor results"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:720
-msgid "Save object dump"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:730
-msgid "Cannot write extractor output"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:732
-msgid "Output cancelled; completed files may remain"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:733
-msgid "Results saved"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:734
-msgid "Objects dumped"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:752
-msgid "Cannot choose extractor types"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:753
-msgid "Type selection changed; press Scan"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:770
-msgid "Invalid page number"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:774
-msgid "Cannot read extractor results"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+#: xxwidgets/src/xxwidgets_extractor.c:43
 msgid "Region"
 msgstr "منطقة"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+#: xxwidgets/src/xxwidgets_extractor.c:43
 msgid "Method"
 msgstr "طريقة"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:463
+#: xxwidgets/src/xxwidgets_extractor.c:44
+msgid "Heuristic"
+msgstr "إرشادي"
+
+#: xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Saving extractor results"
+msgstr "جارٍ حفظ نتائج المستخرج"
+
+#: xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Dumping objects"
+msgstr "جارٍ تفريغ الكائنات"
+
+#: xxwidgets/src/xxwidgets_extractor.c:159
+msgid "Scanning extractable objects"
+msgstr "جارٍ فحص الكائنات القابلة للاستخراج"
+
+#: xxwidgets/src/xxwidgets_extractor.c:161
+msgid "Extracting objects"
+msgstr "جارٍ استخراج الكائنات"
+
+#: xxwidgets/src/xxwidgets_extractor.c:278
+msgid "object"
+msgid_plural "objects"
+msgstr[0] "كائن"
+msgstr[1] "كائن"
+msgstr[2] "كائنان"
+msgstr[3] "كائنات"
+msgstr[4] "كائن"
+msgstr[5] "كائن"
+
+#: xxwidgets/src/xxwidgets_extractor.c:278
+msgid "Page"
+msgstr "صفحة"
+
+#: xxwidgets/src/xxwidgets_extractor.c:330
+msgid "Binary"
+msgstr "ثنائي"
+
+#: xxwidgets/src/xxwidgets_extractor.c:331
+msgid "Regions"
+msgstr "المناطق"
+
+#: xxwidgets/src/xxwidgets_extractor.c:463
 msgid "Dump all"
 msgstr "تفريغ الكل"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:467
+#: xxwidgets/src/xxwidgets_extractor.c:464
+msgid "Save"
+msgstr "حفظ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:467
 msgid "All"
 msgstr "الجميع"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:468
+#: xxwidgets/src/xxwidgets_extractor.c:468
 msgid "Options..."
 msgstr "خيارات..."
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:469
+#: xxwidgets/src/xxwidgets_extractor.c:469
 msgid "Deep scan"
 msgstr "فحص عميق"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:474
+#: xxwidgets/src/xxwidgets_extractor.c:474
 msgid "Previous"
-msgstr ""
+msgstr "السابق"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:478
+#: xxwidgets/src/xxwidgets_extractor.c:476
+msgid "Go"
+msgstr "انتقال"
+
+#: xxwidgets/src/xxwidgets_extractor.c:477
+msgid "Next"
+msgstr "التالي"
+
+#: xxwidgets/src/xxwidgets_extractor.c:478
 msgid "Dump selected"
+msgstr "تفريغ المحدد"
+
+#: xxwidgets/src/xxwidgets_extractor.c:573
+msgid "Extractor types"
+msgstr "أنواع المستخرج"
+
+#: xxwidgets/src/xxwidgets_extractor.c:634
+msgid "Dump all extractor objects"
+msgstr "تفريغ كل كائنات المستخرج"
+
+#: xxwidgets/src/xxwidgets_extractor.c:677
+msgid "Scan complete"
+msgstr "اكتمل الفحص"
+
+#: xxwidgets/src/xxwidgets_extractor.c:680
+msgid "Scan cancelled; previous results retained"
+msgstr "أُلغي الفحص؛ تم الاحتفاظ بالنتائج السابقة"
+
+#: xxwidgets/src/xxwidgets_extractor.c:681
+msgid "Cannot scan extractable objects"
+msgstr "تعذّر فحص الكائنات القابلة للاستخراج"
+
+#: xxwidgets/src/xxwidgets_extractor.c:696
+msgid "Cannot read selected object's source bytes"
+msgstr "تعذّر قراءة بايتات مصدر الكائن المحدد"
+
+#: xxwidgets/src/xxwidgets_extractor.c:712
+msgid "Select an object to dump"
+msgstr "حدد كائناً لتفريغه"
+
+#: xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save extractor results"
+msgstr "حفظ نتائج المستخرج"
+
+#: xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save object dump"
+msgstr "حفظ تفريغ الكائن"
+
+#: xxwidgets/src/xxwidgets_extractor.c:730
+msgid "Cannot write extractor output"
+msgstr "تعذّر كتابة مخرجات المستخرج"
+
+#: xxwidgets/src/xxwidgets_extractor.c:732
+msgid "Output cancelled; completed files may remain"
+msgstr "أُلغي الإخراج؛ قد تبقى الملفات المكتملة"
+
+#: xxwidgets/src/xxwidgets_extractor.c:733
+msgid "Results saved"
+msgstr "تم حفظ النتائج"
+
+#: xxwidgets/src/xxwidgets_extractor.c:734
+msgid "Objects dumped"
+msgstr "تم تفريغ الكائنات"
+
+#: xxwidgets/src/xxwidgets_extractor.c:752
+msgid "Cannot choose extractor types"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:46
+#: xxwidgets/src/xxwidgets_extractor.c:753
+msgid "Type selection changed; press Scan"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_extractor.c:770
+msgid "Invalid page number"
+msgstr "رقم صفحة غير صالح"
+
+#: xxwidgets/src/xxwidgets_extractor.c:774
+msgid "Cannot read extractor results"
+msgstr "تعذّر قراءة نتائج المستخرج"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:543
+msgid "Folder:"
+msgstr "مجلد:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:543
+msgid "(drives)"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:545
+msgid "Cannot read this folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:546
+msgid "Too many entries: the first 20000 are shown"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:602
+msgid "Pick a folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:602
+msgid "Type or pick a name"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:619
+msgid "No such folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:651
+msgid "Not a folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:657
+msgid "No such file"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:668
+msgid "already exists. Replace it?"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:669
+msgid "Confirm Save As"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:669
+msgid "Replace"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Save As"
+msgstr "حفظ بإسم"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Choose Folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Open"
+msgstr "فتح"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:823
+msgid "Name:"
+msgstr "اسم:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:825
+msgid "Filter:"
+msgstr "منقي:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:828
+msgid "Choose"
+msgstr "اختيار"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:830
+msgid "Up"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_header.c:46
 msgid "File size"
 msgstr "حجم الملف"
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:47
+#: xxwidgets/src/xxwidgets_file_header.c:47
 msgid "Base address"
 msgstr "العنوان الأساسي"
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:48
+#: xxwidgets/src/xxwidgets_file_header.c:48
 msgid "Entry point"
 msgstr "نقطة الدخول"
 
-#: dep/xxwidgets/src/xxwidgets_file_information.c:114
+#: xxwidgets/src/xxwidgets_file_information.c:113
+msgid "structure"
+msgid_plural "structures"
+msgstr[0] "بنية"
+msgstr[1] "بنية"
+msgstr[2] "بنيتان"
+msgstr[3] "بنى"
+msgstr[4] "بنية"
+msgstr[5] "بنية"
+
+#: xxwidgets/src/xxwidgets_file_information.c:114
 msgid "Select a structure to inspect its fields"
-msgstr ""
+msgstr "حدد بنية لفحص حقولها"
 
-#: dep/xxwidgets/src/xxwidgets_file_information.c:245
+#: xxwidgets/src/xxwidgets_file_information.c:245
 msgid "Cannot copy that much data"
-msgstr ""
+msgstr "تعذّر نسخ هذا القدر من البيانات"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:39
+#: xxwidgets/src/xxwidgets_file_name_bar.c:39
 msgid "File name"
 msgstr "اسم الملف"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:40
+#: xxwidgets/src/xxwidgets_file_name_bar.c:40
 msgid "Recent files"
 msgstr "الملفات الأخيرة"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:41
+#: xxwidgets/src/xxwidgets_file_name_bar.c:41
 msgid "Open file"
 msgstr "فتح ملف"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:42
+#: xxwidgets/src/xxwidgets_file_name_bar.c:42
 msgid "Choose folder"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:158
+#: xxwidgets/src/xxwidgets_font_options.c:177
 msgid "That font cannot be used. Pick 4..96 pt or edit above."
-msgstr ""
+msgstr "تعذّر استخدام هذا الخط. اختر 4..96 نقطة أو عدّل أعلاه."
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:159
+#: xxwidgets/src/xxwidgets_font_options.c:178
 msgid "No font chooser now. Edit the family and size above."
+msgstr "لا يتوفر منتقي خطوط الآن. عدّل العائلة والحجم أعلاه."
+
+#: xxwidgets/src/xxwidgets_font_options.c:219
+#, c-format
+msgid "%u pt"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:238
+#: xxwidgets/src/xxwidgets_font_options.c:220
+msgid "default size"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:221
+msgid "default font"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:222
+msgid ", bold"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:222
+msgid ", italic"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:258
 msgid "Enter a font family and size 4..96; 0 uses the default size."
-msgstr ""
+msgstr "أدخل عائلة خط وحجماً من 4..96؛ 0 يستخدم الحجم الافتراضي."
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:374
-msgid "Edit family, size, and style, then select Preview."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Controls"
 msgstr "عناصر التحكم"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Table views"
 msgstr "طرق عرض الجدول"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Tree views"
 msgstr "عرض الشجرة"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Text edits"
-msgstr ""
+msgstr "حقول النص"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:339
+#: xxwidgets/src/xxwidgets_font_options.c:359
 msgid "Bold"
-msgstr ""
+msgstr "عريض"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:340
+#: xxwidgets/src/xxwidgets_font_options.c:360
 msgid "Italic"
-msgstr ""
+msgstr "مائل"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:341
-msgid "Choose"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_font_options.c:342
+#: xxwidgets/src/xxwidgets_font_options.c:362
 msgid "Default"
 msgstr "افتراضي"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:348
+#: xxwidgets/src/xxwidgets_font_options.c:368
 msgid "Preview"
-msgstr ""
+msgstr "معاينة"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:31
+#: xxwidgets/src/xxwidgets_font_options.c:394
+msgid "Edit family, size, and style, then select Preview."
+msgstr "عدّل العائلة والحجم والنمط، ثم اختر معاينة."
+
+#: xxwidgets/src/xxwidgets_format_panel.c:31
 msgid "Resources"
 msgstr "المصادر"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:41
+#: xxwidgets/src/xxwidgets_format_panel.c:41
 msgid "MANIFEST.MF"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:42
+#: xxwidgets/src/xxwidgets_format_panel.c:42
 msgid "AndroidManifest.xml"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:45
+#: xxwidgets/src/xxwidgets_format_panel.c:45
 msgid "Import"
 msgstr "استيراد"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:46
+#: xxwidgets/src/xxwidgets_format_panel.c:46
 msgid "Export"
 msgstr "تصدير"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:47
+#: xxwidgets/src/xxwidgets_format_panel.c:47
 msgid "Symbols"
 msgstr "الرموز"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "MSDOS"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "NE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "LE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "DEX"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "PE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "ELF"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "Mach-O"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:188
+#: xxwidgets/src/xxwidgets_forms.c:194
 msgid "TUI uses the terminal font; this preference is saved for GUI."
-msgstr ""
+msgstr "تستخدم واجهة الطرفية خط الطرفية؛ يُحفظ هذا التفضيل للواجهة الرسومية."
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:215
+#: xxwidgets/src/xxwidgets_forms.c:221
 msgid "Monospace font, automatic size."
-msgstr ""
+msgstr "خط أحادي العرض، حجم تلقائي."
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:220
+#: xxwidgets/src/xxwidgets_forms.c:226
 msgid "Font family: up to 127 UTF-8 bytes. Size: 4..96, or 0 for automatic."
-msgstr ""
+msgstr "عائلة الخط: حتى 127 بايت UTF-8. الحجم: 4..96، أو 0 للتلقائي."
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:228
+#: xxwidgets/src/xxwidgets_forms.c:234
 msgid "Edit the font family and point size above; 0 selects automatic size."
-msgstr ""
+msgstr "عدّل عائلة الخط وحجمه بالنقاط أعلاه؛ 0 يحدد الحجم التلقائي."
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:330
+#: xxwidgets/src/xxwidgets_forms.c:337
 msgid "One of the values is too long. Shorten it and choose OK."
-msgstr ""
+msgstr "إحدى القيم طويلة جداً. اختصرها ثم اختر موافق."
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:383
+#: xxwidgets/src/xxwidgets_forms.c:391
 msgid "No items."
-msgstr ""
+msgstr "لا توجد عناصر."
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:399
+#: xxwidgets/src/xxwidgets_forms.c:407
 msgid "Select an item, then choose OK."
-msgstr ""
+msgstr "حدد عنصراً، ثم اختر موافق."
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:432
+#: xxwidgets/src/xxwidgets_forms.c:440
 msgid "Select bytes"
-msgstr ""
+msgstr "تحديد بايتات"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:493
+#: xxwidgets/src/xxwidgets_forms.c:501
 msgid "Select block"
-msgstr ""
+msgstr "تحديد كتلة"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:548
+#: xxwidgets/src/xxwidgets_forms.c:563
 msgid "Run"
 msgstr "تشغيل"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:652
+#: xxwidgets/src/xxwidgets_forms.c:700
 msgid "Arrow keys move; Enter selects; Tab changes focus"
+msgstr "مفاتيح الأسهم للتنقل؛ Enter للتحديد؛ Tab لتغيير التركيز"
+
+#: xxwidgets/src/xxwidgets_forms.c:761
+msgid "Actions"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_hash.c:162
-msgid "Select a hash"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hash.c:162
-msgid "No hashes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hash.c:55
+#: xxwidgets/src/xxwidgets_hash.c:55
 msgid "Hashes"
-msgstr ""
+msgstr "التجزئات"
 
-#: dep/xxwidgets/src/xxwidgets_hash.c:55
+#: xxwidgets/src/xxwidgets_hash.c:55
 msgid "Copy selected"
-msgstr ""
+msgstr "نسخ المحدد"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:385
-msgid "Dump to file"
-msgstr "تفريغ إلى ملف"
+#: xxwidgets/src/xxwidgets_hash.c:55
+msgid "Select a hash"
+msgstr "حدد تجزئة"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:386
-msgid "Beginning"
-msgstr ""
+#: xxwidgets/src/xxwidgets_hash.c:126
+msgid "hash"
+msgid_plural "hashes"
+msgstr[0] "تجزئة"
+msgstr[1] "تجزئة"
+msgstr[2] "تجزئتان"
+msgstr[3] "تجزئات"
+msgstr[4] "تجزئة"
+msgstr[5] "تجزئة"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:387
-msgid "End"
-msgstr "النهاية"
+#: xxwidgets/src/xxwidgets_hash.c:127
+msgid "Whole file"
+msgstr "الملف بأكمله"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:388
-msgid "Selection start"
-msgstr ""
+#: xxwidgets/src/xxwidgets_hash.c:162
+msgid "No hashes"
+msgstr "لا توجد تجزئات"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:389
-msgid "Selection end"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:391
-msgid "Row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:392
-msgid "Clear"
-msgstr "حذف"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:394
-msgid "Text"
-msgstr "نص"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:395
-msgid "C array"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:397
-msgid "Insert bytes..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:398
-msgid "Delete selected bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:399
-msgid "Undo"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:400
-msgid "Redo"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:401
-msgid "Overwrite bytes..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:402
-msgid "Paste bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:403
-msgid "Cut bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:404
-msgid "Insert pasted bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Go to"
-msgstr "اذهب إلى"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Select"
-msgstr "اختيار"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Copy"
-msgstr "نسخ"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Edit"
-msgstr "تعديل"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
-msgid "Base"
-msgstr "الأساس"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
-msgid "Location"
-msgstr "موقع"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:436
-msgid "Width"
-msgstr "عرض"
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "8 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "16 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "24 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "32 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "48 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "64 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Bytes per row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Editable"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Bold non-zero"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Hex font"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Point size"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "0 = automatic; 4..96 pt"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Show colons in addresses"
-msgstr "إظهار النقاط في العناوين"
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2450
-msgid "Dump selected bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2453
-msgid "Output file:"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2457
-msgid "Replace existing file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:201
-msgid "Read only"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:205
-msgid "Selection"
-msgstr "اختيار"
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:206
-msgid "Window"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:208
-msgid "Empty file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:393
-msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:427
-msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:435
-msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:122
-msgid "Encoding"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:126
-msgid "Copy hex"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:127
-msgid "Copy text"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:128
-msgid "Save selection"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:129
-msgid "Hex bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:130
-msgid "Choose a file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_imports.c:70
+#: xxwidgets/src/xxwidgets_imports.c:70
 msgid "No import selected"
-msgstr ""
+msgstr "لم يُحدد أي استيراد"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:122
+#: xxwidgets/src/xxwidgets_imports.c:116
+msgid "import"
+msgid_plural "imports"
+msgstr[0] "استيراد"
+msgstr[1] "استيراد"
+msgstr[2] "استيرادان"
+msgstr[3] "استيرادات"
+msgstr[4] "استيراد"
+msgstr[5] "استيراد"
+
+#: xxwidgets/src/xxwidgets_imports.c:122
 msgid "Select an import"
-msgstr ""
+msgstr "حدد استيراداً"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:122
+#: xxwidgets/src/xxwidgets_imports.c:122
 msgid "No imports match"
-msgstr ""
+msgstr "لا توجد استيرادات مطابقة"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:389
-msgid "Cannot copy that many imports"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_imports.c:167
+#: xxwidgets/src/xxwidgets_imports.c:167
 msgid "Imports"
-msgstr ""
+msgstr "الاستيرادات"
 
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:808
-msgid "Cannot read file data; reload or choose another region."
-msgstr ""
+#: xxwidgets/src/xxwidgets_imports.c:389
+msgid "Cannot copy that many imports"
+msgstr "تعذّر نسخ هذا العدد من الاستيرادات"
 
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
-msgid "Save Memory Map"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
-msgid "Dump region"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:874
-msgid "Searching file data..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:409
-msgid "Show all"
-msgstr "إظهار الكل"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:413
-msgid "Readonly"
-msgstr "قراءة فقط"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:421
-msgid "Virtual address"
-msgstr "عنوان افتراضي"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:425
-msgid "Relative virtual address"
-msgstr "العنوان الافتراضي النسبي"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:431
-msgid "No file data at this location"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:435
-msgid "Memory Map"
-msgstr "خريطة الذاكرة"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map_export.c:472
-msgid "Dump all memory map regions"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Buffer size"
 msgstr "حجم المخزن المؤقت"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "File buffer size"
 msgstr "File buffer size"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Use SSE2"
-msgstr ""
+msgstr "استخدام SSE2"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Use AVX2"
-msgstr ""
+msgstr "استخدام AVX2"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use SSE4.2"
-msgstr ""
+msgstr "استخدام SSE4.2"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use AES"
-msgstr ""
+msgstr "استخدام AES"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use SHA"
-msgstr ""
+msgstr "استخدام SHA"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use VPCLMULQDQ"
-msgstr ""
+msgstr "استخدام VPCLMULQDQ"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm NEON"
-msgstr ""
+msgstr "استخدام Arm NEON"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm CRC32"
-msgstr ""
+msgstr "استخدام Arm CRC32"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm AES/SHA"
-msgstr ""
+msgstr "استخدام Arm AES/SHA"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm Dot Product"
-msgstr ""
+msgstr "استخدام Arm Dot Product"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+#: xxwidgets/src/xxwidgets_optimization_options.c:339
 msgid "Use Arm PMULL"
-msgstr ""
+msgstr "استخدام Arm PMULL"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+#: xxwidgets/src/xxwidgets_optimization_options.c:339
 msgid "CPU acceleration"
-msgstr ""
+msgstr "تسريع المعالج"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:188
+#: xxwidgets/src/xxwidgets_options_pages.c:189
 msgid "This action is not available here."
-msgstr ""
+msgstr "هذا الإجراء غير متاح هنا."
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:189
+#: xxwidgets/src/xxwidgets_options_pages.c:190
 msgid "This action was refused; check the values here."
-msgstr ""
+msgstr "رُفض هذا الإجراء؛ تحقق من القيم هنا."
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:190
+#: xxwidgets/src/xxwidgets_options_pages.c:191
 msgid "Close the other window first, then try again."
-msgstr ""
+msgstr "أغلق النافذة الأخرى أولاً، ثم حاول مرة أخرى."
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:191
+#: xxwidgets/src/xxwidgets_options_pages.c:192
 msgid "This action failed; nothing was changed."
-msgstr ""
+msgstr "فشل هذا الإجراء؛ لم يتغير شيء."
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:224
+#: xxwidgets/src/xxwidgets_options_pages.c:225
 msgid "Cannot apply these settings."
-msgstr ""
+msgstr "تعذّر تطبيق هذه الإعدادات."
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:523
+#: xxwidgets/src/xxwidgets_options_pages.c:524
 msgid "Cannot read the optimization settings."
-msgstr ""
+msgstr "تعذّر قراءة إعدادات التحسين."
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:562
+#: xxwidgets/src/xxwidgets_options_pages.c:563
 msgid "Applies to Hex views opened after OK."
-msgstr ""
+msgstr "يُطبَّق على طرق عرض Hex المفتوحة بعد موافق."
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:577
+#: xxwidgets/src/xxwidgets_options_pages.c:578
 msgid "Choose font"
-msgstr ""
+msgstr "اختر الخط"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:831
+#: xxwidgets/src/xxwidgets_options_pages.c:832
 msgid "Cannot change the context menu. Check permissions and the application path."
-msgstr ""
+msgstr "تعذّر تغيير قائمة السياق. تحقق من الصلاحيات ومسار التطبيق."
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:879
+#: xxwidgets/src/xxwidgets_options_pages.c:880
 msgid "Scan after open"
 msgstr "فحص بعد الفتح"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:1125
+#: xxwidgets/src/xxwidgets_options_pages.c:1126
 #, c-format
 msgid "%s: the text is too long."
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_process.c:336
+#: xxwidgets/src/xxwidgets_process.c:336
 msgid "Working..."
-msgstr ""
+msgstr "جارٍ العمل..."
 
-#: dep/xxwidgets/src/xxwidgets_recent_files.c:184
+#: xxwidgets/src/xxwidgets_recent_files.c:207
 msgid "Clear recent files"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:76
+#: xxwidgets/src/xxwidgets_resources.c:76
 msgid "No resource selected"
-msgstr ""
+msgstr "لم يُحدد أي مورد"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:124
+#: xxwidgets/src/xxwidgets_resources.c:119
+msgid "resource"
+msgid_plural "resources"
+msgstr[0] "مورد"
+msgstr[1] "مورد"
+msgstr[2] "موردان"
+msgstr[3] "موارد"
+msgstr[4] "مورد"
+msgstr[5] "مورد"
+
+#: xxwidgets/src/xxwidgets_resources.c:124
 msgid "Select a resource"
-msgstr ""
+msgstr "حدد مورداً"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:124
+#: xxwidgets/src/xxwidgets_resources.c:124
 msgid "No resources match"
-msgstr ""
+msgstr "لا توجد موارد مطابقة"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:417
+#: xxwidgets/src/xxwidgets_resources.c:417
 msgid "Cannot copy that many resources"
-msgstr ""
+msgstr "تعذّر نسخ هذا العدد من الموارد"
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:45
+#: xxwidgets/src/xxwidgets_result_dialog.c:92
+msgid "Copy"
+msgstr "نسخ"
+
+#: xxwidgets/src/xxwidgets_script_panel.c:45
 msgid "Script"
 msgstr "نص برمجي"
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:46
+#: xxwidgets/src/xxwidgets_script_panel.c:46
 msgid "Settings"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:47
+#: xxwidgets/src/xxwidgets_script_panel.c:47
 msgid "Output directory"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:164
+#: xxwidgets/src/xxwidgets_script_panel.c:164
 msgid "Set"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:169
+#: xxwidgets/src/xxwidgets_script_panel.c:169
 msgid "Store this value (Return)"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:170
+#: xxwidgets/src/xxwidgets_script_panel.c:170
 msgid "Set every setting to its default"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_search.c:377
-msgid "Find"
-msgstr "ايجاد"
-
-#: dep/xxwidgets/src/xxwidgets_search.c:380
-msgid "Find All"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_search.c:118
+#: xxwidgets/src/xxwidgets_search.c:118
 msgid "Check the search settings."
-msgstr ""
+msgstr "تحقق من إعدادات البحث."
 
-#: dep/xxwidgets/src/xxwidgets_search.c:121
+#: xxwidgets/src/xxwidgets_search.c:121
 msgid "Pattern is too long (maximum 4095 UTF-8 bytes)."
-msgstr ""
+msgstr "النمط طويل جداً (4095 بايت UTF-8 كحد أقصى)."
 
-#: dep/xxwidgets/src/xxwidgets_search.c:124
+#: xxwidgets/src/xxwidgets_search.c:124
 msgid "Encoding name is too long (maximum 63 UTF-8 bytes)."
-msgstr ""
+msgstr "اسم الترميز طويل جداً (63 بايت UTF-8 كحد أقصى)."
 
-#: dep/xxwidgets/src/xxwidgets_search.c:137
+#: xxwidgets/src/xxwidgets_search.c:137
 msgid "Enter offsets, length, and alignment in decimal or 0x hexadecimal."
-msgstr ""
+msgstr "أدخل الإزاحات والطول والمحاذاة بالنظام العشري أو السداسي عشر بصيغة 0x."
 
-#: dep/xxwidgets/src/xxwidgets_search.c:142
+#: xxwidgets/src/xxwidgets_search.c:142
 msgid "Alignment must be at least 1."
-msgstr ""
+msgstr "يجب أن تكون المحاذاة 1 على الأقل."
 
-#: dep/xxwidgets/src/xxwidgets_search.c:144
+#: xxwidgets/src/xxwidgets_search.c:144
 msgid "The search range exceeds the maximum source offset."
-msgstr ""
+msgstr "نطاق البحث يتجاوز الحد الأقصى لإزاحة المصدر."
 
-#: dep/xxwidgets/src/xxwidgets_search.c:145
+#: xxwidgets/src/xxwidgets_search.c:145
 msgid "Enter an encoding name, for example UTF-8."
-msgstr ""
+msgstr "أدخل اسم ترميز، مثلاً UTF-8."
 
-#: dep/xxwidgets/src/xxwidgets_search.c:225
+#: xxwidgets/src/xxwidgets_search.c:225
 msgid "Search backward"
-msgstr ""
+msgstr "بحث للخلف"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:226
+#: xxwidgets/src/xxwidgets_search.c:226
 msgid "Wrap at source boundaries"
-msgstr ""
+msgstr "الالتفاف عند حدود المصدر"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:227
+#: xxwidgets/src/xxwidgets_search.c:227
 msgid "Selection only"
-msgstr ""
+msgstr "التحديد فقط"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:228
+#: xxwidgets/src/xxwidgets_search.c:228
 msgid "Case sensitive"
-msgstr ""
+msgstr "حساس لحالة الأحرف"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:232
+#: xxwidgets/src/xxwidgets_search.c:232
 msgid "Search pattern"
-msgstr ""
+msgstr "نمط البحث"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:233
+#: xxwidgets/src/xxwidgets_search.c:233
 msgid "Search mode"
-msgstr ""
+msgstr "وضع البحث"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:235
+#: xxwidgets/src/xxwidgets_search.c:234
+msgid "Encoding"
+msgstr "الترميز"
+
+#: xxwidgets/src/xxwidgets_search.c:235
 msgid "Start offset"
-msgstr ""
+msgstr "إزاحة البداية"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:236
+#: xxwidgets/src/xxwidgets_search.c:236
 msgid "Length"
 msgstr "طول"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:237
+#: xxwidgets/src/xxwidgets_search.c:237
 msgid "Alignment"
-msgstr ""
+msgstr "المحاذاة"
 
-#: dep/xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
+#: xxwidgets/src/xxwidgets_search.c:382
+msgid "Find"
+msgstr "ايجاد"
+
+#: xxwidgets/src/xxwidgets_search.c:385
+msgid "Find All"
+msgstr "إيجاد الكل"
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
 msgid "Shortcut"
 msgstr "الاختصار"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:82
+#: xxwidgets/src/xxwidgets_strings.c:82
 msgid "No string selected"
-msgstr ""
+msgstr "لم تُحدد أي سلسلة"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:265
+#: xxwidgets/src/xxwidgets_strings.c:181
+msgid "string"
+msgid_plural "strings"
+msgstr[0] "سلسلة"
+msgstr[1] "سلسلة"
+msgstr[2] "سلسلتان"
+msgstr[3] "سلاسل"
+msgstr[4] "سلسلة"
+msgstr[5] "سلسلة"
+
+#: xxwidgets/src/xxwidgets_strings.c:265
 msgid "0 / 0 strings"
-msgstr ""
+msgstr "0 / 0 سلسلة"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:265
+#: xxwidgets/src/xxwidgets_strings.c:265
 msgid "View"
 msgstr "عرض"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:266
+#: xxwidgets/src/xxwidgets_strings.c:266
 msgid "Save CSV"
-msgstr ""
+msgstr "حفظ CSV"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:267
+#: xxwidgets/src/xxwidgets_strings.c:267
 msgid "String"
 msgstr "نص"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:88
+#: xxwidgets/src/xxwidgets_strings_dialog.c:88
 msgid "Saving strings"
-msgstr ""
+msgstr "جارٍ حفظ السلاسل"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:105
+#: xxwidgets/src/xxwidgets_strings_dialog.c:105
 msgid "Searching strings"
-msgstr ""
+msgstr "جارٍ البحث في السلاسل"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:316
+#: xxwidgets/src/xxwidgets_strings_dialog.c:316
 msgid "Rows"
-msgstr ""
+msgstr "الصفوف"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:320
+#: xxwidgets/src/xxwidgets_strings_dialog.c:320
 msgid "Search applies options and filters to the complete source"
-msgstr ""
+msgstr "يطبّق البحث الخيارات والمرشحات على المصدر الكامل"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:446
+#: xxwidgets/src/xxwidgets_strings_dialog.c:446
 msgid "Save filtered strings as CSV"
-msgstr ""
+msgstr "حفظ السلاسل المصفّاة كملف CSV"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:458
+#: xxwidgets/src/xxwidgets_strings_dialog.c:458
 msgid "Cannot save CSV"
-msgstr ""
+msgstr "تعذّر حفظ CSV"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:459
+#: xxwidgets/src/xxwidgets_strings_dialog.c:459
 msgid "Save cancelled"
-msgstr ""
+msgstr "أُلغي الحفظ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:460
+#: xxwidgets/src/xxwidgets_strings_dialog.c:460
 msgid "CSV saved"
-msgstr ""
+msgstr "تم حفظ CSV"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:474
+#: xxwidgets/src/xxwidgets_strings_dialog.c:474
 msgid "Cannot read search options"
-msgstr ""
+msgstr "تعذّر قراءة خيارات البحث"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:477
+#: xxwidgets/src/xxwidgets_strings_dialog.c:477
 msgid "Minimum length must be an integer of at least 2"
-msgstr ""
+msgstr "يجب أن يكون الحد الأدنى للطول عدداً صحيحاً لا يقل عن 2"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:498
+#: xxwidgets/src/xxwidgets_strings_dialog.c:498
 msgid "Select ANSI or Unicode before searching"
-msgstr ""
+msgstr "حدد ANSI أو يونيكود قبل البحث"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:503
+#: xxwidgets/src/xxwidgets_strings_dialog.c:503
 msgid "Regular expression exceeds 1023 UTF-8 bytes"
-msgstr ""
+msgstr "التعبير النمطي يتجاوز 1023 بايت UTF-8"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:512
+#: xxwidgets/src/xxwidgets_strings_dialog.c:512
 msgid "Select a valid format and memory map"
-msgstr ""
+msgstr "حدد تنسيقاً وخريطة ذاكرة صالحين"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:578
+#: xxwidgets/src/xxwidgets_strings_dialog.c:578
 msgid "Search complete"
-msgstr ""
+msgstr "اكتمل البحث"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:583
+#: xxwidgets/src/xxwidgets_strings_dialog.c:583
 msgid "Search cancelled; previous results retained"
-msgstr ""
+msgstr "أُلغي البحث؛ تم الاحتفاظ بالنتائج السابقة"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:585
+#: xxwidgets/src/xxwidgets_strings_dialog.c:585
 msgid "Cannot search strings: invalid expression or options"
-msgstr ""
+msgstr "تعذّر البحث في السلاسل: تعبير أو خيارات غير صالحة"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:586
+#: xxwidgets/src/xxwidgets_strings_dialog.c:586
 msgid "Cannot search strings"
-msgstr ""
+msgstr "تعذّر البحث في السلاسل"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:606
+#: xxwidgets/src/xxwidgets_strings_dialog.c:606
 msgid "ANSI"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:607
+#: xxwidgets/src/xxwidgets_strings_dialog.c:607
 msgid "Unicode"
 msgstr "يونيكود"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:608
+#: xxwidgets/src/xxwidgets_strings_dialog.c:608
 msgid "Null-terminated"
 msgstr "منتهي بصفر"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:609
+#: xxwidgets/src/xxwidgets_strings_dialog.c:609
 msgid "Links"
 msgstr "روابط"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:610
+#: xxwidgets/src/xxwidgets_strings_dialog.c:610
 msgid "Minimum length"
-msgstr ""
+msgstr "الحد الأدنى للطول"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:612
+#: xxwidgets/src/xxwidgets_strings_dialog.c:612
 msgid "RegExp"
-msgstr ""
+msgstr "تعبير نمطي"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:748
+#: xxwidgets/src/xxwidgets_strings_dialog.c:748
 msgid "View preview"
-msgstr ""
+msgstr "عرض المعاينة"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:749
+#: xxwidgets/src/xxwidgets_strings_dialog.c:749
 msgid "Copy preview"
-msgstr ""
+msgstr "نسخ المعاينة"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:750
+#: xxwidgets/src/xxwidgets_strings_dialog.c:750
 msgid "Row text is a preview; Save exports complete strings"
-msgstr ""
+msgstr "نص الصف معاينة فقط؛ «حفظ» يصدّر السلاسل كاملة"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+#: xxwidgets/src/xxwidgets_strings_dialog.c:781
 msgid "Decoded string preview"
-msgstr ""
+msgstr "معاينة السلسلة المفكوكة"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+#: xxwidgets/src/xxwidgets_strings_dialog.c:781
 msgid "Decoded string"
-msgstr ""
+msgstr "السلسلة المفكوكة"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:70
+#: xxwidgets/src/xxwidgets_symbols.c:70
 msgid "No symbol selected"
-msgstr ""
+msgstr "لم يُحدد أي رمز"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+#: xxwidgets/src/xxwidgets_symbols.c:108
+msgid "symbol"
+msgid_plural "symbols"
+msgstr[0] "رمز"
+msgstr[1] "رمز"
+msgstr[2] "رمزان"
+msgstr[3] "رموز"
+msgstr[4] "رمز"
+msgstr[5] "رمز"
+
+#: xxwidgets/src/xxwidgets_symbols.c:113
 msgid "Select a symbol"
-msgstr ""
+msgstr "حدد رمزاً"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+#: xxwidgets/src/xxwidgets_symbols.c:113
 msgid "No symbols match"
-msgstr ""
+msgstr "لا توجد رموز مطابقة"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:425
+#: xxwidgets/src/xxwidgets_symbols.c:425
 msgid "Cannot copy that many symbols"
-msgstr ""
+msgstr "تعذّر نسخ هذا العدد من الرموز"
 
-#: dep/xxwidgets/src/xxwidgets_treeview.c:688
+#: xxwidgets/src/xxwidgets_treeview.c:688
 msgid "more"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:187
-msgid "Toggle"
-msgstr "تبديل"
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:188
-msgid "Check shown"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:189
-msgid "Uncheck shown"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "On"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "Category"
-msgstr ""
+msgstr "الفئة"
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "Presets"
 msgstr ""
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/xxwidgets_type_picker.c:187
+msgid "Toggle"
+msgstr "تبديل"
+
+#: xxwidgets/src/xxwidgets_type_picker.c:188
+msgid "Check shown"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_type_picker.c:189
+msgid "Uncheck shown"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+msgid "Undo"
+msgstr "تراجع"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+msgid "Redo"
+msgstr "إعادة"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Cut"
-msgstr ""
+msgstr "قص"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Paste"
-msgstr ""
+msgstr "لصق"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Select All"
-msgstr ""
+msgstr "تحديد الكل"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2807
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2844
 #, c-format
 msgid "Hide %s"
-msgstr ""
+msgstr "إخفاء %s"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2809
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2846
 msgid "Hide Others"
-msgstr ""
+msgstr "إخفاء الآخرين"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2812
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2849
 msgid "Show All"
 msgstr "إظهار الكل"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2815
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2852
 #, c-format
 msgid "Quit %s"
-msgstr ""
+msgstr "إنهاء %s"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2839
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2858
+msgid "Edit"
+msgstr "تعديل"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2874
+msgid "Window"
+msgstr "نافذة"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2876
 msgid "Minimize"
-msgstr ""
+msgstr "تصغير"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2840
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2877
 msgid "Zoom"
 msgstr "تكبير"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3242
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3279
 msgid "DIE signature source editor"
-msgstr ""
+msgstr "محرر مصدر توقيعات DIE"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3243
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3280
 msgid "JavaScript signature editor. Tab indents; Control-Tab moves focus."
-msgstr ""
+msgstr "محرر توقيعات JavaScript. Tab للإزاحة؛ Control-Tab لنقل التركيز."
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3252
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3289
 msgid "Source code"
 msgstr "الشفرة المصدرية"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3356
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3393
 msgid "File overview"
-msgstr ""
+msgstr "نظرة عامة على الملف"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3357
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3394
 msgid "File overview: click or drag to go to a file offset"
-msgstr ""
+msgstr "نظرة عامة على الملف: انقر أو اسحب للانتقال إلى إزاحة في الملف"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
 msgid "Binary canvas. Arrow keys select pixels."
-msgstr ""
+msgstr "لوحة ثنائية. مفاتيح الأسهم تحدد البكسلات."
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
 msgid "Resizable panel splitter"
-msgstr ""
+msgstr "فاصل لوحات قابل لتغيير الحجم"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3373
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3410
 msgid "Entropy diagram. Click for sample details."
+msgstr "مخطط العشوائية. انقر لعرض تفاصيل العينة."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Controls font"
+msgstr "خط عناصر التحكم"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Table views font"
+msgstr "خط طرق عرض الجدول"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Tree views font"
+msgstr "خط طرق عرض الشجرة"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Text edits font"
+msgstr "خط حقول النص"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Hex views font"
+msgstr "خط طرق عرض Hex"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Disasm views font"
+msgstr "خط طرق عرض فك التجميع"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy address"
 msgstr ""
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:3677
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy address range"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy selection size"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1504
+msgid "Follow in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1505
+msgid "Follow in Disasm"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1506
+msgid "Follow in Stack"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1507
+msgid "Show stack slot in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1509
+msgid "Find register..."
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1509
+msgid "Go to address..."
+msgstr "انتقل إلى العنوان..."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1511
+msgid "Go to PC"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1512
+msgid "Go to FP"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1513
+msgid "Go to SP"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1514
+msgid "Forward"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1515
+msgid "Back"
+msgstr "رجوع"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1516
+msgid "Find in Hex..."
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1517
+msgid "Next match"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1518
+msgid "Previous match"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1519
+msgid "Next changed byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1520
+msgid "Previous changed byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1521
+msgid "Copy changes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1522
+msgid "Follow operand"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1523
+msgid "Follow operand in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1524
+msgid "Follow operand in Disasm"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1525
+msgid "Copy operand address"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1526
+msgid "Edit value..."
+msgstr "Edit Value..."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1527
+msgid "Increment"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1528
+msgid "Decrement"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1529
+msgid "Add bookmark"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1530
+msgid "Copy module + offset"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1531
+msgid "Run to Cursor"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1532
+msgid "Toggle breakpoint"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Hexadecimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Signed decimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Unsigned decimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex bytes"
+msgstr "بايتات Hex"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 16-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 32-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 64-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1965
+msgid "Float32"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1965
+msgid "Float64"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Carry"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Even parity of the low byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Auxiliary carry"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Zero"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Sign"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Single-step trap"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "Interrupt enable"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "String operation direction"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "Signed overflow"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "I/O privilege level"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "Nested task"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "Resume"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Virtual 8086 mode"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Alignment check"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Virtual interrupt flag"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2050
+msgid "Virtual interrupt pending"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2050
+msgid "Identification"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2051
+msgid "Negative"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2052
+msgid "Cumulative saturation"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2052
+msgid "Greater than or equal flags"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "Asynchronous abort mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "IRQ mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "FIQ mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Thumb state"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Processor mode"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Debug exception mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2055
+msgid "Exception level"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2055
+msgid "Stack pointer selection"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2062
+msgid "T — Trace"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2063
+msgid "S — Supervisor"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2064
+msgid "IPL — Interrupt priority mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2065
+msgid "X — Extend"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2106
+msgid "Hex high to low, floats low to high"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy line"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy bytes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy instruction"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy comment"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy register"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy value"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy string"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible listing"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible instructions"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible bytes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2264
+msgid "Copy all registers"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2264
+msgid "Copy changed registers"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2265
+msgid "Copy all stack words"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2265
+msgid "Copy changed stack words"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2396
+msgid "Copy value details"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:4758
 msgid "Up one folder (Backspace)"
-msgstr ""
+msgstr "مجلد للأعلى (Backspace)"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4449
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5584
 msgid "Save File"
 msgstr "حفظ الملف"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4450
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5585
 msgid "Select Folder"
-msgstr ""
+msgstr "تحديد مجلد"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4451
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5586
 msgid "Open File"
 msgstr "فتح ملف"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4456
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5591
 msgid "_Cancel"
-msgstr ""
+msgstr "_إلغاء"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4457
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5592
 msgid "_Save"
-msgstr ""
+msgstr "_حفظ"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4458
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5593
 msgid "_Select"
-msgstr ""
+msgstr "_تحديد"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4459
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5594
 msgid "_Open"
-msgstr ""
+msgstr "_فتح"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Controls font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Table views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Tree views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Text edits font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Hex views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Disasm views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_win32.c:5967
+#: xxwidgets/src/backends/xxwidgets_win32.c:6029
 msgid "The value copied to clipboard"
 msgstr "تم نسخ القيمة إلى الحافظة"
 
-#: dep/xxwidgets/src/backends/xxwidgets_win32.c:6343
+#: xxwidgets/src/backends/xxwidgets_win32.c:6405
 msgid "Check updates"
+msgstr "التحقق من التحديثات"
+
+#: xxwidgets/src/debugger/xxwidgets_debugger_project_dialog.c:317
+msgid "Program"
 msgstr ""
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
 msgid "Start/Continue"
-msgstr ""
+msgstr "بدء/متابعة"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
 msgid "Pause"
 msgstr "ايقاف مؤقت"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
 msgid "Stop"
 msgstr "توقف"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
 msgid "Into"
-msgstr ""
+msgstr "دخول"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
 msgid "Over"
-msgstr ""
+msgstr "تخطٍّ"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
 msgid "Out"
-msgstr ""
+msgstr "خروج"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
 msgid "Toggle BP"
-msgstr ""
+msgstr "تبديل نقطة التوقف"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
 msgid "Clear BPs"
-msgstr ""
+msgstr "مسح نقاط التوقف"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
 msgid "Source"
-msgstr ""
+msgstr "المصدر"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
 msgid "Call stack"
-msgstr ""
+msgstr "مكدس الاستدعاءات"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
 msgid "Locals"
-msgstr ""
+msgstr "المحليات"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
 msgid "Watches"
-msgstr ""
+msgstr "المراقبات"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
 msgid "Ready"
-msgstr ""
+msgstr "جاهز"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
-msgid "Saving DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
-msgid "Unsaved changes. Close again to discard them."
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
-msgid "Unsaved changes. Choose again to discard them."
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
-msgid "Discard the unsaved signature changes"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
-msgid "Unsaved signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
-msgid "Open DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
-msgid "Save DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
-msgid "Replace the existing file"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
-msgid "Confirm signature replacement"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
-msgid "Open"
-msgstr "فتح"
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
-msgid "Save As"
-msgstr "حفظ بإسم"
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Read-only"
-msgstr ""
+msgstr "قراءة فقط"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Find next"
-msgstr ""
+msgstr "إيجاد التالي"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Clear result"
 msgstr "حذف النتيجة"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:635
-msgid "Error"
-msgstr "خطأ"
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
+msgid "Saving DIE signature"
+msgstr "جارٍ حفظ توقيع DIE"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:678
-msgid "File errors"
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
+msgid "Unsaved changes. Close again to discard them."
+msgstr "تغييرات غير محفوظة. أغلق مرة أخرى لتجاهلها."
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
+msgid "Unsaved changes. Choose again to discard them."
+msgstr "تغييرات غير محفوظة. اختر مرة أخرى لتجاهلها."
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
+msgid "Discard the unsaved signature changes"
+msgstr "تجاهل تغييرات التوقيع غير المحفوظة"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
+msgid "Unsaved signature"
+msgstr "توقيع غير محفوظ"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Open DIE signature"
+msgstr "فتح توقيع DIE"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Save DIE signature"
+msgstr "حفظ توقيع DIE"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
+msgid "Replace the existing file"
+msgstr "استبدال الملف الموجود"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
+msgid "Confirm signature replacement"
+msgstr "تأكيد استبدال التوقيع"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:120
+msgid "Linear disassembly"
+msgstr "فك تجميع خطي"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:120
+msgid "End of file"
+msgstr "نهاية الملف"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:121
+msgid "row"
+msgid_plural "rows"
+msgstr[0] "صف"
+msgstr[1] "صف"
+msgstr[2] "صفان"
+msgstr[3] "صفوف"
+msgstr[4] "صف"
+msgstr[5] "صف"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:203
+msgid "Refresh"
+msgstr "تحديث"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:208
+msgid "Select a mode"
+msgstr "حدد وضعاً"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:251
+msgid "Choose an instruction mode for this file."
+msgstr "اختر وضع التعليمات لهذا الملف."
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:371
+msgid "Choose a supported instruction mode."
+msgstr "اختر وضع تعليمات مدعوماً."
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:372
+msgid "Cannot read/decode that offset; previous page retained."
+msgstr "تعذّر قراءة/فك ترميز تلك الإزاحة؛ تم الاحتفاظ بالصفحة السابقة."
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:59
+msgid "Arrows"
+msgstr "أسهم"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:60
+msgid "Arrows Selected"
+msgstr "الأسهم المحددة"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:61
+msgid "registers"
+msgstr "مسجلات"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:62
+msgid "Numbers"
+msgstr "أرقام"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:63
+msgid "instruction"
+msgstr "تعليمة"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:64
+msgid "Refs"
+msgstr "المراجع"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:65
+msgid "Currentip"
+msgstr "المؤشر الحالي"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:66
+msgid "x86 registers General"
+msgstr "سجلات x86 العامة"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:67
+msgid "x86 registers Stack"
+msgstr "سجلات x86 المكدس"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:68
+msgid "x86 registers Segment"
+msgstr "سجلات x86 المقاطع"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:69
+msgid "x86 registers Debug"
+msgstr "سجلات x86 التصحيح"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:70
+msgid "x86 registers Ip"
+msgstr "سجلات x86 IP"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:71
+msgid "x86 registers Flags"
+msgstr "سجلات x86 الأعلام"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:72
+msgid "x86 registers Fpu"
+msgstr "سجلات x86 FPU"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:73
+msgid "x86 registers Xmm"
+msgstr "سجلات x86 XMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:74
+msgid "x86 registers Ymm"
+msgstr "سجلات x86 YMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:75
+msgid "x86 registers Zmm"
+msgstr "سجلات x86 ZMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:76
+msgid "x86 instruction Call"
+msgstr "تعليمة x86 Call"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:77
+msgid "x86 instruction Ret"
+msgstr "تعليمة x86 Ret"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:78
+msgid "x86 instruction Nop"
+msgstr "تعليمة x86 Nop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:79
+msgid "x86 instruction Push"
+msgstr "تعليمة x86 Push"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:80
+msgid "x86 instruction Pop"
+msgstr "تعليمة x86 Pop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:81
+msgid "x86 instruction Cond Jmp"
+msgstr "تعليمة x86 Cond Jmp"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:82
+msgid "x86 instruction Jmp"
+msgstr "تعليمة x86 Jmp"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:83
+msgid "x86 instruction Int3"
+msgstr "تعليمة x86 Int3"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:84
+msgid "x86 instruction Syscall"
+msgstr "تعليمة x86 Syscall"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:85
+msgid "ARM registers General"
+msgstr "سجلات ARM العامة"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:86
+msgid "ARM registers Stack"
+msgstr "سجلات ARM المكدس"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:87
+msgid "ARM instruction Branch"
+msgstr "تعليمة ARM Branch"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:88
+msgid "ARM instruction Branchlink"
+msgstr "تعليمة ARM Branchlink"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:89
+msgid "ARM instruction Ret"
+msgstr "تعليمة ARM Ret"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:90
+msgid "ARM instruction Push"
+msgstr "تعليمة ARM Push"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:91
+msgid "ARM instruction Pop"
+msgstr "تعليمة ARM Pop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:92
+msgid "ARM instruction Nop"
+msgstr "تعليمة ARM Nop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:93
+msgid "Addresses"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Directory errors"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:94
+msgid "Instruction bytes"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Detections"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:95
+msgid "Memory offsets"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Skipped"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:96
+msgid "Branch targets"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:706
-msgid "Scan options"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:97
+msgid "Comments"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:98
+msgid "Breakpoint marker"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:99
+msgid "Data transfer"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:100
+msgid "Arithmetic"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:101
+msgid "Logic and shifts"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:102
+msgid "Compare and test"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:103
+msgid "Instruction prefixes"
+msgstr ""
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:373
+msgid "Map"
+msgstr "الخريطة"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:378
+msgid "Block"
+msgstr "كتلة"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:379
+msgid "Reload"
+msgstr "إعادة تحميل"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:382
+msgid "not packed (0%)"
+msgstr "غير مضغوط (0%)"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:384
+msgid "Save diagram"
+msgstr "حفظ الرسم التخطيطي"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:391
+msgid "Grid"
+msgstr "شبكة"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:393
+msgid "Entropy diagram"
+msgstr "رسم مقياس العشوائية"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy_dialog.c:19
+msgid "Cannot copy"
+msgstr "تعذّر النسخ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:385
+msgid "Dump to file"
+msgstr "تفريغ إلى ملف"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:386
+msgid "Beginning"
+msgstr "البداية"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:387
+msgid "End"
+msgstr "النهاية"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:388
+msgid "Selection start"
+msgstr "بداية التحديد"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:389
+msgid "Selection end"
+msgstr "نهاية التحديد"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:391
+msgid "Row"
+msgstr "صف"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:392
+msgid "Clear"
+msgstr "حذف"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:394
+msgid "Text"
+msgstr "نص"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:395
+msgid "C array"
+msgstr "مصفوفة C"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:397
+msgid "Insert bytes..."
+msgstr "إدراج بايتات..."
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:398
+msgid "Delete selected bytes"
+msgstr "حذف البايتات المحددة"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:401
+msgid "Overwrite bytes..."
+msgstr "الكتابة فوق البايتات..."
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:402
+msgid "Paste bytes"
+msgstr "لصق البايتات"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:403
+msgid "Cut bytes"
+msgstr "قص البايتات"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:404
+msgid "Insert pasted bytes"
+msgstr "إدراج البايتات الملصقة"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:406
+msgid "Go to"
+msgstr "اذهب إلى"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:406
+msgid "Select"
+msgstr "اختيار"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:432
+msgid "Base"
+msgstr "الأساس"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:432
+msgid "Location"
+msgstr "موقع"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:436
+msgid "Width"
+msgstr "عرض"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "8 bytes"
+msgstr "8 بايت"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "16 bytes"
+msgstr "16 بايت"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "24 bytes"
+msgstr "24 بايت"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "32 bytes"
+msgstr "32 بايت"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "48 bytes"
+msgstr "48 بايت"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "64 bytes"
+msgstr "64 بايت"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Bytes per row"
+msgstr "بايتات لكل صف"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Editable"
+msgstr "قابل للتعديل"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Bold non-zero"
+msgstr "غير الصفر عريض"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Hex font"
+msgstr "خط Hex"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Point size"
+msgstr "الحجم بالنقاط"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "0 = automatic; 4..96 pt"
+msgstr "0 = تلقائي؛ 4..96 نقطة"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Show colons in addresses"
+msgstr "إظهار النقاط في العناوين"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2474
+msgid "Dump selected bytes"
+msgstr "تفريغ البايتات المحددة"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2477
+msgid "Output file:"
+msgstr "ملف الإخراج:"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2481
+msgid "Replace existing file"
+msgstr "استبدال الملف الموجود"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:115
+msgid "Read only"
+msgstr "قراءة فقط"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:126
+msgid "Copy hex"
+msgstr "نسخ Hex"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:127
+msgid "Copy text"
+msgstr "نسخ النص"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:128
+msgid "Save selection"
+msgstr "حفظ التحديد"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:130
+msgid "Choose a file"
+msgstr "اختر ملفاً"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:205
+msgid "Selection"
+msgstr "اختيار"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:206
+msgid "byte"
+msgid_plural "bytes"
+msgstr[0] "بايت"
+msgstr[1] "بايت"
+msgstr[2] "بايتان"
+msgstr[3] "بايتات"
+msgstr[4] "بايت"
+msgstr[5] "بايت"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:208
+msgid "Empty file"
+msgstr "ملف فارغ"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:393
+msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
+msgstr "تعذّر قراءة هذا الموقع؛ تم الاحتفاظ بالبايتات السابقة. جرّب إزاحة أخرى أو اضغط تحديث."
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:427
+msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
+msgstr "حدد 1 ميبيبايت كحد أقصى للنسخ. «حفظ التحديد» يمكنه تصدير نطاقات أكبر."
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:435
+msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
+msgstr "تعذّر إكمال الإجراء. تحقق من الإزاحة أو الوصول إلى الملف؛ تم الاحتفاظ بالبايتات السابقة عند فشل القراءة."
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:399
+msgid "Dump region"
+msgstr "تفريغ المنطقة"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:409
+msgid "Show all"
+msgstr "إظهار الكل"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:413
+msgid "Readonly"
+msgstr "قراءة فقط"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:421
+msgid "Virtual address"
+msgstr "عنوان افتراضي"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:425
+msgid "Relative virtual address"
+msgstr "العنوان الافتراضي النسبي"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:431
+msgid "No file data at this location"
+msgstr "لا توجد بيانات ملف في هذا الموقع"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:435
+msgid "Memory Map"
+msgstr "خريطة الذاكرة"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:808
+msgid "Cannot read file data; reload or choose another region."
+msgstr "تعذّر قراءة بيانات الملف؛ أعد التحميل أو اختر منطقة أخرى."
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:841
+msgid "Save Memory Map"
+msgstr "حفظ خريطة الذاكرة"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:874
+msgid "Searching file data..."
+msgstr "جارٍ البحث في بيانات الملف..."
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map_export.c:472
+msgid "Dump all memory map regions"
+msgstr "تفريغ كل مناطق خريطة الذاكرة"
+
+#: xxwidgets/src/registers/xxwidgets_registers.c:15
+msgid "Register"
+msgstr "مسجل"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:416
 msgid "Recursive"
 msgstr "تكراري"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:416
 msgid "Directory scan results"
-msgstr ""
+msgstr "نتائج فحص الدليل"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:635
+msgid "Error"
+msgstr "خطأ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Scanning"
-msgstr ""
+msgstr "جارٍ الفحص"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Finished"
-msgstr ""
+msgstr "انتهى"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Cancelled"
-msgstr ""
+msgstr "أُلغي"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Failed"
-msgstr ""
+msgstr "فشل"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:152
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:678
+msgid "File errors"
+msgstr "أخطاء الملفات"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Directory errors"
+msgstr "أخطاء الدليل"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Detections"
+msgstr "الاكتشافات"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Skipped"
+msgstr "تم التخطي"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:706
+msgid "Scan options"
+msgstr "خيارات الفحص"
+
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:152
 msgid "Heuristic scan"
 msgstr "مسح إرشادي"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:153
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:153
 msgid "Verbose results"
-msgstr ""
+msgstr "نتائج مفصّلة"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:154
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:154
 msgid "Aggressive scan"
 msgstr "فحص عدواني"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:155
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:155
 msgid "Hide unknown results"
-msgstr ""
+msgstr "إخفاء النتائج المجهولة"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:156
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:156
 msgid "Format text report"
-msgstr ""
+msgstr "تنسيق التقرير النصي"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:159
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:159
 msgid "Scan flags"
-msgstr ""
+msgstr "أعلام الفحص"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:160
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:160
 msgid "Databases"
 msgstr "قواعد البيانات"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:161
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:161
 msgid "Main database is always used"
-msgstr ""
+msgstr "قاعدة البيانات الرئيسية تُستخدم دائماً"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:868
-msgid "msec"
-msgstr "جزء من الثانية"
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:452
+msgid "No flags"
+msgstr "لا توجد أعلام"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:923
-msgid "Scan report"
-msgstr ""
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:453
+msgid "Main database only"
+msgstr "قاعدة البيانات الرئيسية فقط"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:933
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:456
+msgid "Scan results"
+msgstr "نتائج الفحص"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:457
 msgid "Flags"
 msgstr "أعلام"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1092
-msgid "Include tags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1095
-msgid "Exclude tags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:452
-msgid "No flags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:453
-msgid "Main database only"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:456
-msgid "Scan results"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:461
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:461
 msgid "All tags"
-msgstr ""
+msgstr "كل الوسوم"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:462
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:462
 msgid "No excluded tags"
+msgstr "لا توجد وسوم مستبعدة"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:463
+msgid "Include tags"
+msgstr "تضمين الوسوم"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:464
+msgid "Exclude tags"
+msgstr "استبعاد الوسوم"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:868
+msgid "ms"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:935
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:923
+msgid "Scan report"
+msgstr "تقرير الفحص"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:935
 msgid "Database"
 msgstr "قاعدة البيانات"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:946
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:952
 msgid "Scan engine"
 msgstr "فحص المحرك"

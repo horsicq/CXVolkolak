@@ -7,2417 +7,2964 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: src/ui.c:205
+#: src/ui.c:204
 msgid "Required companion file check failed."
 msgstr ""
 
-#: src/ui.c:321
+#: src/ui.c:320
 msgid "Unpack cancelled."
 msgstr ""
 
-#: src/ui.c:321
+#: src/ui.c:320
 msgid "Scan cancelled."
-msgstr ""
+msgstr "Սկանավորումը չեղարկվեց։"
 
-#: src/ui.c:322
+#: src/ui.c:321
 msgid "See the result for details."
 msgstr ""
 
-#: src/ui.c:323
+#: src/ui.c:322
 msgid "Unpack complete."
 msgstr ""
 
-#: src/ui.c:323
+#: src/ui.c:322
 msgid "Scan complete."
 msgstr ""
 
-#: src/ui.c:440
+#: src/ui.c:439
 #, c-format
 msgid "%s → %s (%.1f× larger)"
 msgstr ""
 
-#: src/ui.c:441
+#: src/ui.c:440
 #, c-format
 msgid "%s → %s (%.1f%% smaller)"
 msgstr ""
 
-#: src/ui.c:444
+#: src/ui.c:443
 #, c-format
 msgid "%s → a directory"
 msgstr ""
 
-#: src/ui.c:449
+#: src/ui.c:448
 #, c-format
 msgid "%.1f s"
 msgstr ""
 
-#: src/ui.c:450
+#: src/ui.c:449
 msgid "unknown script"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:450
 msgid "xxdebug emulator adapter"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:450
 msgid "xxemul emulator"
 msgstr ""
 
-#: src/ui.c:452
+#: src/ui.c:451
 #, c-format
 msgid "%s has been unpacked"
 msgstr ""
 
-#: src/ui.c:455
+#: src/ui.c:454
 msgid "File"
 msgstr "Ֆայլ"
 
-#: src/ui.c:456
+#: src/ui.c:455
 msgid "Size"
 msgstr "Չափս"
 
-#: src/ui.c:457
+#: src/ui.c:456
 msgid "Detected"
 msgstr ""
 
-#: src/ui.c:458
+#: src/ui.c:457
 msgid "Unpacker used"
 msgstr ""
 
-#: src/ui.c:459
+#: src/ui.c:458
 msgid "Format"
 msgstr "Ձևաչափ"
 
-#: src/ui.c:460
+#: src/ui.c:459
 msgid "Relocs"
 msgstr "Վերաբաշխումներ"
 
-#: src/ui.c:461
+#: src/ui.c:460
 msgid "Time"
 msgstr "Ժամանակ"
 
-#: src/ui.c:462
+#: src/ui.c:461
 msgid "Output"
 msgstr "Ելքային տվյալներ"
 
-#: src/ui.c:467
+#: src/ui.c:466
 msgid "Unpack complete"
 msgstr ""
 
-#: src/ui.c:467
+#: src/ui.c:466
 msgid "OK"
 msgstr "Լավ"
 
-#: src/ui.c:482
+#: src/ui.c:481
 #, c-format
 msgid "Unpacking %s"
 msgstr ""
 
-#: src/ui.c:534
+#: src/ui.c:520
+msgid "Bugreports:"
+msgstr "Սխալների մասին զեկույցներ:"
+
+#: src/ui.c:521
+msgid "Website:"
+msgstr "Կայք:"
+
+#: src/ui.c:522
+msgid "Donate(Paypal):"
+msgstr ""
+
+#: src/ui.c:523
+msgid "Donate(BTC):"
+msgstr ""
+
+#: src/ui.c:524
+msgid "Source code:"
+msgstr "Ելակետային կոդ:"
+
+#: src/ui.c:533
 msgid "About CXVolkolak"
 msgstr ""
 
-#: src/ui.c:539
+#: src/ui.c:538
 msgid "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script unpacks it in the xxemul emulator."
 msgstr ""
 
-#: src/ui.c:569
+#: src/ui.c:568
 msgid "native widgets and dialogs"
 msgstr ""
 
-#: src/ui.c:570
+#: src/ui.c:569
 msgid "signature database"
 msgstr ""
 
-#: src/ui.c:615
+#: src/ui.c:614
 msgid "Emulator"
 msgstr ""
 
-#: src/ui.c:616
+#: src/ui.c:615
 msgid "Use the xxdebug emulator adapter (--debug-emul)"
 msgstr ""
 
-#: src/ui.c:617
+#: src/ui.c:616
 msgid "Unpack script"
 msgstr ""
 
-#: src/ui.c:618
+#: src/ui.c:617
 msgid "Script options (NAME=value;NAME=value)"
 msgstr ""
 
-#: src/ui.c:619
+#: src/ui.c:618
 msgid "Script options override the selected script's defaults."
 msgstr ""
 
-#: src/ui.c:812
+#: src/ui.c:627
+msgid "System"
+msgstr ""
+
+#: src/ui.c:639
+msgid "Language"
+msgstr "Լեզու"
+
+#: src/ui.c:641
+msgid "Language changes apply after restarting."
+msgstr ""
+
+#: src/ui.c:648
+msgid "Scan"
+msgstr "Սկանավորել"
+
+#: src/ui.c:649
+msgid "Unpack"
+msgstr "Ապափաթեթավորել"
+
+#: src/ui.c:650
+msgid "Appearance"
+msgstr "Տեսք"
+
+#: src/ui.c:651
+msgid "Fonts"
+msgstr "Տառատեսակներ"
+
+#: src/ui.c:654
+msgid "Options"
+msgstr "Ընտրանքներ"
+
+#: src/ui.c:672
+msgid "Restart CXVolkolak to use the new language."
+msgstr ""
+
+#: src/ui.c:672
+msgid "Options saved for this session."
+msgstr ""
+
+#: src/ui.c:811
 msgid "Ready."
 msgstr ""
 
-#: src/ui.c:858
+#: src/ui.c:857
 #, c-format
 msgid "Cannot read the script: %s"
 msgstr ""
 
-#: src/ui.c:858
+#: src/ui.c:857
 msgid "unknown error"
 msgstr ""
 
-#: src/ui.c:864
+#: src/ui.c:863
 msgid "The script's default options cannot be shown."
 msgstr ""
 
-#: src/ui.c:897
+#: src/ui.c:896
 msgid "Advanced: choose the script and its settings, then Unpack."
 msgstr ""
 
-#: src/ui.c:898
+#: src/ui.c:897
 msgid "No unpack scripts for this file's format."
 msgstr ""
 
-#: src/ui.c:898
+#: src/ui.c:897
 msgid "Enter an input file path to list its scripts."
 msgstr ""
 
-#: src/ui.c:987
+#: src/ui.c:986
 msgid "Required companion file check"
 msgstr ""
 
-#: src/ui.c:1022
+#: src/ui.c:1021
 msgid "Log"
 msgstr "Մատյան"
 
-#: src/ui.c:1037
+#: src/ui.c:1036
 msgid "Recent files cleared."
 msgstr ""
 
-#: src/ui.c:1049
+#: src/ui.c:1048
 msgid "Choose the output directory"
 msgstr ""
 
-#: src/ui.c:1049
+#: src/ui.c:1048
 msgid "Open executable"
 msgstr ""
 
-#: src/ui.c:1065
+#: src/ui.c:1064
 msgid "A path is too long."
 msgstr ""
 
-#: src/ui.c:1070
+#: src/ui.c:1069
 msgid "Enter an input file path."
 msgstr ""
 
-#: src/ui.c:1072
+#: src/ui.c:1071
 msgid "Cannot list the file types."
 msgstr ""
 
-#: src/ui.c:1084
+#: src/ui.c:1083
 msgid "Cannot read the scan settings."
 msgstr ""
 
-#: src/ui.c:1096
+#: src/ui.c:1095
 msgid "Choose a script."
 msgstr ""
 
-#: src/ui.c:1099
+#: src/ui.c:1098
 msgid "The script settings are too long."
 msgstr ""
 
-#: src/ui.c:1123
+#: src/ui.c:1122
 msgid "Unable to start the operation."
 msgstr ""
 
-#: src/ui.c:1124
+#: src/ui.c:1123
 msgid "Scanning and unpacking..."
 msgstr ""
 
-#: src/ui.c:1124
+#: src/ui.c:1123
 msgid "Scanning..."
-msgstr ""
+msgstr "Սկանավորում..."
 
-#: src/ui.c:1218
+#: src/ui.c:1217
 msgid "Enter a value, as in the Default column."
 msgstr ""
 
-#: src/ui.c:1219
+#: src/ui.c:1218
 msgid "Setting changed."
 msgstr ""
 
-#: src/ui.c:1648
+#: src/ui.c:1647
 msgid "Scan (Ctrl+R)"
 msgstr ""
 
-#: src/ui.c:1651
+#: src/ui.c:1650
 msgid "File type"
 msgstr "Ֆայլի տեսակ"
 
-#: src/ui.c:1654
+#: src/ui.c:1653
 msgid "Scan as this file type (Automatic: DIE's choice)"
 msgstr ""
 
 #: src/ui.c:1657
-msgid "Unpack"
-msgstr "Ապափաթեթավորել"
-
-#: src/ui.c:1658
 msgid "Advanced"
 msgstr "Ընդլայնված"
 
 #: src/ui.c:1659
-msgid "Options"
-msgstr "Ընտրանքներ"
-
-#: src/ui.c:1660
 msgid "About"
 msgstr "Ծրագրի մասին"
 
-#: src/ui.c:1661
+#: src/ui.c:1660
 msgid "Exit"
 msgstr "Ելք"
 
-#: src/ui.c:1676
+#: src/ui.c:1675
 msgid "Choose the unpack script and its settings"
 msgstr ""
 
-#: src/ui.c:1679
+#: src/ui.c:1678
 msgid "Scan and unpack (Ctrl+U)"
 msgstr ""
 
-#: src/ui.c:1680
+#: src/ui.c:1679
 msgid "Options (Ctrl+O)"
 msgstr ""
 
-#: src/ui.c:1681
+#: src/ui.c:1680
 msgid "About (F1)"
 msgstr ""
 
-#: src/ui.c:1682
+#: src/ui.c:1681
 msgid "Exit (Ctrl+Q)"
 msgstr ""
 
-#: src/ui.c:521
-msgid "Bugreports:"
-msgstr "Սխալների մասին զեկույցներ:"
-
-#: src/ui.c:522
-msgid "Website:"
-msgstr "Կայք:"
-
-#: src/ui.c:523
-msgid "Donate(Paypal):"
-msgstr ""
-
-#: src/ui.c:524
-msgid "Donate(BTC):"
-msgstr ""
-
-#: src/ui.c:525
-msgid "Source code:"
-msgstr "Ելակետային կոդ:"
-
-#: src/ui.c:628
-msgid "System"
-msgstr ""
-
-#: src/ui.c:640
-msgid "Language"
-msgstr "Լեզու"
-
-#: src/ui.c:642
-msgid "Language changes apply after restarting."
-msgstr ""
-
-#: src/ui.c:649
-msgid "Scan"
-msgstr "Սկանավորել"
-
-#: src/ui.c:651
-msgid "Appearance"
-msgstr "Տեսք"
-
-#: src/ui.c:652
-msgid "Fonts"
-msgstr "Տառատեսակներ"
-
-#: src/ui.c:673
-msgid "Restart CXVolkolak to use the new language."
-msgstr ""
-
-#: src/ui.c:673
-msgid "Options saved for this session."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Type"
 msgstr "Տեսակ"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Name"
 msgstr "Անուն"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Offset"
 msgstr "Շեղում"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Library"
 msgstr "Գրադարան"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Ordinal"
-msgstr ""
+msgstr "Օրդինալ"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Address"
 msgstr "Հասցե"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Kind"
-msgstr ""
+msgstr "Տարատեսակ"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:44
+#: xxwidgets/src/xxwidget_binaryviewer.c:44
 msgid "Forwarder"
-msgstr ""
+msgstr "Վերահասցեավորիչ"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+#: xxwidgets/src/xxwidget_binaryviewer.c:50
 msgid "Value"
 msgstr "Արժեք"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+#: xxwidgets/src/xxwidget_binaryviewer.c:50
 msgid "Binding"
 msgstr "Կապում"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:289
+#: xxwidgets/src/xxwidget_systemprocessesviewer.c:289
 msgid "Dump saved"
-msgstr ""
+msgstr "Դամփը պահպանվեց"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:311
+#: xxwidgets/src/xxwidget_systemprocessesviewer.c:311
 msgid "Dump failed"
-msgstr ""
+msgstr "Դամփը ձախողվեց"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
+#: xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
 msgid "Hex view unavailable"
-msgstr ""
+msgstr "Hex դիտումն անհասանելի է"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:190
-msgid "No selection"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:411
-msgid "Field"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:412
-msgid "Before"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:413
-msgid "After"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Context"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Added"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Removed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Modified"
-msgstr ""
+msgstr "Փոփոխված"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Kind changed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Access changed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+#: xxwidgets/src/xxwidget_treediffviewer.c:190
+msgid "No selection"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:193
+msgid "field"
+msgid_plural "fields"
+msgstr[0] ""
+msgstr[1] ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Path"
 msgstr "Ուղի"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+#: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Changes"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:386
+#: xxwidgets/src/xxwidget_treediffviewer.c:386
 msgid "Value bytes"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_about.c:287
+#: xxwidgets/src/xxwidget_treediffviewer.c:387
+msgid "Before"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:387
+msgid "After"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:411
+msgid "Field"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copied"
-msgstr ""
+msgstr "Պատճենվեց"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:287
+#: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copy failed"
-msgstr ""
+msgstr "Պատճենումը ձախողվեց"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:302
+#: xxwidgets/src/xxwidgets_about.c:302
 msgid "About text"
-msgstr ""
+msgstr "«Մասին» տեքստ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:508
+#: xxwidgets/src/xxwidgets_about.c:508
 msgid "Thanks"
 msgstr "Շնորհակալություն"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:509
+#: xxwidgets/src/xxwidgets_about.c:509
 msgid "Check for updates"
 msgstr "Ստուգել թարմացումները"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Info"
 msgstr "Տեղեկություն"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Libraries"
 msgstr "Գրադարաններ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Social Media"
 msgstr "Սոցիալական մեդիա"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:574
+#: xxwidgets/src/xxwidgets_about.c:574
 msgid "Follow me"
 msgstr "Հետևել ինձ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:708
+#: xxwidgets/src/xxwidgets_about.c:709
 msgid "Copy all"
-msgstr ""
+msgstr "Պատճենել բոլորը"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:769
+#: xxwidgets/src/xxwidgets_about.c:770
 msgid "Close"
 msgstr "Փակել"
 
-#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+#: xxwidgets/src/xxwidgets_archivebrowser.c:788
 msgid "Packed Size"
-msgstr ""
+msgstr "Սեղմված չափս"
 
-#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+#: xxwidgets/src/xxwidgets_archivebrowser.c:788
 msgid "Attributes"
 msgstr "Ատրիբուտներ"
 
-#: dep/xxwidgets/src/xxwidgets_combobox.c:448
+#: xxwidgets/src/xxwidgets_combobox.c:448
 msgid "None selected"
-msgstr ""
+msgstr "Ոչինչ ընտրված չէ"
 
-#: dep/xxwidgets/src/xxwidgets_combobox.c:452
+#: xxwidgets/src/xxwidgets_combobox.c:452
 #, c-format
 msgid "%zu selected"
-msgstr ""
+msgstr "Ընտրված է %zu"
 
-#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:414
 msgid "Enable Explorer context menu"
-msgstr ""
+msgstr "Միացնել Explorer-ի համատեքստային ընտրացանկը"
 
-#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:414
 msgid "Apply"
-msgstr ""
+msgstr "Կիրառել"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:429
+#: xxwidgets/src/xxwidgets_data_struct_table.c:429
 msgid "Version"
 msgstr "Տարբերակ"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+#: xxwidgets/src/xxwidgets_data_struct_table.c:430
 msgid "Relative offset"
-msgstr ""
+msgstr "Հարաբերական շեղում"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+#: xxwidgets/src/xxwidgets_data_struct_table.c:430
 msgid "File offset"
 msgstr "Ֆայլի շեղում"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Role"
-msgstr ""
+msgstr "Դեր"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Raw"
 msgstr "Անմշակ"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Comment"
 msgstr "Մեկնաբանություն"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+#: xxwidgets/src/xxwidgets_data_struct_table.c:433
 msgid "Entropy"
 msgstr "Էնտրոպիա"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+#: xxwidgets/src/xxwidgets_data_struct_table.c:433
 msgid "Status"
 msgstr "Կարգավիճակ"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+#: xxwidgets/src/xxwidgets_data_struct_table.c:434
 msgid "Byte"
 msgstr "Բայթ"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+#: xxwidgets/src/xxwidgets_data_struct_table.c:434
 msgid "Count"
 msgstr "Քանակ"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:436
+#: xxwidgets/src/xxwidgets_data_struct_table.c:436
 msgid "PID"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structures"
-msgstr ""
+msgstr "Տվյալների կառուցվածքներ"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Structure fields"
-msgstr ""
+msgstr "Կառուցվածքի դաշտեր"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structure details"
-msgstr ""
+msgstr "Տվյալների կառուցվածքի մանրամասներ"
 
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:101
-msgid "Browse..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:105
-msgid "Empty paths use the default signature folders."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:109
-msgid "Defaults"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:112
-msgid "Cancel"
-msgstr "Չեղարկել"
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:150
-msgid "Cannot load databases. Check the main folder and try again."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:155
-msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+#: xxwidgets/src/xxwidgets_database_paths.c:61
 msgid "Main database"
-msgstr ""
+msgstr "Հիմնական տվյալների բազա"
 
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+#: xxwidgets/src/xxwidgets_database_paths.c:61
 msgid "Custom database"
 msgstr "Ընտրովի տվյալների բազա"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:107
-msgid "Disassembly"
-msgstr ""
+#: xxwidgets/src/xxwidgets_database_paths.c:101
+msgid "Browse..."
+msgstr "Դիտարկել..."
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:108
+#: xxwidgets/src/xxwidgets_database_paths.c:105
+msgid "Empty paths use the default signature folders."
+msgstr "Դատարկ ուղիների դեպքում օգտագործվում են ստորագրությունների լռելյայն պանակները։"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:109
+msgid "Defaults"
+msgstr "Լռելյայն արժեքներ"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:112
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:150
+msgid "Cannot load databases. Check the main folder and try again."
+msgstr "Հնարավոր չէ բեռնել տվյալների բազաները։ Ստուգեք հիմնական պանակը և նորից փորձեք։"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:155
+msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
+msgstr "Մուտքագրեք 16384 բայթից կարճ վավեր UTF-8 ուղի։"
+
+#: xxwidgets/src/xxwidgets_debugger.c:160
+msgid "Disassembly"
+msgstr "Դիսասեմբլավորում"
+
+#: xxwidgets/src/xxwidgets_debugger.c:161
 msgid "Registers"
 msgstr "Ռեգիստրներ"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:109
+#: xxwidgets/src/xxwidgets_debugger.c:162
 msgid "Hex"
 msgstr "Hex"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:110
+#: xxwidgets/src/xxwidgets_debugger.c:163
 msgid "Stack"
 msgstr "Ստեկ"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:115
+#: xxwidgets/src/xxwidgets_debugger.c:168
 msgid "Resize left and right panes"
-msgstr ""
+msgstr "Փոխել ձախ և աջ վահանակների չափսը"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:116
+#: xxwidgets/src/xxwidgets_debugger.c:169
 msgid "Resize upper and lower panes"
-msgstr ""
+msgstr "Փոխել վերին և ստորին վահանակների չափսը"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+#: xxwidgets/src/xxwidgets_debugger_tables.c:31
 msgid "Bytes"
 msgstr "Բայթեր"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+#: xxwidgets/src/xxwidgets_debugger_tables.c:31
 msgid "Instruction"
-msgstr ""
+msgstr "Հրաման"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:45
-msgid "Register"
-msgstr "Ռեգիստր"
-
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:38
+#: xxwidgets/src/xxwidgets_die_main_panel.c:38
 msgid "Demangle"
 msgstr "Վերականգնել անունները (Demangle)"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:39
+#: xxwidgets/src/xxwidgets_die_main_panel.c:39
 msgid "Update database"
-msgstr ""
+msgstr "Թարմացնել տվյալների բազան"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:40
+#: xxwidgets/src/xxwidgets_die_main_panel.c:40
 msgid "Shortcuts"
 msgstr "Դյուրանցումներ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:45
+#: xxwidgets/src/xxwidgets_die_main_panel.c:45
 msgid "File info"
 msgstr "Ֆայլի տեղեկություն"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:46
+#: xxwidgets/src/xxwidgets_die_main_panel.c:46
 msgid "Memory map"
 msgstr "Հիշողության քարտեզ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:47
+#: xxwidgets/src/xxwidgets_die_main_panel.c:47
 msgid "Disasm"
 msgstr "Դիսասեմբլեր"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:49
+#: xxwidgets/src/xxwidgets_die_main_panel.c:49
 msgid "Strings"
 msgstr "Տողեր"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:50
+#: xxwidgets/src/xxwidgets_die_main_panel.c:50
 msgid "Signatures"
 msgstr "Ստորագրություններ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:51
+#: xxwidgets/src/xxwidgets_die_main_panel.c:51
 msgid "VirusTotal"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:52
+#: xxwidgets/src/xxwidgets_die_main_panel.c:52
 msgid "MIME"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:53
+#: xxwidgets/src/xxwidgets_die_main_panel.c:53
 msgid "Visualization"
 msgstr "Վիզուալիզացիա"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:54
+#: xxwidgets/src/xxwidgets_die_main_panel.c:54
 msgid "Search"
 msgstr "Որոնում"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:55
+#: xxwidgets/src/xxwidgets_die_main_panel.c:55
 msgid "Hash"
 msgstr "Հեշ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:57
+#: xxwidgets/src/xxwidgets_die_main_panel.c:57
 msgid "Extractor"
 msgstr "Ապափաթեթավորիչ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:58
+#: xxwidgets/src/xxwidgets_die_main_panel.c:58
 msgid "YARA"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:89
+#: xxwidgets/src/xxwidgets_die_main_panel.c:89
 msgid "Endianness"
 msgstr "Բայթերի հերթականություն"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:90
+#: xxwidgets/src/xxwidgets_die_main_panel.c:90
 msgid "Mode"
 msgstr "Ռեժիմ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:91
+#: xxwidgets/src/xxwidgets_die_main_panel.c:91
 msgid "Architecture"
 msgstr "Ճարտարապետություն"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:95
+#: xxwidgets/src/xxwidgets_die_main_panel.c:95
 msgid "Directory"
 msgstr "Պանակ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:345
+#: xxwidgets/src/xxwidgets_die_main_panel.c:345
 msgid "Not available in this version"
-msgstr ""
+msgstr "Հասանելի չէ այս տարբերակում"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+#: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Automatic"
 msgstr "Ավտոմատ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+#: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Detect It Easy (DiE)"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_disasm.c:108
-msgid "bytes"
-msgstr "Բայթեր"
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:110
-msgid "Linear disassembly"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:110
-msgid "End of file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:246
-msgid "Choose an instruction mode for this file."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:361
-msgid "Clipboard unavailable"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:366
-msgid "Choose a supported instruction mode."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:367
-msgid "Cannot read/decode that offset; previous page retained."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:195
-msgid "Go"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:196
-msgid "Back"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:197
-msgid "Next"
-msgstr "Հաջորդը"
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:198
-msgid "Refresh"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:201
-msgid "Copy row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:203
-msgid "Select a mode"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:48
-msgid "Arrows"
-msgstr "Սլաքներ"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:49
-msgid "Arrows Selected"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:50
-msgid "registers"
-msgstr "Ռեգիստրներ"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:51
-msgid "Numbers"
-msgstr "Թվեր"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:52
-msgid "instruction"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:53
-msgid "Refs"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:54
-msgid "Currentip"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:55
-msgid "x86 registers General"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:56
-msgid "x86 registers Stack"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:57
-msgid "x86 registers Segment"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:58
-msgid "x86 registers Debug"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:59
-msgid "x86 registers Ip"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:60
-msgid "x86 registers Flags"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:61
-msgid "x86 registers Fpu"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:62
-msgid "x86 registers Xmm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:63
-msgid "x86 registers Ymm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:64
-msgid "x86 registers Zmm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:65
-msgid "x86 instruction Call"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:66
-msgid "x86 instruction Ret"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:67
-msgid "x86 instruction Nop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:68
-msgid "x86 instruction Push"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:69
-msgid "x86 instruction Pop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:70
-msgid "x86 instruction Cond Jmp"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:71
-msgid "x86 instruction Jmp"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:72
-msgid "x86 instruction Int3"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:73
-msgid "x86 instruction Syscall"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:74
-msgid "ARM registers General"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:75
-msgid "ARM registers Stack"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:76
-msgid "ARM instruction Branch"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:77
-msgid "ARM instruction Branchlink"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:78
-msgid "ARM instruction Ret"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:79
-msgid "ARM instruction Push"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:80
-msgid "ARM instruction Pop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:81
-msgid "ARM instruction Nop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:268
+#: xxwidgets/src/xxwidgets_disk_write.c:268
 msgid "Destination:"
-msgstr ""
+msgstr "Նպատակակետ՝"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:270
+#: xxwidgets/src/xxwidgets_disk_write.c:270
 msgid "Current file:"
-msgstr ""
+msgstr "Ընթացիկ ֆայլ՝"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:272
+#: xxwidgets/src/xxwidgets_disk_write.c:272
 msgid "Files"
 msgstr "Ֆայլեր"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:279
+#: xxwidgets/src/xxwidgets_disk_write.c:279
 msgid "Writing to disk..."
-msgstr ""
+msgstr "Գրում սկավառակի վրա..."
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:293
+#: xxwidgets/src/xxwidgets_disk_write.c:293
 msgid "undetermined"
-msgstr ""
+msgstr "անորոշ"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:300
+#: xxwidgets/src/xxwidgets_disk_write.c:300
 msgid "Files:"
 msgstr "Ֆայլեր:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:308
+#: xxwidgets/src/xxwidgets_disk_write.c:308
 msgid "Bytes:"
 msgstr "Բայթեր:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:315
+#: xxwidgets/src/xxwidgets_disk_write.c:315
 msgid "Elapsed:"
 msgstr "Անցած ժամանակը:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:321
+#: xxwidgets/src/xxwidgets_disk_write.c:321
 msgid "Speed:"
-msgstr ""
+msgstr "Արագություն՝"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:327
+#: xxwidgets/src/xxwidgets_disk_write.c:327
 msgid "Remaining:"
 msgstr "Մնացել է՝"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:330
+#: xxwidgets/src/xxwidgets_disk_write.c:330
 msgid "Stopping safely..."
-msgstr ""
+msgstr "Անվտանգ կանգնեցում..."
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:347
+#: xxwidgets/src/xxwidgets_disk_write.c:347
 msgid "Stopping..."
-msgstr ""
+msgstr "Կանգնեցում..."
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:402
-msgid "Regions"
-msgstr "Տիրույթներ"
+#: xxwidgets/src/xxwidgets_exports.c:70
+msgid "No export selected"
+msgstr "Արտահանում ընտրված չէ"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:402
-msgid "Whole file"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:119
+msgid "bytes"
+msgstr "Բայթեր"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:373
-msgid "Map"
-msgstr "Քարտեզ"
+#: xxwidgets/src/xxwidgets_exports.c:120
+msgid "export"
+msgid_plural "exports"
+msgstr[0] "արտահանում"
+msgstr[1] "արտահանում"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:378
-msgid "Block"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:126
+msgid "Select an export"
+msgstr "Ընտրեք արտահանում"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:379
-msgid "Reload"
-msgstr "Վերաբեռնել"
+#: xxwidgets/src/xxwidgets_exports.c:126
+msgid "No exports match"
+msgstr "Համապատասխան արտահանումներ չկան"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:382
-msgid "not packed (0%)"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:383
-msgid "Save"
-msgstr "Պահպանել"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:384
-msgid "Save diagram"
-msgstr "Պահպանել դիագրամը"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:387
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Filter"
 msgstr "Զտիչ"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:391
-msgid "Grid"
-msgstr "Ցանց"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:393
-msgid "Entropy diagram"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_entropy_dialog.c:19
-msgid "Cannot copy"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:70
-msgid "No export selected"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:126
-msgid "Select an export"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:126
-msgid "No exports match"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:382
-msgid "Cannot apply filter (maximum 256 bytes)"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:393
-msgid "Cannot copy that many exports"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Reset"
-msgstr ""
+msgstr "Վերակայել"
 
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Exports"
-msgstr ""
+msgstr "Արտահանումներ"
 
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
+msgid "Copy row"
+msgstr "Պատճենել շարքը"
+
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Copy visible"
-msgstr ""
+msgstr "Պատճենել տեսանելիները"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:141
-msgid "Saving extractor results"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:382
+msgid "Cannot apply filter (maximum 256 bytes)"
+msgstr "Հնարավոր չէ կիրառել զտիչը (առավելագույնը 256 բայթ)"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:141
-msgid "Dumping objects"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:393
+msgid "Cannot copy that many exports"
+msgstr "Հնարավոր չէ պատճենել այդքան արտահանումներ"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:159
-msgid "Scanning extractable objects"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:399
+msgid "Clipboard unavailable"
+msgstr "Սեղմատախտակն անհասանելի է"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:161
-msgid "Extracting objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:278
-msgid "Page"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:306
-msgid "Heuristic"
-msgstr "Էվրիստիկ"
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:330
-msgid "Binary"
-msgstr "Երկուական"
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:573
-msgid "Extractor types"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:634
-msgid "Dump all extractor objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:677
-msgid "Scan complete"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:680
-msgid "Scan cancelled; previous results retained"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:681
-msgid "Cannot scan extractable objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:696
-msgid "Cannot read selected object's source bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:712
-msgid "Select an object to dump"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:720
-msgid "Save extractor results"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:720
-msgid "Save object dump"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:730
-msgid "Cannot write extractor output"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:732
-msgid "Output cancelled; completed files may remain"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:733
-msgid "Results saved"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:734
-msgid "Objects dumped"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:752
-msgid "Cannot choose extractor types"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:753
-msgid "Type selection changed; press Scan"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:770
-msgid "Invalid page number"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:774
-msgid "Cannot read extractor results"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+#: xxwidgets/src/xxwidgets_extractor.c:43
 msgid "Region"
 msgstr "Տիրույթ"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+#: xxwidgets/src/xxwidgets_extractor.c:43
 msgid "Method"
 msgstr "Մեթոդ"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:463
+#: xxwidgets/src/xxwidgets_extractor.c:44
+msgid "Heuristic"
+msgstr "Էվրիստիկ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Saving extractor results"
+msgstr "Ապափաթեթավորիչի արդյունքների պահպանում"
+
+#: xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Dumping objects"
+msgstr "Օբյեկտների դամփ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:159
+msgid "Scanning extractable objects"
+msgstr "Հանվող օբյեկտների սկանավորում"
+
+#: xxwidgets/src/xxwidgets_extractor.c:161
+msgid "Extracting objects"
+msgstr "Օբյեկտների հանում"
+
+#: xxwidgets/src/xxwidgets_extractor.c:278
+msgid "object"
+msgid_plural "objects"
+msgstr[0] "օբյեկտ"
+msgstr[1] "օբյեկտ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:278
+msgid "Page"
+msgstr "Էջ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:330
+msgid "Binary"
+msgstr "Երկուական"
+
+#: xxwidgets/src/xxwidgets_extractor.c:331
+msgid "Regions"
+msgstr "Տիրույթներ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:463
 msgid "Dump all"
 msgstr "Դամփ անել բոլորը"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:467
+#: xxwidgets/src/xxwidgets_extractor.c:464
+msgid "Save"
+msgstr "Պահպանել"
+
+#: xxwidgets/src/xxwidgets_extractor.c:467
 msgid "All"
 msgstr "Բոլորը"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:468
+#: xxwidgets/src/xxwidgets_extractor.c:468
 msgid "Options..."
 msgstr "Ընտրանքներ..."
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:469
+#: xxwidgets/src/xxwidgets_extractor.c:469
 msgid "Deep scan"
 msgstr "Խորը սկանավորում"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:474
+#: xxwidgets/src/xxwidgets_extractor.c:474
 msgid "Previous"
-msgstr ""
+msgstr "Նախորդը"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:478
+#: xxwidgets/src/xxwidgets_extractor.c:476
+msgid "Go"
+msgstr "Անցնել"
+
+#: xxwidgets/src/xxwidgets_extractor.c:477
+msgid "Next"
+msgstr "Հաջորդը"
+
+#: xxwidgets/src/xxwidgets_extractor.c:478
 msgid "Dump selected"
+msgstr "Դամփ անել ընտրվածը"
+
+#: xxwidgets/src/xxwidgets_extractor.c:573
+msgid "Extractor types"
+msgstr "Ապափաթեթավորիչի տեսակներ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:634
+msgid "Dump all extractor objects"
+msgstr "Դամփ անել ապափաթեթավորիչի բոլոր օբյեկտները"
+
+#: xxwidgets/src/xxwidgets_extractor.c:677
+msgid "Scan complete"
+msgstr "Սկանավորումն ավարտվեց"
+
+#: xxwidgets/src/xxwidgets_extractor.c:680
+msgid "Scan cancelled; previous results retained"
+msgstr "Սկանավորումը չեղարկվեց. նախորդ արդյունքները պահպանված են"
+
+#: xxwidgets/src/xxwidgets_extractor.c:681
+msgid "Cannot scan extractable objects"
+msgstr "Հնարավոր չէ սկանավորել հանվող օբյեկտները"
+
+#: xxwidgets/src/xxwidgets_extractor.c:696
+msgid "Cannot read selected object's source bytes"
+msgstr "Հնարավոր չէ կարդալ ընտրված օբյեկտի ելակետային բայթերը"
+
+#: xxwidgets/src/xxwidgets_extractor.c:712
+msgid "Select an object to dump"
+msgstr "Ընտրեք օբյեկտ՝ դամփ անելու համար"
+
+#: xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save extractor results"
+msgstr "Պահպանել ապափաթեթավորիչի արդյունքները"
+
+#: xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save object dump"
+msgstr "Պահպանել օբյեկտի դամփը"
+
+#: xxwidgets/src/xxwidgets_extractor.c:730
+msgid "Cannot write extractor output"
+msgstr "Հնարավոր չէ գրել ապափաթեթավորիչի արդյունքը"
+
+#: xxwidgets/src/xxwidgets_extractor.c:732
+msgid "Output cancelled; completed files may remain"
+msgstr "Արտածումը չեղարկվեց. ավարտված ֆայլերը կարող են մնալ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:733
+msgid "Results saved"
+msgstr "Արդյունքները պահպանվեցին"
+
+#: xxwidgets/src/xxwidgets_extractor.c:734
+msgid "Objects dumped"
+msgstr "Օբյեկտները դամփ արվեցին"
+
+#: xxwidgets/src/xxwidgets_extractor.c:752
+msgid "Cannot choose extractor types"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:46
+#: xxwidgets/src/xxwidgets_extractor.c:753
+msgid "Type selection changed; press Scan"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_extractor.c:770
+msgid "Invalid page number"
+msgstr "Անվավեր էջի համար"
+
+#: xxwidgets/src/xxwidgets_extractor.c:774
+msgid "Cannot read extractor results"
+msgstr "Հնարավոր չէ կարդալ ապափաթեթավորիչի արդյունքները"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:543
+msgid "Folder:"
+msgstr "Պանակ:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:543
+msgid "(drives)"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:545
+msgid "Cannot read this folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:546
+msgid "Too many entries: the first 20000 are shown"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:602
+msgid "Pick a folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:602
+msgid "Type or pick a name"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:619
+msgid "No such folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:651
+msgid "Not a folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:657
+msgid "No such file"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:668
+msgid "already exists. Replace it?"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:669
+msgid "Confirm Save As"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:669
+msgid "Replace"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Save As"
+msgstr "Պահպանել որպես"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Choose Folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Open"
+msgstr "Բացել"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:823
+msgid "Name:"
+msgstr "Անուն:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:825
+msgid "Filter:"
+msgstr "Զտիչ:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:828
+msgid "Choose"
+msgstr "Ընտրել"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:830
+msgid "Up"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_header.c:46
 msgid "File size"
 msgstr "Ֆայլի չափս"
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:47
+#: xxwidgets/src/xxwidgets_file_header.c:47
 msgid "Base address"
 msgstr "Բազային հասցե"
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:48
+#: xxwidgets/src/xxwidgets_file_header.c:48
 msgid "Entry point"
 msgstr "Մուտքի կետ"
 
-#: dep/xxwidgets/src/xxwidgets_file_information.c:114
+#: xxwidgets/src/xxwidgets_file_information.c:113
+msgid "structure"
+msgid_plural "structures"
+msgstr[0] "կառուցվածք"
+msgstr[1] "կառուցվածք"
+
+#: xxwidgets/src/xxwidgets_file_information.c:114
 msgid "Select a structure to inspect its fields"
-msgstr ""
+msgstr "Ընտրեք կառուցվածք՝ նրա դաշտերը դիտելու համար"
 
-#: dep/xxwidgets/src/xxwidgets_file_information.c:245
+#: xxwidgets/src/xxwidgets_file_information.c:245
 msgid "Cannot copy that much data"
-msgstr ""
+msgstr "Հնարավոր չէ պատճենել այդքան տվյալներ"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:39
+#: xxwidgets/src/xxwidgets_file_name_bar.c:39
 msgid "File name"
 msgstr "Ֆայլի անուն"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:40
+#: xxwidgets/src/xxwidgets_file_name_bar.c:40
 msgid "Recent files"
 msgstr "Վերջին ֆայլերը"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:41
+#: xxwidgets/src/xxwidgets_file_name_bar.c:41
 msgid "Open file"
 msgstr "Բացել ֆայլը"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:42
+#: xxwidgets/src/xxwidgets_file_name_bar.c:42
 msgid "Choose folder"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:158
+#: xxwidgets/src/xxwidgets_font_options.c:177
 msgid "That font cannot be used. Pick 4..96 pt or edit above."
-msgstr ""
+msgstr "Այդ տառատեսակը հնարավոր չէ օգտագործել։ Ընտրեք 4..96 pt կամ խմբագրեք վերևում։"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:159
+#: xxwidgets/src/xxwidgets_font_options.c:178
 msgid "No font chooser now. Edit the family and size above."
+msgstr "Տառատեսակի ընտրիչ այժմ չկա։ Խմբագրեք ընտանիքը և չափսը վերևում։"
+
+#: xxwidgets/src/xxwidgets_font_options.c:219
+#, c-format
+msgid "%u pt"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:238
+#: xxwidgets/src/xxwidgets_font_options.c:220
+msgid "default size"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:221
+msgid "default font"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:222
+msgid ", bold"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:222
+msgid ", italic"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:258
 msgid "Enter a font family and size 4..96; 0 uses the default size."
-msgstr ""
+msgstr "Մուտքագրեք տառատեսակի ընտանիք և չափս 4..96. 0-ն օգտագործում է լռելյայն չափսը։"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:374
-msgid "Edit family, size, and style, then select Preview."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Controls"
 msgstr "Կառավարման տարրեր"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Table views"
 msgstr "Աղյուսակային դիտումներ"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Tree views"
 msgstr "Ծառաձև դիտումներ"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Text edits"
-msgstr ""
+msgstr "Տեքստային դաշտեր"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:339
+#: xxwidgets/src/xxwidgets_font_options.c:359
 msgid "Bold"
-msgstr ""
+msgstr "Թավ"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:340
+#: xxwidgets/src/xxwidgets_font_options.c:360
 msgid "Italic"
-msgstr ""
+msgstr "Շեղ"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:341
-msgid "Choose"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_font_options.c:342
+#: xxwidgets/src/xxwidgets_font_options.c:362
 msgid "Default"
 msgstr "Լռելյայն"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:348
+#: xxwidgets/src/xxwidgets_font_options.c:368
 msgid "Preview"
-msgstr ""
+msgstr "Նախադիտում"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:31
+#: xxwidgets/src/xxwidgets_font_options.c:394
+msgid "Edit family, size, and style, then select Preview."
+msgstr "Խմբագրեք ընտանիքը, չափսը և ոճը, ապա ընտրեք «Նախադիտում»։"
+
+#: xxwidgets/src/xxwidgets_format_panel.c:31
 msgid "Resources"
 msgstr "Ռեսուրսներ"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:41
+#: xxwidgets/src/xxwidgets_format_panel.c:41
 msgid "MANIFEST.MF"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:42
+#: xxwidgets/src/xxwidgets_format_panel.c:42
 msgid "AndroidManifest.xml"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:45
+#: xxwidgets/src/xxwidgets_format_panel.c:45
 msgid "Import"
 msgstr "Ներմուծում"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:46
+#: xxwidgets/src/xxwidgets_format_panel.c:46
 msgid "Export"
 msgstr "Արտահանում"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:47
+#: xxwidgets/src/xxwidgets_format_panel.c:47
 msgid "Symbols"
 msgstr "Սիմվոլներ"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "MSDOS"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "NE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "LE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "DEX"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "PE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "ELF"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "Mach-O"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:188
+#: xxwidgets/src/xxwidgets_forms.c:194
 msgid "TUI uses the terminal font; this preference is saved for GUI."
-msgstr ""
+msgstr "TUI-ն օգտագործում է տերմինալի տառատեսակը. այս նախապատվությունը պահպանվում է GUI-ի համար։"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:215
+#: xxwidgets/src/xxwidgets_forms.c:221
 msgid "Monospace font, automatic size."
-msgstr ""
+msgstr "Հավասարալայն տառատեսակ, ավտոմատ չափս։"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:220
+#: xxwidgets/src/xxwidgets_forms.c:226
 msgid "Font family: up to 127 UTF-8 bytes. Size: 4..96, or 0 for automatic."
-msgstr ""
+msgstr "Տառատեսակի ընտանիք՝ մինչև 127 UTF-8 բայթ։ Չափս՝ 4..96 կամ 0՝ ավտոմատի համար։"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:228
+#: xxwidgets/src/xxwidgets_forms.c:234
 msgid "Edit the font family and point size above; 0 selects automatic size."
-msgstr ""
+msgstr "Խմբագրեք տառատեսակի ընտանիքը և չափսը վերևում. 0-ն ընտրում է ավտոմատ չափս։"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:330
+#: xxwidgets/src/xxwidgets_forms.c:337
 msgid "One of the values is too long. Shorten it and choose OK."
-msgstr ""
+msgstr "Արժեքներից մեկը չափազանց երկար է։ Կրճատեք այն և ընտրեք «Լավ»։"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:383
+#: xxwidgets/src/xxwidgets_forms.c:391
 msgid "No items."
-msgstr ""
+msgstr "Տարրեր չկան։"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:399
+#: xxwidgets/src/xxwidgets_forms.c:407
 msgid "Select an item, then choose OK."
-msgstr ""
+msgstr "Ընտրեք տարր, ապա ընտրեք «Լավ»։"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:432
+#: xxwidgets/src/xxwidgets_forms.c:440
 msgid "Select bytes"
-msgstr ""
+msgstr "Ընտրել բայթեր"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:493
+#: xxwidgets/src/xxwidgets_forms.c:501
 msgid "Select block"
-msgstr ""
+msgstr "Ընտրել բլոկ"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:548
+#: xxwidgets/src/xxwidgets_forms.c:563
 msgid "Run"
 msgstr "Գործարկել"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:652
+#: xxwidgets/src/xxwidgets_forms.c:700
 msgid "Arrow keys move; Enter selects; Tab changes focus"
+msgstr "Սլաքները տեղաշարժում են, Enter-ը ընտրում է, Tab-ը փոխում է ֆոկուսը"
+
+#: xxwidgets/src/xxwidgets_forms.c:761
+msgid "Actions"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_hash.c:162
-msgid "Select a hash"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hash.c:162
-msgid "No hashes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hash.c:55
+#: xxwidgets/src/xxwidgets_hash.c:55
 msgid "Hashes"
-msgstr ""
+msgstr "Հեշեր"
 
-#: dep/xxwidgets/src/xxwidgets_hash.c:55
+#: xxwidgets/src/xxwidgets_hash.c:55
 msgid "Copy selected"
-msgstr ""
+msgstr "Պատճենել ընտրվածը"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:385
-msgid "Dump to file"
-msgstr "Պահպանել դամփը ֆայլում"
+#: xxwidgets/src/xxwidgets_hash.c:55
+msgid "Select a hash"
+msgstr "Ընտրեք հեշ"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:386
-msgid "Beginning"
-msgstr ""
+#: xxwidgets/src/xxwidgets_hash.c:126
+msgid "hash"
+msgid_plural "hashes"
+msgstr[0] "հեշ"
+msgstr[1] "հեշ"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:387
-msgid "End"
-msgstr "Վերջ"
+#: xxwidgets/src/xxwidgets_hash.c:127
+msgid "Whole file"
+msgstr "Ամբողջ ֆայլը"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:388
-msgid "Selection start"
-msgstr ""
+#: xxwidgets/src/xxwidgets_hash.c:162
+msgid "No hashes"
+msgstr "Հեշեր չկան"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:389
-msgid "Selection end"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:391
-msgid "Row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:392
-msgid "Clear"
-msgstr "Մաքրել"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:394
-msgid "Text"
-msgstr "Տեքստ"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:395
-msgid "C array"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:397
-msgid "Insert bytes..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:398
-msgid "Delete selected bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:399
-msgid "Undo"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:400
-msgid "Redo"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:401
-msgid "Overwrite bytes..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:402
-msgid "Paste bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:403
-msgid "Cut bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:404
-msgid "Insert pasted bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Go to"
-msgstr "Անցնել"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Select"
-msgstr "Ընտրել"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Copy"
-msgstr "Պատճենել"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Edit"
-msgstr "Խմբագրել"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
-msgid "Base"
-msgstr "Բազա"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
-msgid "Location"
-msgstr "Տեղադրություն"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:436
-msgid "Width"
-msgstr "Լայնություն"
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "8 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "16 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "24 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "32 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "48 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "64 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Bytes per row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Editable"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Bold non-zero"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Hex font"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Point size"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "0 = automatic; 4..96 pt"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Show colons in addresses"
-msgstr "Ցուցադրել վերջակետերը հասցեներում"
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2450
-msgid "Dump selected bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2453
-msgid "Output file:"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2457
-msgid "Replace existing file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:201
-msgid "Read only"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:205
-msgid "Selection"
-msgstr "Ընտրություն"
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:206
-msgid "Window"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:208
-msgid "Empty file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:393
-msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:427
-msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:435
-msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:122
-msgid "Encoding"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:126
-msgid "Copy hex"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:127
-msgid "Copy text"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:128
-msgid "Save selection"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:129
-msgid "Hex bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:130
-msgid "Choose a file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_imports.c:70
+#: xxwidgets/src/xxwidgets_imports.c:70
 msgid "No import selected"
-msgstr ""
+msgstr "Ներմուծում ընտրված չէ"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:122
+#: xxwidgets/src/xxwidgets_imports.c:116
+msgid "import"
+msgid_plural "imports"
+msgstr[0] "ներմուծում"
+msgstr[1] "ներմուծում"
+
+#: xxwidgets/src/xxwidgets_imports.c:122
 msgid "Select an import"
-msgstr ""
+msgstr "Ընտրեք ներմուծում"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:122
+#: xxwidgets/src/xxwidgets_imports.c:122
 msgid "No imports match"
-msgstr ""
+msgstr "Համապատասխան ներմուծումներ չկան"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:389
-msgid "Cannot copy that many imports"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_imports.c:167
+#: xxwidgets/src/xxwidgets_imports.c:167
 msgid "Imports"
-msgstr ""
+msgstr "Ներմուծումներ"
 
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:808
-msgid "Cannot read file data; reload or choose another region."
-msgstr ""
+#: xxwidgets/src/xxwidgets_imports.c:389
+msgid "Cannot copy that many imports"
+msgstr "Հնարավոր չէ պատճենել այդքան ներմուծումներ"
 
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
-msgid "Save Memory Map"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
-msgid "Dump region"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:874
-msgid "Searching file data..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:409
-msgid "Show all"
-msgstr "Ցուցադրել բոլորը"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:413
-msgid "Readonly"
-msgstr "Միայն ընթերցման համար"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:421
-msgid "Virtual address"
-msgstr "Վիրտուալ հասցե"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:425
-msgid "Relative virtual address"
-msgstr "Հարաբերական վիրտուալ հասցե"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:431
-msgid "No file data at this location"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:435
-msgid "Memory Map"
-msgstr "Հիշողության քարտեզ"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map_export.c:472
-msgid "Dump all memory map regions"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Buffer size"
 msgstr "Բուֆերի չափս"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "File buffer size"
 msgstr "Ֆայլի բուֆերի չափս"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Use SSE2"
-msgstr ""
+msgstr "Օգտագործել SSE2"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Use AVX2"
-msgstr ""
+msgstr "Օգտագործել AVX2"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use SSE4.2"
-msgstr ""
+msgstr "Օգտագործել SSE4.2"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use AES"
-msgstr ""
+msgstr "Օգտագործել AES"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use SHA"
-msgstr ""
+msgstr "Օգտագործել SHA"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use VPCLMULQDQ"
-msgstr ""
+msgstr "Օգտագործել VPCLMULQDQ"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm NEON"
-msgstr ""
+msgstr "Օգտագործել Arm NEON"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm CRC32"
-msgstr ""
+msgstr "Օգտագործել Arm CRC32"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm AES/SHA"
-msgstr ""
+msgstr "Օգտագործել Arm AES/SHA"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm Dot Product"
-msgstr ""
+msgstr "Օգտագործել Arm Dot Product"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+#: xxwidgets/src/xxwidgets_optimization_options.c:339
 msgid "Use Arm PMULL"
-msgstr ""
+msgstr "Օգտագործել Arm PMULL"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+#: xxwidgets/src/xxwidgets_optimization_options.c:339
 msgid "CPU acceleration"
-msgstr ""
+msgstr "CPU արագացում"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:188
+#: xxwidgets/src/xxwidgets_options_pages.c:189
 msgid "This action is not available here."
-msgstr ""
+msgstr "Այս գործողությունն այստեղ հասանելի չէ։"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:189
+#: xxwidgets/src/xxwidgets_options_pages.c:190
 msgid "This action was refused; check the values here."
-msgstr ""
+msgstr "Այս գործողությունը մերժվեց. ստուգեք այստեղի արժեքները։"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:190
+#: xxwidgets/src/xxwidgets_options_pages.c:191
 msgid "Close the other window first, then try again."
-msgstr ""
+msgstr "Նախ փակեք մյուս պատուհանը, ապա նորից փորձեք։"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:191
+#: xxwidgets/src/xxwidgets_options_pages.c:192
 msgid "This action failed; nothing was changed."
-msgstr ""
+msgstr "Այս գործողությունը ձախողվեց. ոչինչ չի փոխվել։"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:224
+#: xxwidgets/src/xxwidgets_options_pages.c:225
 msgid "Cannot apply these settings."
-msgstr ""
+msgstr "Հնարավոր չէ կիրառել այս կարգավորումները։"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:523
+#: xxwidgets/src/xxwidgets_options_pages.c:524
 msgid "Cannot read the optimization settings."
-msgstr ""
+msgstr "Հնարավոր չէ կարդալ օպտիմալացման կարգավորումները։"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:562
+#: xxwidgets/src/xxwidgets_options_pages.c:563
 msgid "Applies to Hex views opened after OK."
-msgstr ""
+msgstr "Կիրառվում է «Լավ»-ից հետո բացված Hex դիտումների վրա։"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:577
+#: xxwidgets/src/xxwidgets_options_pages.c:578
 msgid "Choose font"
-msgstr ""
+msgstr "Ընտրել տառատեսակը"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:831
+#: xxwidgets/src/xxwidgets_options_pages.c:832
 msgid "Cannot change the context menu. Check permissions and the application path."
-msgstr ""
+msgstr "Հնարավոր չէ փոխել համատեքստային ընտրացանկը։ Ստուգեք թույլտվությունները և հավելվածի ուղին։"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:879
+#: xxwidgets/src/xxwidgets_options_pages.c:880
 msgid "Scan after open"
 msgstr "Սկանավորել բացելուց հետո"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:1125
+#: xxwidgets/src/xxwidgets_options_pages.c:1126
 #, c-format
 msgid "%s: the text is too long."
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_process.c:336
+#: xxwidgets/src/xxwidgets_process.c:336
 msgid "Working..."
-msgstr ""
+msgstr "Աշխատում է..."
 
-#: dep/xxwidgets/src/xxwidgets_recent_files.c:184
+#: xxwidgets/src/xxwidgets_recent_files.c:207
 msgid "Clear recent files"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:76
+#: xxwidgets/src/xxwidgets_resources.c:76
 msgid "No resource selected"
-msgstr ""
+msgstr "Ռեսուրս ընտրված չէ"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:124
+#: xxwidgets/src/xxwidgets_resources.c:119
+msgid "resource"
+msgid_plural "resources"
+msgstr[0] "ռեսուրս"
+msgstr[1] "ռեսուրս"
+
+#: xxwidgets/src/xxwidgets_resources.c:124
 msgid "Select a resource"
-msgstr ""
+msgstr "Ընտրեք ռեսուրս"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:124
+#: xxwidgets/src/xxwidgets_resources.c:124
 msgid "No resources match"
-msgstr ""
+msgstr "Համապատասխան ռեսուրսներ չկան"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:417
+#: xxwidgets/src/xxwidgets_resources.c:417
 msgid "Cannot copy that many resources"
-msgstr ""
+msgstr "Հնարավոր չէ պատճենել այդքան ռեսուրսներ"
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:45
+#: xxwidgets/src/xxwidgets_result_dialog.c:92
+msgid "Copy"
+msgstr "Պատճենել"
+
+#: xxwidgets/src/xxwidgets_script_panel.c:45
 msgid "Script"
 msgstr "Սկրիպտ"
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:46
+#: xxwidgets/src/xxwidgets_script_panel.c:46
 msgid "Settings"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:47
+#: xxwidgets/src/xxwidgets_script_panel.c:47
 msgid "Output directory"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:164
+#: xxwidgets/src/xxwidgets_script_panel.c:164
 msgid "Set"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:169
+#: xxwidgets/src/xxwidgets_script_panel.c:169
 msgid "Store this value (Return)"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:170
+#: xxwidgets/src/xxwidgets_script_panel.c:170
 msgid "Set every setting to its default"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_search.c:377
-msgid "Find"
-msgstr "Գտնել"
-
-#: dep/xxwidgets/src/xxwidgets_search.c:380
-msgid "Find All"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_search.c:118
+#: xxwidgets/src/xxwidgets_search.c:118
 msgid "Check the search settings."
-msgstr ""
+msgstr "Ստուգեք որոնման կարգավորումները։"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:121
+#: xxwidgets/src/xxwidgets_search.c:121
 msgid "Pattern is too long (maximum 4095 UTF-8 bytes)."
-msgstr ""
+msgstr "Նմուշը չափազանց երկար է (առավելագույնը 4095 UTF-8 բայթ)։"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:124
+#: xxwidgets/src/xxwidgets_search.c:124
 msgid "Encoding name is too long (maximum 63 UTF-8 bytes)."
-msgstr ""
+msgstr "Կոդավորման անունը չափազանց երկար է (առավելագույնը 63 UTF-8 բայթ)։"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:137
+#: xxwidgets/src/xxwidgets_search.c:137
 msgid "Enter offsets, length, and alignment in decimal or 0x hexadecimal."
-msgstr ""
+msgstr "Մուտքագրեք շեղումները, երկարությունը և հավասարեցումը տասնորդական կամ 0x տասնվեցական ձևով։"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:142
+#: xxwidgets/src/xxwidgets_search.c:142
 msgid "Alignment must be at least 1."
-msgstr ""
+msgstr "Հավասարեցումը պետք է լինի առնվազն 1։"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:144
+#: xxwidgets/src/xxwidgets_search.c:144
 msgid "The search range exceeds the maximum source offset."
-msgstr ""
+msgstr "Որոնման տիրույթը գերազանցում է աղբյուրի առավելագույն շեղումը։"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:145
+#: xxwidgets/src/xxwidgets_search.c:145
 msgid "Enter an encoding name, for example UTF-8."
-msgstr ""
+msgstr "Մուտքագրեք կոդավորման անուն, օրինակ՝ UTF-8։"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:225
+#: xxwidgets/src/xxwidgets_search.c:225
 msgid "Search backward"
-msgstr ""
+msgstr "Որոնել հետընթաց"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:226
+#: xxwidgets/src/xxwidgets_search.c:226
 msgid "Wrap at source boundaries"
-msgstr ""
+msgstr "Շրջանցել աղբյուրի սահմաններում"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:227
+#: xxwidgets/src/xxwidgets_search.c:227
 msgid "Selection only"
-msgstr ""
+msgstr "Միայն ընտրությունը"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:228
+#: xxwidgets/src/xxwidgets_search.c:228
 msgid "Case sensitive"
-msgstr ""
+msgstr "Տառաշարազգայուն"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:232
+#: xxwidgets/src/xxwidgets_search.c:232
 msgid "Search pattern"
-msgstr ""
+msgstr "Որոնման նմուշ"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:233
+#: xxwidgets/src/xxwidgets_search.c:233
 msgid "Search mode"
-msgstr ""
+msgstr "Որոնման ռեժիմ"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:235
+#: xxwidgets/src/xxwidgets_search.c:234
+msgid "Encoding"
+msgstr "Կոդավորում"
+
+#: xxwidgets/src/xxwidgets_search.c:235
 msgid "Start offset"
-msgstr ""
+msgstr "Սկզբի շեղում"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:236
+#: xxwidgets/src/xxwidgets_search.c:236
 msgid "Length"
 msgstr "Երկարություն"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:237
+#: xxwidgets/src/xxwidgets_search.c:237
 msgid "Alignment"
-msgstr ""
+msgstr "Հավասարեցում"
 
-#: dep/xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
+#: xxwidgets/src/xxwidgets_search.c:382
+msgid "Find"
+msgstr "Գտնել"
+
+#: xxwidgets/src/xxwidgets_search.c:385
+msgid "Find All"
+msgstr "Գտնել բոլորը"
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
 msgid "Shortcut"
 msgstr "Դյուրանցում"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:82
+#: xxwidgets/src/xxwidgets_strings.c:82
 msgid "No string selected"
-msgstr ""
+msgstr "Տող ընտրված չէ"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:265
+#: xxwidgets/src/xxwidgets_strings.c:181
+msgid "string"
+msgid_plural "strings"
+msgstr[0] "Տող"
+msgstr[1] "Տողեր"
+
+#: xxwidgets/src/xxwidgets_strings.c:265
 msgid "0 / 0 strings"
-msgstr ""
+msgstr "0 / 0 տող"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:265
+#: xxwidgets/src/xxwidgets_strings.c:265
 msgid "View"
 msgstr "Դիտում"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:266
+#: xxwidgets/src/xxwidgets_strings.c:266
 msgid "Save CSV"
-msgstr ""
+msgstr "Պահպանել CSV"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:267
+#: xxwidgets/src/xxwidgets_strings.c:267
 msgid "String"
 msgstr "Տող"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:88
+#: xxwidgets/src/xxwidgets_strings_dialog.c:88
 msgid "Saving strings"
-msgstr ""
+msgstr "Տողերի պահպանում"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:105
+#: xxwidgets/src/xxwidgets_strings_dialog.c:105
 msgid "Searching strings"
-msgstr ""
+msgstr "Տողերի որոնում"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:316
+#: xxwidgets/src/xxwidgets_strings_dialog.c:316
 msgid "Rows"
-msgstr ""
+msgstr "Շարքեր"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:320
+#: xxwidgets/src/xxwidgets_strings_dialog.c:320
 msgid "Search applies options and filters to the complete source"
-msgstr ""
+msgstr "Որոնումը կիրառում է ընտրանքները և զտիչները ամբողջ աղբյուրի վրա"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:446
+#: xxwidgets/src/xxwidgets_strings_dialog.c:446
 msgid "Save filtered strings as CSV"
-msgstr ""
+msgstr "Պահպանել զտված տողերը որպես CSV"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:458
+#: xxwidgets/src/xxwidgets_strings_dialog.c:458
 msgid "Cannot save CSV"
-msgstr ""
+msgstr "Հնարավոր չէ պահպանել CSV-ն"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:459
+#: xxwidgets/src/xxwidgets_strings_dialog.c:459
 msgid "Save cancelled"
-msgstr ""
+msgstr "Պահպանումը չեղարկվեց"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:460
+#: xxwidgets/src/xxwidgets_strings_dialog.c:460
 msgid "CSV saved"
-msgstr ""
+msgstr "CSV-ն պահպանվեց"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:474
+#: xxwidgets/src/xxwidgets_strings_dialog.c:474
 msgid "Cannot read search options"
-msgstr ""
+msgstr "Հնարավոր չէ կարդալ որոնման ընտրանքները"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:477
+#: xxwidgets/src/xxwidgets_strings_dialog.c:477
 msgid "Minimum length must be an integer of at least 2"
-msgstr ""
+msgstr "Նվազագույն երկարությունը պետք է լինի առնվազն 2 ամբողջ թիվ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:498
+#: xxwidgets/src/xxwidgets_strings_dialog.c:498
 msgid "Select ANSI or Unicode before searching"
-msgstr ""
+msgstr "Որոնելուց առաջ ընտրեք ANSI կամ Յունիկոդ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:503
+#: xxwidgets/src/xxwidgets_strings_dialog.c:503
 msgid "Regular expression exceeds 1023 UTF-8 bytes"
-msgstr ""
+msgstr "Կանոնավոր արտահայտությունը գերազանցում է 1023 UTF-8 բայթը"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:512
+#: xxwidgets/src/xxwidgets_strings_dialog.c:512
 msgid "Select a valid format and memory map"
-msgstr ""
+msgstr "Ընտրեք վավեր ձևաչափ և հիշողության քարտեզ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:578
+#: xxwidgets/src/xxwidgets_strings_dialog.c:578
 msgid "Search complete"
-msgstr ""
+msgstr "Որոնումն ավարտվեց"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:583
+#: xxwidgets/src/xxwidgets_strings_dialog.c:583
 msgid "Search cancelled; previous results retained"
-msgstr ""
+msgstr "Որոնումը չեղարկվեց. նախորդ արդյունքները պահպանված են"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:585
+#: xxwidgets/src/xxwidgets_strings_dialog.c:585
 msgid "Cannot search strings: invalid expression or options"
-msgstr ""
+msgstr "Հնարավոր չէ որոնել տողերը. անվավեր արտահայտություն կամ ընտրանքներ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:586
+#: xxwidgets/src/xxwidgets_strings_dialog.c:586
 msgid "Cannot search strings"
-msgstr ""
+msgstr "Հնարավոր չէ որոնել տողերը"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:606
+#: xxwidgets/src/xxwidgets_strings_dialog.c:606
 msgid "ANSI"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:607
+#: xxwidgets/src/xxwidgets_strings_dialog.c:607
 msgid "Unicode"
 msgstr "Յունիկոդ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:608
+#: xxwidgets/src/xxwidgets_strings_dialog.c:608
 msgid "Null-terminated"
 msgstr "Զրոյով ավարտվող"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:609
+#: xxwidgets/src/xxwidgets_strings_dialog.c:609
 msgid "Links"
 msgstr "Հղումներ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:610
+#: xxwidgets/src/xxwidgets_strings_dialog.c:610
 msgid "Minimum length"
-msgstr ""
+msgstr "Նվազագույն երկարություն"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:612
+#: xxwidgets/src/xxwidgets_strings_dialog.c:612
 msgid "RegExp"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:748
+#: xxwidgets/src/xxwidgets_strings_dialog.c:748
 msgid "View preview"
-msgstr ""
+msgstr "Դիտել նախադիտումը"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:749
+#: xxwidgets/src/xxwidgets_strings_dialog.c:749
 msgid "Copy preview"
-msgstr ""
+msgstr "Պատճենել նախադիտումը"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:750
+#: xxwidgets/src/xxwidgets_strings_dialog.c:750
 msgid "Row text is a preview; Save exports complete strings"
-msgstr ""
+msgstr "Շարքի տեքստը նախադիտում է. «Պահպանել»-ն արտահանում է ամբողջական տողերը"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+#: xxwidgets/src/xxwidgets_strings_dialog.c:781
 msgid "Decoded string preview"
-msgstr ""
+msgstr "Վերծանված տողի նախադիտում"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+#: xxwidgets/src/xxwidgets_strings_dialog.c:781
 msgid "Decoded string"
-msgstr ""
+msgstr "Վերծանված տող"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:70
+#: xxwidgets/src/xxwidgets_symbols.c:70
 msgid "No symbol selected"
-msgstr ""
+msgstr "Սիմվոլ ընտրված չէ"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+#: xxwidgets/src/xxwidgets_symbols.c:108
+msgid "symbol"
+msgid_plural "symbols"
+msgstr[0] "սիմվոլ"
+msgstr[1] "սիմվոլ"
+
+#: xxwidgets/src/xxwidgets_symbols.c:113
 msgid "Select a symbol"
-msgstr ""
+msgstr "Ընտրեք սիմվոլ"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+#: xxwidgets/src/xxwidgets_symbols.c:113
 msgid "No symbols match"
-msgstr ""
+msgstr "Համապատասխան սիմվոլներ չկան"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:425
+#: xxwidgets/src/xxwidgets_symbols.c:425
 msgid "Cannot copy that many symbols"
-msgstr ""
+msgstr "Հնարավոր չէ պատճենել այդքան սիմվոլներ"
 
-#: dep/xxwidgets/src/xxwidgets_treeview.c:688
+#: xxwidgets/src/xxwidgets_treeview.c:688
 msgid "more"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:187
-msgid "Toggle"
-msgstr "Փոխարկել"
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:188
-msgid "Check shown"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:189
-msgid "Uncheck shown"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "On"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "Category"
-msgstr ""
+msgstr "Կատեգորիա"
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "Presets"
 msgstr ""
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/xxwidgets_type_picker.c:187
+msgid "Toggle"
+msgstr "Փոխարկել"
+
+#: xxwidgets/src/xxwidgets_type_picker.c:188
+msgid "Check shown"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_type_picker.c:189
+msgid "Uncheck shown"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+msgid "Undo"
+msgstr "Հետարկել"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+msgid "Redo"
+msgstr "Կրկնել"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Cut"
-msgstr ""
+msgstr "Կտրել"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Paste"
-msgstr ""
+msgstr "Փակցնել"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Select All"
-msgstr ""
+msgstr "Ընտրել բոլորը"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2807
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2844
 #, c-format
 msgid "Hide %s"
-msgstr ""
+msgstr "Թաքցնել %s"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2809
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2846
 msgid "Hide Others"
-msgstr ""
+msgstr "Թաքցնել մյուսները"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2812
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2849
 msgid "Show All"
 msgstr "Ցուցադրել բոլորը"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2815
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2852
 #, c-format
 msgid "Quit %s"
-msgstr ""
+msgstr "Փակել %s"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2839
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2858
+msgid "Edit"
+msgstr "Խմբագրել"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2874
+msgid "Window"
+msgstr "Պատուհան"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2876
 msgid "Minimize"
-msgstr ""
+msgstr "Փոքրացնել"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2840
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2877
 msgid "Zoom"
 msgstr "Մասշտաբ"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3242
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3279
 msgid "DIE signature source editor"
-msgstr ""
+msgstr "DIE ստորագրությունների աղբյուրի խմբագրիչ"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3243
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3280
 msgid "JavaScript signature editor. Tab indents; Control-Tab moves focus."
-msgstr ""
+msgstr "JavaScript ստորագրությունների խմբագրիչ։ Tab-ը նահանջ է անում, Control-Tab-ը տեղափոխում է ֆոկուսը։"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3252
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3289
 msgid "Source code"
 msgstr "Ելակետային կոդ"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3356
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3393
 msgid "File overview"
-msgstr ""
+msgstr "Ֆայլի ակնարկ"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3357
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3394
 msgid "File overview: click or drag to go to a file offset"
-msgstr ""
+msgstr "Ֆայլի ակնարկ՝ սեղմեք կամ քաշեք՝ ֆայլի շեղմանն անցնելու համար"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
 msgid "Binary canvas. Arrow keys select pixels."
-msgstr ""
+msgstr "Երկուական կտավ։ Սլաքները ընտրում են պիքսելներ։"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
 msgid "Resizable panel splitter"
-msgstr ""
+msgstr "Չափափոխվող վահանակների բաժանիչ"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3373
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3410
 msgid "Entropy diagram. Click for sample details."
+msgstr "Էնտրոպիայի դիագրամ։ Սեղմեք նմուշի մանրամասների համար։"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Controls font"
+msgstr "Կառավարման տարրերի տառատեսակ"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Table views font"
+msgstr "Աղյուսակային դիտումների տառատեսակ"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Tree views font"
+msgstr "Ծառաձև դիտումների տառատեսակ"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Text edits font"
+msgstr "Տեքստային դաշտերի տառատեսակ"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Hex views font"
+msgstr "Hex դիտումների տառատեսակ"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Disasm views font"
+msgstr "Դիսասեմբլերի դիտումների տառատեսակ"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy address"
 msgstr ""
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:3677
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy address range"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy selection size"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1504
+msgid "Follow in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1505
+msgid "Follow in Disasm"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1506
+msgid "Follow in Stack"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1507
+msgid "Show stack slot in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1509
+msgid "Find register..."
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1509
+msgid "Go to address..."
+msgstr "Անցնել հասցեին..."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1511
+msgid "Go to PC"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1512
+msgid "Go to FP"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1513
+msgid "Go to SP"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1514
+msgid "Forward"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1515
+msgid "Back"
+msgstr "Հետ"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1516
+msgid "Find in Hex..."
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1517
+msgid "Next match"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1518
+msgid "Previous match"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1519
+msgid "Next changed byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1520
+msgid "Previous changed byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1521
+msgid "Copy changes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1522
+msgid "Follow operand"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1523
+msgid "Follow operand in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1524
+msgid "Follow operand in Disasm"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1525
+msgid "Copy operand address"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1526
+msgid "Edit value..."
+msgstr "Խմբագրել արժեքը..."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1527
+msgid "Increment"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1528
+msgid "Decrement"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1529
+msgid "Add bookmark"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1530
+msgid "Copy module + offset"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1531
+msgid "Run to Cursor"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1532
+msgid "Toggle breakpoint"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Hexadecimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Signed decimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Unsigned decimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex bytes"
+msgstr "Hex բայթեր"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 16-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 32-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 64-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1965
+msgid "Float32"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1965
+msgid "Float64"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Carry"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Even parity of the low byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Auxiliary carry"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Zero"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Sign"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Single-step trap"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "Interrupt enable"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "String operation direction"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "Signed overflow"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "I/O privilege level"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "Nested task"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "Resume"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Virtual 8086 mode"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Alignment check"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Virtual interrupt flag"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2050
+msgid "Virtual interrupt pending"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2050
+msgid "Identification"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2051
+msgid "Negative"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2052
+msgid "Cumulative saturation"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2052
+msgid "Greater than or equal flags"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "Asynchronous abort mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "IRQ mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "FIQ mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Thumb state"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Processor mode"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Debug exception mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2055
+msgid "Exception level"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2055
+msgid "Stack pointer selection"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2062
+msgid "T — Trace"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2063
+msgid "S — Supervisor"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2064
+msgid "IPL — Interrupt priority mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2065
+msgid "X — Extend"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2106
+msgid "Hex high to low, floats low to high"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy line"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy bytes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy instruction"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy comment"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy register"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy value"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy string"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible listing"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible instructions"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible bytes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2264
+msgid "Copy all registers"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2264
+msgid "Copy changed registers"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2265
+msgid "Copy all stack words"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2265
+msgid "Copy changed stack words"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2396
+msgid "Copy value details"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:4758
 msgid "Up one folder (Backspace)"
-msgstr ""
+msgstr "Մեկ թղթապանակ վերև (Backspace)"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4449
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5584
 msgid "Save File"
 msgstr "Պահպանել ֆայլը"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4450
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5585
 msgid "Select Folder"
-msgstr ""
+msgstr "Ընտրել թղթապանակ"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4451
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5586
 msgid "Open File"
 msgstr "Բացել ֆայլը"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4456
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5591
 msgid "_Cancel"
-msgstr ""
+msgstr "_Չեղարկել"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4457
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5592
 msgid "_Save"
-msgstr ""
+msgstr "_Պահպանել"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4458
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5593
 msgid "_Select"
-msgstr ""
+msgstr "_Ընտրել"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4459
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5594
 msgid "_Open"
-msgstr ""
+msgstr "_Բացել"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Controls font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Table views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Tree views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Text edits font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Hex views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Disasm views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_win32.c:5967
+#: xxwidgets/src/backends/xxwidgets_win32.c:6029
 msgid "The value copied to clipboard"
 msgstr "Արժեքը պատճենվեց սեղմատախտակին"
 
-#: dep/xxwidgets/src/backends/xxwidgets_win32.c:6343
+#: xxwidgets/src/backends/xxwidgets_win32.c:6405
 msgid "Check updates"
 msgstr "Ստուգել թարմացումները"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
-msgid "Start/Continue"
+#: xxwidgets/src/debugger/xxwidgets_debugger_project_dialog.c:317
+msgid "Program"
 msgstr ""
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
+msgid "Start/Continue"
+msgstr "Սկսել/Շարունակել"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
 msgid "Pause"
 msgstr "Դադար"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
 msgid "Stop"
 msgstr "Կանգնեցնել"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
 msgid "Into"
-msgstr ""
+msgstr "Ներս"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
 msgid "Over"
-msgstr ""
+msgstr "Վրայով"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
 msgid "Out"
-msgstr ""
+msgstr "Դուրս"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
 msgid "Toggle BP"
-msgstr ""
+msgstr "Փոխանջատել BP"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
 msgid "Clear BPs"
-msgstr ""
+msgstr "Մաքրել BP-ները"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
 msgid "Source"
-msgstr ""
+msgstr "Աղբյուր"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
 msgid "Call stack"
-msgstr ""
+msgstr "Կանչերի ստեկ"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
 msgid "Locals"
-msgstr ""
+msgstr "Լոկալ փոփոխականներ"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
 msgid "Watches"
-msgstr ""
+msgstr "Դիտարկումներ"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
 msgid "Ready"
-msgstr ""
+msgstr "Պատրաստ է"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
-msgid "Saving DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
-msgid "Unsaved changes. Close again to discard them."
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
-msgid "Unsaved changes. Choose again to discard them."
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
-msgid "Discard the unsaved signature changes"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
-msgid "Unsaved signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
-msgid "Open DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
-msgid "Save DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
-msgid "Replace the existing file"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
-msgid "Confirm signature replacement"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
-msgid "Open"
-msgstr "Բացել"
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
-msgid "Save As"
-msgstr "Պահպանել որպես"
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Read-only"
-msgstr ""
+msgstr "Միայն ընթերցման"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Find next"
-msgstr ""
+msgstr "Գտնել հաջորդը"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Clear result"
 msgstr "Մաքրել արդյունքը"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:635
-msgid "Error"
-msgstr "Սխալ"
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
+msgid "Saving DIE signature"
+msgstr "DIE ստորագրության պահպանում"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:678
-msgid "File errors"
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
+msgid "Unsaved changes. Close again to discard them."
+msgstr "Չպահպանված փոփոխություններ։ Փակեք նորից՝ դրանք մերժելու համար։"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
+msgid "Unsaved changes. Choose again to discard them."
+msgstr "Չպահպանված փոփոխություններ։ Ընտրեք նորից՝ դրանք մերժելու համար։"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
+msgid "Discard the unsaved signature changes"
+msgstr "Մերժել ստորագրության չպահպանված փոփոխությունները"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
+msgid "Unsaved signature"
+msgstr "Չպահպանված ստորագրություն"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Open DIE signature"
+msgstr "Բացել DIE ստորագրություն"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Save DIE signature"
+msgstr "Պահպանել DIE ստորագրությունը"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
+msgid "Replace the existing file"
+msgstr "Փոխարինել առկա ֆայլը"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
+msgid "Confirm signature replacement"
+msgstr "Հաստատել ստորագրության փոխարինումը"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:120
+msgid "Linear disassembly"
+msgstr "Գծային դիսասեմբլավորում"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:120
+msgid "End of file"
+msgstr "Ֆայլի վերջ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:121
+msgid "row"
+msgid_plural "rows"
+msgstr[0] "շարք"
+msgstr[1] "շարք"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:203
+msgid "Refresh"
+msgstr "Թարմացնել"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:208
+msgid "Select a mode"
+msgstr "Ընտրեք ռեժիմ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:251
+msgid "Choose an instruction mode for this file."
+msgstr "Ընտրեք հրամանների ռեժիմ այս ֆայլի համար։"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:371
+msgid "Choose a supported instruction mode."
+msgstr "Ընտրեք աջակցվող հրամանների ռեժիմ։"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:372
+msgid "Cannot read/decode that offset; previous page retained."
+msgstr "Հնարավոր չէ կարդալ/վերծանել այդ շեղումը. նախորդ էջը պահպանված է։"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:59
+msgid "Arrows"
+msgstr "Սլաքներ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:60
+msgid "Arrows Selected"
+msgstr "Սլաքներ ընտրված"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:61
+msgid "registers"
+msgstr "Ռեգիստրներ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:62
+msgid "Numbers"
+msgstr "Թվեր"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:63
+msgid "instruction"
+msgstr "հրաման"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:64
+msgid "Refs"
+msgstr "Հղումներ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:65
+msgid "Currentip"
+msgstr "Ընթացիկ IP"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:66
+msgid "x86 registers General"
+msgstr "x86 ռեգիստրներ ընդհանուր"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:67
+msgid "x86 registers Stack"
+msgstr "x86 ռեգիստրներ ստեկ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:68
+msgid "x86 registers Segment"
+msgstr "x86 ռեգիստրներ սեգմենտային"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:69
+msgid "x86 registers Debug"
+msgstr "x86 ռեգիստրներ վրիպազերծման"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:70
+msgid "x86 registers Ip"
+msgstr "x86 ռեգիստրներ IP"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:71
+msgid "x86 registers Flags"
+msgstr "x86 ռեգիստրներ դրոշակներ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:72
+msgid "x86 registers Fpu"
+msgstr "x86 ռեգիստրներ FPU"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:73
+msgid "x86 registers Xmm"
+msgstr "x86 ռեգիստրներ XMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:74
+msgid "x86 registers Ymm"
+msgstr "x86 ռեգիստրներ YMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:75
+msgid "x86 registers Zmm"
+msgstr "x86 ռեգիստրներ ZMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:76
+msgid "x86 instruction Call"
+msgstr "x86 հրաման Call"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:77
+msgid "x86 instruction Ret"
+msgstr "x86 հրաման Ret"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:78
+msgid "x86 instruction Nop"
+msgstr "x86 հրաման Nop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:79
+msgid "x86 instruction Push"
+msgstr "x86 հրաման Push"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:80
+msgid "x86 instruction Pop"
+msgstr "x86 հրաման Pop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:81
+msgid "x86 instruction Cond Jmp"
+msgstr "x86 հրաման Cond Jmp"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:82
+msgid "x86 instruction Jmp"
+msgstr "x86 հրաման Jmp"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:83
+msgid "x86 instruction Int3"
+msgstr "x86 հրաման Int3"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:84
+msgid "x86 instruction Syscall"
+msgstr "x86 հրաման Syscall"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:85
+msgid "ARM registers General"
+msgstr "ARM ռեգիստրներ ընդհանուր"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:86
+msgid "ARM registers Stack"
+msgstr "ARM ռեգիստրներ ստեկ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:87
+msgid "ARM instruction Branch"
+msgstr "ARM հրաման Branch"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:88
+msgid "ARM instruction Branchlink"
+msgstr "ARM հրաման Branchlink"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:89
+msgid "ARM instruction Ret"
+msgstr "ARM հրաման Ret"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:90
+msgid "ARM instruction Push"
+msgstr "ARM հրաման Push"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:91
+msgid "ARM instruction Pop"
+msgstr "ARM հրաման Pop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:92
+msgid "ARM instruction Nop"
+msgstr "ARM հրաման Nop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:93
+msgid "Addresses"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Directory errors"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:94
+msgid "Instruction bytes"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Detections"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:95
+msgid "Memory offsets"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Skipped"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:96
+msgid "Branch targets"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:706
-msgid "Scan options"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:97
+msgid "Comments"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:98
+msgid "Breakpoint marker"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:99
+msgid "Data transfer"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:100
+msgid "Arithmetic"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:101
+msgid "Logic and shifts"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:102
+msgid "Compare and test"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:103
+msgid "Instruction prefixes"
+msgstr ""
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:373
+msgid "Map"
+msgstr "Քարտեզ"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:378
+msgid "Block"
+msgstr "Բլոկ"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:379
+msgid "Reload"
+msgstr "Վերաբեռնել"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:382
+msgid "not packed (0%)"
+msgstr "սեղմված չէ (0%)"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:384
+msgid "Save diagram"
+msgstr "Պահպանել դիագրամը"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:391
+msgid "Grid"
+msgstr "Ցանց"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:393
+msgid "Entropy diagram"
+msgstr "Էնտրոպիայի դիագրամ"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy_dialog.c:19
+msgid "Cannot copy"
+msgstr "Հնարավոր չէ պատճենել"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:385
+msgid "Dump to file"
+msgstr "Պահպանել դամփը ֆայլում"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:386
+msgid "Beginning"
+msgstr "Սկիզբ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:387
+msgid "End"
+msgstr "Վերջ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:388
+msgid "Selection start"
+msgstr "Ընտրության սկիզբ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:389
+msgid "Selection end"
+msgstr "Ընտրության վերջ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:391
+msgid "Row"
+msgstr "Շարք"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:392
+msgid "Clear"
+msgstr "Մաքրել"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:394
+msgid "Text"
+msgstr "Տեքստ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:395
+msgid "C array"
+msgstr "C զանգված"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:397
+msgid "Insert bytes..."
+msgstr "Տեղադրել բայթեր..."
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:398
+msgid "Delete selected bytes"
+msgstr "Ջնջել ընտրված բայթերը"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:401
+msgid "Overwrite bytes..."
+msgstr "Վերագրել բայթերը..."
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:402
+msgid "Paste bytes"
+msgstr "Փակցնել բայթեր"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:403
+msgid "Cut bytes"
+msgstr "Կտրել բայթերը"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:404
+msgid "Insert pasted bytes"
+msgstr "Տեղադրել փակցված բայթերը"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:406
+msgid "Go to"
+msgstr "Անցնել"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:406
+msgid "Select"
+msgstr "Ընտրել"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:432
+msgid "Base"
+msgstr "Բազա"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:432
+msgid "Location"
+msgstr "Տեղադրություն"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:436
+msgid "Width"
+msgstr "Լայնություն"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "8 bytes"
+msgstr "8 բայթ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "16 bytes"
+msgstr "16 բայթ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "24 bytes"
+msgstr "24 բայթ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "32 bytes"
+msgstr "32 բայթ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "48 bytes"
+msgstr "48 բայթ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "64 bytes"
+msgstr "64 բայթ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Bytes per row"
+msgstr "Բայթ մեկ շարքում"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Editable"
+msgstr "Խմբագրելի"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Bold non-zero"
+msgstr "Ոչ զրոները թավ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Hex font"
+msgstr "Hex տառատեսակ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Point size"
+msgstr "Չափս (pt)"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "0 = automatic; 4..96 pt"
+msgstr "0 = ավտոմատ; 4..96 pt"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Show colons in addresses"
+msgstr "Ցուցադրել վերջակետերը հասցեներում"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2474
+msgid "Dump selected bytes"
+msgstr "Դամփ անել ընտրված բայթերը"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2477
+msgid "Output file:"
+msgstr "Արտածման ֆայլ՝"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2481
+msgid "Replace existing file"
+msgstr "Փոխարինել առկա ֆայլը"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:115
+msgid "Read only"
+msgstr "Միայն ընթերցման"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:126
+msgid "Copy hex"
+msgstr "Պատճենել hex"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:127
+msgid "Copy text"
+msgstr "Պատճենել տեքստը"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:128
+msgid "Save selection"
+msgstr "Պահպանել ընտրությունը"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:130
+msgid "Choose a file"
+msgstr "Ընտրեք ֆայլ"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:205
+msgid "Selection"
+msgstr "Ընտրություն"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:206
+msgid "byte"
+msgid_plural "bytes"
+msgstr[0] "բայթ"
+msgstr[1] "բայթ"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:208
+msgid "Empty file"
+msgstr "Դատարկ ֆայլ"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:393
+msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
+msgstr "Հնարավոր չէ կարդալ այս տեղը. նախորդ բայթերը պահպանված են։ Փորձեք այլ շեղում կամ «Թարմացնել»։"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:427
+msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
+msgstr "Պատճենելու համար ընտրեք առավելագույնը 1 ՄիԲ։ «Պահպանել ընտրությունը»-ն կարող է արտահանել ավելի մեծ տիրույթներ։"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:435
+msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
+msgstr "Հնարավոր չէ ավարտել գործողությունը։ Ստուգեք շեղումը կամ ֆայլի հասանելիությունը. ընթերցման ձախողման դեպքում նախորդ բայթերը պահպանվում են։"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:399
+msgid "Dump region"
+msgstr "Դամփ անել տիրույթը"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:409
+msgid "Show all"
+msgstr "Ցուցադրել բոլորը"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:413
+msgid "Readonly"
+msgstr "Միայն ընթերցման համար"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:421
+msgid "Virtual address"
+msgstr "Վիրտուալ հասցե"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:425
+msgid "Relative virtual address"
+msgstr "Հարաբերական վիրտուալ հասցե"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:431
+msgid "No file data at this location"
+msgstr "Այս տեղում ֆայլի տվյալներ չկան"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:435
+msgid "Memory Map"
+msgstr "Հիշողության քարտեզ"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:808
+msgid "Cannot read file data; reload or choose another region."
+msgstr "Հնարավոր չէ կարդալ ֆայլի տվյալները. վերաբեռնեք կամ ընտրեք այլ տիրույթ։"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:841
+msgid "Save Memory Map"
+msgstr "Պահպանել հիշողության քարտեզը"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:874
+msgid "Searching file data..."
+msgstr "Ֆայլի տվյալների որոնում..."
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map_export.c:472
+msgid "Dump all memory map regions"
+msgstr "Դամփ անել հիշողության քարտեզի բոլոր տիրույթները"
+
+#: xxwidgets/src/registers/xxwidgets_registers.c:15
+msgid "Register"
+msgstr "Ռեգիստր"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:416
 msgid "Recursive"
 msgstr "Ռեկուրսիվ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:416
 msgid "Directory scan results"
-msgstr ""
+msgstr "Պանակի սկանավորման արդյունքներ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:635
+msgid "Error"
+msgstr "Սխալ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Scanning"
-msgstr ""
+msgstr "Սկանավորում"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Finished"
-msgstr ""
+msgstr "Ավարտված"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Cancelled"
-msgstr ""
+msgstr "Չեղարկված"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Failed"
-msgstr ""
+msgstr "Ձախողվեց"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:152
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:678
+msgid "File errors"
+msgstr "Ֆայլի սխալներ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Directory errors"
+msgstr "Պանակի սխալներ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Detections"
+msgstr "Հայտնաբերումներ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Skipped"
+msgstr "Բաց թողնված"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:706
+msgid "Scan options"
+msgstr "Սկանավորման ընտրանքներ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:152
 msgid "Heuristic scan"
 msgstr "Էվրիստիկ սկանավորում"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:153
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:153
 msgid "Verbose results"
-msgstr ""
+msgstr "Մանրամասն արդյունքներ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:154
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:154
 msgid "Aggressive scan"
 msgstr "Ագրեսիվ սկանավորում"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:155
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:155
 msgid "Hide unknown results"
-msgstr ""
+msgstr "Թաքցնել անհայտ արդյունքները"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:156
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:156
 msgid "Format text report"
-msgstr ""
+msgstr "Ձևաչափել տեքստային հաշվետվությունը"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:159
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:159
 msgid "Scan flags"
-msgstr ""
+msgstr "Սկանավորման դրոշակներ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:160
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:160
 msgid "Databases"
 msgstr "Տվյալների բազաներ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:161
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:161
 msgid "Main database is always used"
-msgstr ""
+msgstr "Հիմնական տվյալների բազան միշտ օգտագործվում է"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:868
-msgid "msec"
-msgstr "մվրկ"
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:452
+msgid "No flags"
+msgstr "Դրոշակներ չկան"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:923
-msgid "Scan report"
-msgstr ""
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:453
+msgid "Main database only"
+msgstr "Միայն հիմնական տվյալների բազան"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:933
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:456
+msgid "Scan results"
+msgstr "Սկանավորման արդյունքներ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:457
 msgid "Flags"
 msgstr "Դրոշակներ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1092
-msgid "Include tags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1095
-msgid "Exclude tags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:452
-msgid "No flags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:453
-msgid "Main database only"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:456
-msgid "Scan results"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:461
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:461
 msgid "All tags"
-msgstr ""
+msgstr "Բոլոր պիտակները"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:462
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:462
 msgid "No excluded tags"
+msgstr "Բացառված պիտակներ չկան"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:463
+msgid "Include tags"
+msgstr "Ներառել պիտակները"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:464
+msgid "Exclude tags"
+msgstr "Բացառել պիտակները"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:868
+msgid "ms"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:935
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:923
+msgid "Scan report"
+msgstr "Սկանավորման հաշվետվություն"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:935
 msgid "Database"
 msgstr "Տվյալների բազա"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:946
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:952
 msgid "Scan engine"
 msgstr "Սկանավորման շարժիչ"

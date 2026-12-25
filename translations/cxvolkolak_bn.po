@@ -7,2417 +7,2964 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/ui.c:205
+#: src/ui.c:204
 msgid "Required companion file check failed."
 msgstr ""
 
-#: src/ui.c:321
+#: src/ui.c:320
 msgid "Unpack cancelled."
 msgstr ""
 
-#: src/ui.c:321
+#: src/ui.c:320
 msgid "Scan cancelled."
-msgstr ""
+msgstr "স্ক্যান বাতিল করা হয়েছে।"
 
-#: src/ui.c:322
+#: src/ui.c:321
 msgid "See the result for details."
 msgstr ""
 
-#: src/ui.c:323
+#: src/ui.c:322
 msgid "Unpack complete."
 msgstr ""
 
-#: src/ui.c:323
+#: src/ui.c:322
 msgid "Scan complete."
 msgstr ""
 
-#: src/ui.c:440
+#: src/ui.c:439
 #, c-format
 msgid "%s → %s (%.1f× larger)"
 msgstr ""
 
-#: src/ui.c:441
+#: src/ui.c:440
 #, c-format
 msgid "%s → %s (%.1f%% smaller)"
 msgstr ""
 
-#: src/ui.c:444
+#: src/ui.c:443
 #, c-format
 msgid "%s → a directory"
 msgstr ""
 
-#: src/ui.c:449
+#: src/ui.c:448
 #, c-format
 msgid "%.1f s"
 msgstr ""
 
-#: src/ui.c:450
+#: src/ui.c:449
 msgid "unknown script"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:450
 msgid "xxdebug emulator adapter"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:450
 msgid "xxemul emulator"
 msgstr ""
 
-#: src/ui.c:452
+#: src/ui.c:451
 #, c-format
 msgid "%s has been unpacked"
 msgstr ""
 
-#: src/ui.c:455
+#: src/ui.c:454
 msgid "File"
 msgstr "ফাইল"
 
-#: src/ui.c:456
+#: src/ui.c:455
 msgid "Size"
 msgstr "আকার"
 
-#: src/ui.c:457
+#: src/ui.c:456
 msgid "Detected"
 msgstr ""
 
-#: src/ui.c:458
+#: src/ui.c:457
 msgid "Unpacker used"
 msgstr ""
 
-#: src/ui.c:459
+#: src/ui.c:458
 msgid "Format"
 msgstr "ফরম্যাট"
 
-#: src/ui.c:460
+#: src/ui.c:459
 msgid "Relocs"
 msgstr "রিলোকস"
 
-#: src/ui.c:461
+#: src/ui.c:460
 msgid "Time"
 msgstr "সময়"
 
-#: src/ui.c:462
+#: src/ui.c:461
 msgid "Output"
 msgstr "আউটপুট"
 
-#: src/ui.c:467
+#: src/ui.c:466
 msgid "Unpack complete"
 msgstr ""
 
-#: src/ui.c:467
+#: src/ui.c:466
 msgid "OK"
 msgstr "ঠিক আছে"
 
-#: src/ui.c:482
+#: src/ui.c:481
 #, c-format
 msgid "Unpacking %s"
 msgstr ""
 
-#: src/ui.c:534
+#: src/ui.c:520
+msgid "Bugreports:"
+msgstr "বাগ রিপোর্ট:"
+
+#: src/ui.c:521
+msgid "Website:"
+msgstr "ওয়েবসাইট:"
+
+#: src/ui.c:522
+msgid "Donate(Paypal):"
+msgstr ""
+
+#: src/ui.c:523
+msgid "Donate(BTC):"
+msgstr ""
+
+#: src/ui.c:524
+msgid "Source code:"
+msgstr "সোর্স কোড:"
+
+#: src/ui.c:533
 msgid "About CXVolkolak"
 msgstr ""
 
-#: src/ui.c:539
+#: src/ui.c:538
 msgid "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script unpacks it in the xxemul emulator."
 msgstr ""
 
-#: src/ui.c:569
+#: src/ui.c:568
 msgid "native widgets and dialogs"
 msgstr ""
 
-#: src/ui.c:570
+#: src/ui.c:569
 msgid "signature database"
 msgstr ""
 
-#: src/ui.c:615
+#: src/ui.c:614
 msgid "Emulator"
 msgstr ""
 
-#: src/ui.c:616
+#: src/ui.c:615
 msgid "Use the xxdebug emulator adapter (--debug-emul)"
 msgstr ""
 
-#: src/ui.c:617
+#: src/ui.c:616
 msgid "Unpack script"
 msgstr ""
 
-#: src/ui.c:618
+#: src/ui.c:617
 msgid "Script options (NAME=value;NAME=value)"
 msgstr ""
 
-#: src/ui.c:619
+#: src/ui.c:618
 msgid "Script options override the selected script's defaults."
 msgstr ""
 
-#: src/ui.c:812
+#: src/ui.c:627
+msgid "System"
+msgstr ""
+
+#: src/ui.c:639
+msgid "Language"
+msgstr "ভাষা"
+
+#: src/ui.c:641
+msgid "Language changes apply after restarting."
+msgstr ""
+
+#: src/ui.c:648
+msgid "Scan"
+msgstr "স্ক্যান"
+
+#: src/ui.c:649
+msgid "Unpack"
+msgstr "আনপ্যাক"
+
+#: src/ui.c:650
+msgid "Appearance"
+msgstr "চেহারা"
+
+#: src/ui.c:651
+msgid "Fonts"
+msgstr "ফন্ট"
+
+#: src/ui.c:654
+msgid "Options"
+msgstr "বিকল্পসমূহ"
+
+#: src/ui.c:672
+msgid "Restart CXVolkolak to use the new language."
+msgstr ""
+
+#: src/ui.c:672
+msgid "Options saved for this session."
+msgstr ""
+
+#: src/ui.c:811
 msgid "Ready."
 msgstr ""
 
-#: src/ui.c:858
+#: src/ui.c:857
 #, c-format
 msgid "Cannot read the script: %s"
 msgstr ""
 
-#: src/ui.c:858
+#: src/ui.c:857
 msgid "unknown error"
 msgstr ""
 
-#: src/ui.c:864
+#: src/ui.c:863
 msgid "The script's default options cannot be shown."
 msgstr ""
 
-#: src/ui.c:897
+#: src/ui.c:896
 msgid "Advanced: choose the script and its settings, then Unpack."
 msgstr ""
 
-#: src/ui.c:898
+#: src/ui.c:897
 msgid "No unpack scripts for this file's format."
 msgstr ""
 
-#: src/ui.c:898
+#: src/ui.c:897
 msgid "Enter an input file path to list its scripts."
 msgstr ""
 
-#: src/ui.c:987
+#: src/ui.c:986
 msgid "Required companion file check"
 msgstr ""
 
-#: src/ui.c:1022
+#: src/ui.c:1021
 msgid "Log"
 msgstr "লগ"
 
-#: src/ui.c:1037
+#: src/ui.c:1036
 msgid "Recent files cleared."
 msgstr ""
 
-#: src/ui.c:1049
+#: src/ui.c:1048
 msgid "Choose the output directory"
 msgstr ""
 
-#: src/ui.c:1049
+#: src/ui.c:1048
 msgid "Open executable"
 msgstr ""
 
-#: src/ui.c:1065
+#: src/ui.c:1064
 msgid "A path is too long."
 msgstr ""
 
-#: src/ui.c:1070
+#: src/ui.c:1069
 msgid "Enter an input file path."
 msgstr ""
 
-#: src/ui.c:1072
+#: src/ui.c:1071
 msgid "Cannot list the file types."
 msgstr ""
 
-#: src/ui.c:1084
+#: src/ui.c:1083
 msgid "Cannot read the scan settings."
 msgstr ""
 
-#: src/ui.c:1096
+#: src/ui.c:1095
 msgid "Choose a script."
 msgstr ""
 
-#: src/ui.c:1099
+#: src/ui.c:1098
 msgid "The script settings are too long."
 msgstr ""
 
-#: src/ui.c:1123
+#: src/ui.c:1122
 msgid "Unable to start the operation."
 msgstr ""
 
-#: src/ui.c:1124
+#: src/ui.c:1123
 msgid "Scanning and unpacking..."
 msgstr ""
 
-#: src/ui.c:1124
+#: src/ui.c:1123
 msgid "Scanning..."
-msgstr ""
+msgstr "স্ক্যান চলছে..."
 
-#: src/ui.c:1218
+#: src/ui.c:1217
 msgid "Enter a value, as in the Default column."
 msgstr ""
 
-#: src/ui.c:1219
+#: src/ui.c:1218
 msgid "Setting changed."
 msgstr ""
 
-#: src/ui.c:1648
+#: src/ui.c:1647
 msgid "Scan (Ctrl+R)"
 msgstr ""
 
-#: src/ui.c:1651
+#: src/ui.c:1650
 msgid "File type"
 msgstr "ফাইলের ধরন"
 
-#: src/ui.c:1654
+#: src/ui.c:1653
 msgid "Scan as this file type (Automatic: DIE's choice)"
 msgstr ""
 
 #: src/ui.c:1657
-msgid "Unpack"
-msgstr "আনপ্যাক"
-
-#: src/ui.c:1658
 msgid "Advanced"
 msgstr "উন্নত"
 
 #: src/ui.c:1659
-msgid "Options"
-msgstr "বিকল্পসমূহ"
-
-#: src/ui.c:1660
 msgid "About"
 msgstr "সম্পর্কিত"
 
-#: src/ui.c:1661
+#: src/ui.c:1660
 msgid "Exit"
 msgstr "প্রস্থান"
 
-#: src/ui.c:1676
+#: src/ui.c:1675
 msgid "Choose the unpack script and its settings"
 msgstr ""
 
-#: src/ui.c:1679
+#: src/ui.c:1678
 msgid "Scan and unpack (Ctrl+U)"
 msgstr ""
 
-#: src/ui.c:1680
+#: src/ui.c:1679
 msgid "Options (Ctrl+O)"
 msgstr ""
 
-#: src/ui.c:1681
+#: src/ui.c:1680
 msgid "About (F1)"
 msgstr ""
 
-#: src/ui.c:1682
+#: src/ui.c:1681
 msgid "Exit (Ctrl+Q)"
 msgstr ""
 
-#: src/ui.c:521
-msgid "Bugreports:"
-msgstr "বাগ রিপোর্ট:"
-
-#: src/ui.c:522
-msgid "Website:"
-msgstr "ওয়েবসাইট:"
-
-#: src/ui.c:523
-msgid "Donate(Paypal):"
-msgstr ""
-
-#: src/ui.c:524
-msgid "Donate(BTC):"
-msgstr ""
-
-#: src/ui.c:525
-msgid "Source code:"
-msgstr "সোর্স কোড:"
-
-#: src/ui.c:628
-msgid "System"
-msgstr ""
-
-#: src/ui.c:640
-msgid "Language"
-msgstr "ভাষা"
-
-#: src/ui.c:642
-msgid "Language changes apply after restarting."
-msgstr ""
-
-#: src/ui.c:649
-msgid "Scan"
-msgstr "স্ক্যান"
-
-#: src/ui.c:651
-msgid "Appearance"
-msgstr "চেহারা"
-
-#: src/ui.c:652
-msgid "Fonts"
-msgstr "ফন্ট"
-
-#: src/ui.c:673
-msgid "Restart CXVolkolak to use the new language."
-msgstr ""
-
-#: src/ui.c:673
-msgid "Options saved for this session."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Type"
 msgstr "ধরন"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Name"
 msgstr "নাম"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Offset"
 msgstr "অফসেট"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Library"
 msgstr "লাইব্রেরি"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Ordinal"
-msgstr ""
+msgstr "অর্ডিনাল"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Address"
 msgstr "ঠিকানা"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Kind"
-msgstr ""
+msgstr "প্রকার"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:44
+#: xxwidgets/src/xxwidget_binaryviewer.c:44
 msgid "Forwarder"
-msgstr ""
+msgstr "ফরওয়ার্ডার"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+#: xxwidgets/src/xxwidget_binaryviewer.c:50
 msgid "Value"
 msgstr "মান"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+#: xxwidgets/src/xxwidget_binaryviewer.c:50
 msgid "Binding"
 msgstr "বাইন্ডিং"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:289
+#: xxwidgets/src/xxwidget_systemprocessesviewer.c:289
 msgid "Dump saved"
-msgstr ""
+msgstr "ডাম্প সংরক্ষিত"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:311
+#: xxwidgets/src/xxwidget_systemprocessesviewer.c:311
 msgid "Dump failed"
-msgstr ""
+msgstr "ডাম্প ব্যর্থ"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
+#: xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
 msgid "Hex view unavailable"
-msgstr ""
+msgstr "হেক্স ভিউ অনুপলব্ধ"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:190
-msgid "No selection"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:411
-msgid "Field"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:412
-msgid "Before"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:413
-msgid "After"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Context"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Added"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Removed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Modified"
-msgstr ""
+msgstr "পরিবর্তিত"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Kind changed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Access changed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+#: xxwidgets/src/xxwidget_treediffviewer.c:190
+msgid "No selection"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:193
+msgid "field"
+msgid_plural "fields"
+msgstr[0] ""
+msgstr[1] ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Path"
 msgstr "Path"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+#: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Changes"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:386
+#: xxwidgets/src/xxwidget_treediffviewer.c:386
 msgid "Value bytes"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_about.c:287
+#: xxwidgets/src/xxwidget_treediffviewer.c:387
+msgid "Before"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:387
+msgid "After"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:411
+msgid "Field"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copied"
-msgstr ""
+msgstr "কপি করা হয়েছে"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:287
+#: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copy failed"
-msgstr ""
+msgstr "কপি ব্যর্থ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:302
+#: xxwidgets/src/xxwidgets_about.c:302
 msgid "About text"
-msgstr ""
+msgstr "পরিচিতি টেক্সট"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:508
+#: xxwidgets/src/xxwidgets_about.c:508
 msgid "Thanks"
 msgstr "ধন্যবাদ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:509
+#: xxwidgets/src/xxwidgets_about.c:509
 msgid "Check for updates"
 msgstr "আপডেট চেক করুন"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Info"
 msgstr "তথ্য"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Libraries"
 msgstr "লাইব্রেরিসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Social Media"
 msgstr "Social Media"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:574
+#: xxwidgets/src/xxwidgets_about.c:574
 msgid "Follow me"
 msgstr "আমাকে অনুসরণ করুন"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:708
+#: xxwidgets/src/xxwidgets_about.c:709
 msgid "Copy all"
-msgstr ""
+msgstr "সব কপি করুন"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:769
+#: xxwidgets/src/xxwidgets_about.c:770
 msgid "Close"
 msgstr "বন্ধ"
 
-#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+#: xxwidgets/src/xxwidgets_archivebrowser.c:788
 msgid "Packed Size"
-msgstr ""
+msgstr "প্যাকড আকার"
 
-#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+#: xxwidgets/src/xxwidgets_archivebrowser.c:788
 msgid "Attributes"
 msgstr "Attributes"
 
-#: dep/xxwidgets/src/xxwidgets_combobox.c:448
+#: xxwidgets/src/xxwidgets_combobox.c:448
 msgid "None selected"
-msgstr ""
+msgstr "কিছু নির্বাচিত নয়"
 
-#: dep/xxwidgets/src/xxwidgets_combobox.c:452
+#: xxwidgets/src/xxwidgets_combobox.c:452
 #, c-format
 msgid "%zu selected"
-msgstr ""
+msgstr "%zu নির্বাচিত"
 
-#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:414
 msgid "Enable Explorer context menu"
-msgstr ""
+msgstr "Explorer কনটেক্সট মেনু সক্রিয় করুন"
 
-#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:414
 msgid "Apply"
-msgstr ""
+msgstr "প্রয়োগ করুন"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:429
+#: xxwidgets/src/xxwidgets_data_struct_table.c:429
 msgid "Version"
 msgstr "সংস্করণ"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+#: xxwidgets/src/xxwidgets_data_struct_table.c:430
 msgid "Relative offset"
-msgstr ""
+msgstr "আপেক্ষিক অফসেট"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+#: xxwidgets/src/xxwidgets_data_struct_table.c:430
 msgid "File offset"
 msgstr "ফাইল অফসেট"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Role"
-msgstr ""
+msgstr "ভূমিকা"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Raw"
 msgstr "Raw"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Comment"
 msgstr "মন্তব্য"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+#: xxwidgets/src/xxwidgets_data_struct_table.c:433
 msgid "Entropy"
 msgstr "এনট্রপি"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+#: xxwidgets/src/xxwidgets_data_struct_table.c:433
 msgid "Status"
 msgstr "অবস্থা"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+#: xxwidgets/src/xxwidgets_data_struct_table.c:434
 msgid "Byte"
 msgstr "বাইট"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+#: xxwidgets/src/xxwidgets_data_struct_table.c:434
 msgid "Count"
 msgstr "গণনা"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:436
+#: xxwidgets/src/xxwidgets_data_struct_table.c:436
 msgid "PID"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structures"
-msgstr ""
+msgstr "ডাটা স্ট্রাকচার"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Structure fields"
-msgstr ""
+msgstr "স্ট্রাকচারের ফিল্ড"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structure details"
-msgstr ""
+msgstr "ডাটা স্ট্রাকচারের বিবরণ"
 
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:101
-msgid "Browse..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:105
-msgid "Empty paths use the default signature folders."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:109
-msgid "Defaults"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:112
-msgid "Cancel"
-msgstr "বাতিল"
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:150
-msgid "Cannot load databases. Check the main folder and try again."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:155
-msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+#: xxwidgets/src/xxwidgets_database_paths.c:61
 msgid "Main database"
-msgstr ""
+msgstr "মূল ডাটাবেস"
 
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+#: xxwidgets/src/xxwidgets_database_paths.c:61
 msgid "Custom database"
 msgstr "কাস্টম ডাটাবেস"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:107
-msgid "Disassembly"
-msgstr ""
+#: xxwidgets/src/xxwidgets_database_paths.c:101
+msgid "Browse..."
+msgstr "ব্রাউজ..."
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:108
+#: xxwidgets/src/xxwidgets_database_paths.c:105
+msgid "Empty paths use the default signature folders."
+msgstr "খালি পাথে ডিফল্ট স্বাক্ষর ফোল্ডার ব্যবহৃত হয়।"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:109
+msgid "Defaults"
+msgstr "ডিফল্টসমূহ"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:112
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:150
+msgid "Cannot load databases. Check the main folder and try again."
+msgstr "ডাটাবেস লোড করা যাচ্ছে না। মূল ফোল্ডার পরীক্ষা করে আবার চেষ্টা করুন।"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:155
+msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
+msgstr "16384 বাইটের চেয়ে ছোট একটি বৈধ UTF-8 পাথ লিখুন।"
+
+#: xxwidgets/src/xxwidgets_debugger.c:160
+msgid "Disassembly"
+msgstr "ডিসঅ্যাসেম্বলি"
+
+#: xxwidgets/src/xxwidgets_debugger.c:161
 msgid "Registers"
 msgstr "রেজিস্টারসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:109
+#: xxwidgets/src/xxwidgets_debugger.c:162
 msgid "Hex"
 msgstr "হেক্স"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:110
+#: xxwidgets/src/xxwidgets_debugger.c:163
 msgid "Stack"
 msgstr "স্ট্যাক"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:115
+#: xxwidgets/src/xxwidgets_debugger.c:168
 msgid "Resize left and right panes"
-msgstr ""
+msgstr "বাম ও ডান প্যানের আকার পরিবর্তন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:116
+#: xxwidgets/src/xxwidgets_debugger.c:169
 msgid "Resize upper and lower panes"
-msgstr ""
+msgstr "উপরের ও নিচের প্যানের আকার পরিবর্তন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+#: xxwidgets/src/xxwidgets_debugger_tables.c:31
 msgid "Bytes"
 msgstr "বাইট"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+#: xxwidgets/src/xxwidgets_debugger_tables.c:31
 msgid "Instruction"
-msgstr ""
+msgstr "নির্দেশনা"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:45
-msgid "Register"
-msgstr "রেজিস্টার"
-
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:38
+#: xxwidgets/src/xxwidgets_die_main_panel.c:38
 msgid "Demangle"
 msgstr "ডিম্যাঙ্গল"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:39
+#: xxwidgets/src/xxwidgets_die_main_panel.c:39
 msgid "Update database"
-msgstr ""
+msgstr "ডাটাবেস আপডেট করুন"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:40
+#: xxwidgets/src/xxwidgets_die_main_panel.c:40
 msgid "Shortcuts"
 msgstr "শর্টকাটসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:45
+#: xxwidgets/src/xxwidgets_die_main_panel.c:45
 msgid "File info"
 msgstr "ফাইলের তথ্য"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:46
+#: xxwidgets/src/xxwidgets_die_main_panel.c:46
 msgid "Memory map"
 msgstr "মেমরি ম্যাপ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:47
+#: xxwidgets/src/xxwidgets_die_main_panel.c:47
 msgid "Disasm"
 msgstr "ডিসঅ্যাসেম্বলি"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:49
+#: xxwidgets/src/xxwidgets_die_main_panel.c:49
 msgid "Strings"
 msgstr "স্ট্রিংসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:50
+#: xxwidgets/src/xxwidgets_die_main_panel.c:50
 msgid "Signatures"
 msgstr "স্বাক্ষরসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:51
+#: xxwidgets/src/xxwidgets_die_main_panel.c:51
 msgid "VirusTotal"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:52
+#: xxwidgets/src/xxwidgets_die_main_panel.c:52
 msgid "MIME"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:53
+#: xxwidgets/src/xxwidgets_die_main_panel.c:53
 msgid "Visualization"
 msgstr "ভিজ্যুয়ালাইজেশন"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:54
+#: xxwidgets/src/xxwidgets_die_main_panel.c:54
 msgid "Search"
 msgstr "খুঁজুন"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:55
+#: xxwidgets/src/xxwidgets_die_main_panel.c:55
 msgid "Hash"
 msgstr "হ্যাশ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:57
+#: xxwidgets/src/xxwidgets_die_main_panel.c:57
 msgid "Extractor"
 msgstr "এক্সট্রাক্টর"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:58
+#: xxwidgets/src/xxwidgets_die_main_panel.c:58
 msgid "YARA"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:89
+#: xxwidgets/src/xxwidgets_die_main_panel.c:89
 msgid "Endianness"
 msgstr "এন্ডিয়াননেস"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:90
+#: xxwidgets/src/xxwidgets_die_main_panel.c:90
 msgid "Mode"
 msgstr "মোড"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:91
+#: xxwidgets/src/xxwidgets_die_main_panel.c:91
 msgid "Architecture"
 msgstr "আর্কিটেকচার"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:95
+#: xxwidgets/src/xxwidgets_die_main_panel.c:95
 msgid "Directory"
 msgstr "ডাইরেক্টরি"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:345
+#: xxwidgets/src/xxwidgets_die_main_panel.c:345
 msgid "Not available in this version"
-msgstr ""
+msgstr "এই সংস্করণে উপলব্ধ নয়"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+#: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Automatic"
 msgstr "স্বয়ংক্রিয়"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+#: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Detect It Easy (DiE)"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_disasm.c:108
-msgid "bytes"
-msgstr "বাইট"
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:110
-msgid "Linear disassembly"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:110
-msgid "End of file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:246
-msgid "Choose an instruction mode for this file."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:361
-msgid "Clipboard unavailable"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:366
-msgid "Choose a supported instruction mode."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:367
-msgid "Cannot read/decode that offset; previous page retained."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:195
-msgid "Go"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:196
-msgid "Back"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:197
-msgid "Next"
-msgstr "পরবর্তী"
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:198
-msgid "Refresh"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:201
-msgid "Copy row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:203
-msgid "Select a mode"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:48
-msgid "Arrows"
-msgstr "তীরচিহ্ন"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:49
-msgid "Arrows Selected"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:50
-msgid "registers"
-msgstr "রেজিস্টারসমূহ"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:51
-msgid "Numbers"
-msgstr "সংখ্যাসমূহ"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:52
-msgid "instruction"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:53
-msgid "Refs"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:54
-msgid "Currentip"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:55
-msgid "x86 registers General"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:56
-msgid "x86 registers Stack"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:57
-msgid "x86 registers Segment"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:58
-msgid "x86 registers Debug"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:59
-msgid "x86 registers Ip"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:60
-msgid "x86 registers Flags"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:61
-msgid "x86 registers Fpu"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:62
-msgid "x86 registers Xmm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:63
-msgid "x86 registers Ymm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:64
-msgid "x86 registers Zmm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:65
-msgid "x86 instruction Call"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:66
-msgid "x86 instruction Ret"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:67
-msgid "x86 instruction Nop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:68
-msgid "x86 instruction Push"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:69
-msgid "x86 instruction Pop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:70
-msgid "x86 instruction Cond Jmp"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:71
-msgid "x86 instruction Jmp"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:72
-msgid "x86 instruction Int3"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:73
-msgid "x86 instruction Syscall"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:74
-msgid "ARM registers General"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:75
-msgid "ARM registers Stack"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:76
-msgid "ARM instruction Branch"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:77
-msgid "ARM instruction Branchlink"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:78
-msgid "ARM instruction Ret"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:79
-msgid "ARM instruction Push"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:80
-msgid "ARM instruction Pop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:81
-msgid "ARM instruction Nop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:268
+#: xxwidgets/src/xxwidgets_disk_write.c:268
 msgid "Destination:"
-msgstr ""
+msgstr "গন্তব্য:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:270
+#: xxwidgets/src/xxwidgets_disk_write.c:270
 msgid "Current file:"
-msgstr ""
+msgstr "বর্তমান ফাইল:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:272
+#: xxwidgets/src/xxwidgets_disk_write.c:272
 msgid "Files"
 msgstr "ফাইলসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:279
+#: xxwidgets/src/xxwidgets_disk_write.c:279
 msgid "Writing to disk..."
-msgstr ""
+msgstr "ডিস্কে লেখা হচ্ছে..."
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:293
+#: xxwidgets/src/xxwidgets_disk_write.c:293
 msgid "undetermined"
-msgstr ""
+msgstr "অনির্ধারিত"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:300
+#: xxwidgets/src/xxwidgets_disk_write.c:300
 msgid "Files:"
 msgstr "ফাইলসমূহ:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:308
+#: xxwidgets/src/xxwidgets_disk_write.c:308
 msgid "Bytes:"
 msgstr "বাইট:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:315
+#: xxwidgets/src/xxwidgets_disk_write.c:315
 msgid "Elapsed:"
 msgstr "অতিবাহিত:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:321
+#: xxwidgets/src/xxwidgets_disk_write.c:321
 msgid "Speed:"
-msgstr ""
+msgstr "গতি:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:327
+#: xxwidgets/src/xxwidgets_disk_write.c:327
 msgid "Remaining:"
 msgstr "Remaining:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:330
+#: xxwidgets/src/xxwidgets_disk_write.c:330
 msgid "Stopping safely..."
-msgstr ""
+msgstr "নিরাপদে থামানো হচ্ছে..."
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:347
+#: xxwidgets/src/xxwidgets_disk_write.c:347
 msgid "Stopping..."
-msgstr ""
+msgstr "থামানো হচ্ছে..."
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:402
-msgid "Regions"
-msgstr "অঞ্চলসমূহ"
+#: xxwidgets/src/xxwidgets_exports.c:70
+msgid "No export selected"
+msgstr "কোনো এক্সপোর্ট নির্বাচিত নয়"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:402
-msgid "Whole file"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:119
+msgid "bytes"
+msgstr "বাইট"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:373
-msgid "Map"
-msgstr "ম্যাপ"
+#: xxwidgets/src/xxwidgets_exports.c:120
+msgid "export"
+msgid_plural "exports"
+msgstr[0] "এক্সপোর্ট"
+msgstr[1] "এক্সপোর্টসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:378
-msgid "Block"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:126
+msgid "Select an export"
+msgstr "একটি এক্সপোর্ট নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:379
-msgid "Reload"
-msgstr "পুনরায় লোড করুন"
+#: xxwidgets/src/xxwidgets_exports.c:126
+msgid "No exports match"
+msgstr "কোনো এক্সপোর্ট মেলে না"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:382
-msgid "not packed (0%)"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:383
-msgid "Save"
-msgstr "সংরক্ষণ করুন"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:384
-msgid "Save diagram"
-msgstr "ডায়াগ্রাম সংরক্ষণ করুন"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:387
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Filter"
 msgstr "ফিল্টার"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:391
-msgid "Grid"
-msgstr "গ্রিড"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:393
-msgid "Entropy diagram"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_entropy_dialog.c:19
-msgid "Cannot copy"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:70
-msgid "No export selected"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:126
-msgid "Select an export"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:126
-msgid "No exports match"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:382
-msgid "Cannot apply filter (maximum 256 bytes)"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:393
-msgid "Cannot copy that many exports"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Reset"
-msgstr ""
+msgstr "রিসেট"
 
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Exports"
-msgstr ""
+msgstr "এক্সপোর্টসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
+msgid "Copy row"
+msgstr "সারি কপি করুন"
+
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Copy visible"
-msgstr ""
+msgstr "দৃশ্যমান কপি করুন"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:141
-msgid "Saving extractor results"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:382
+msgid "Cannot apply filter (maximum 256 bytes)"
+msgstr "ফিল্টার প্রয়োগ করা যাচ্ছে না (সর্বোচ্চ 256 বাইট)"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:141
-msgid "Dumping objects"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:393
+msgid "Cannot copy that many exports"
+msgstr "এত এক্সপোর্ট কপি করা যাচ্ছে না"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:159
-msgid "Scanning extractable objects"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:399
+msgid "Clipboard unavailable"
+msgstr "ক্লিপবোর্ড অনুপলব্ধ"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:161
-msgid "Extracting objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:278
-msgid "Page"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:306
-msgid "Heuristic"
-msgstr "হিউরিস্টিক"
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:330
-msgid "Binary"
-msgstr "বাইনারি"
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:573
-msgid "Extractor types"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:634
-msgid "Dump all extractor objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:677
-msgid "Scan complete"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:680
-msgid "Scan cancelled; previous results retained"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:681
-msgid "Cannot scan extractable objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:696
-msgid "Cannot read selected object's source bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:712
-msgid "Select an object to dump"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:720
-msgid "Save extractor results"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:720
-msgid "Save object dump"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:730
-msgid "Cannot write extractor output"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:732
-msgid "Output cancelled; completed files may remain"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:733
-msgid "Results saved"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:734
-msgid "Objects dumped"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:752
-msgid "Cannot choose extractor types"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:753
-msgid "Type selection changed; press Scan"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:770
-msgid "Invalid page number"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:774
-msgid "Cannot read extractor results"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+#: xxwidgets/src/xxwidgets_extractor.c:43
 msgid "Region"
 msgstr "অঞ্চল"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+#: xxwidgets/src/xxwidgets_extractor.c:43
 msgid "Method"
 msgstr "পদ্ধতি"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:463
+#: xxwidgets/src/xxwidgets_extractor.c:44
+msgid "Heuristic"
+msgstr "হিউরিস্টিক"
+
+#: xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Saving extractor results"
+msgstr "এক্সট্রাক্টরের ফলাফল সংরক্ষণ করা হচ্ছে"
+
+#: xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Dumping objects"
+msgstr "অবজেক্ট ডাম্প করা হচ্ছে"
+
+#: xxwidgets/src/xxwidgets_extractor.c:159
+msgid "Scanning extractable objects"
+msgstr "এক্সট্রাক্টযোগ্য অবজেক্ট স্ক্যান করা হচ্ছে"
+
+#: xxwidgets/src/xxwidgets_extractor.c:161
+msgid "Extracting objects"
+msgstr "অবজেক্ট বের করা হচ্ছে"
+
+#: xxwidgets/src/xxwidgets_extractor.c:278
+msgid "object"
+msgid_plural "objects"
+msgstr[0] "অবজেক্ট"
+msgstr[1] "অবজেক্টসমূহ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:278
+msgid "Page"
+msgstr "পৃষ্ঠা"
+
+#: xxwidgets/src/xxwidgets_extractor.c:330
+msgid "Binary"
+msgstr "বাইনারি"
+
+#: xxwidgets/src/xxwidgets_extractor.c:331
+msgid "Regions"
+msgstr "অঞ্চলসমূহ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:463
 msgid "Dump all"
 msgstr "সব ডাম্প করুন"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:467
+#: xxwidgets/src/xxwidgets_extractor.c:464
+msgid "Save"
+msgstr "সংরক্ষণ করুন"
+
+#: xxwidgets/src/xxwidgets_extractor.c:467
 msgid "All"
 msgstr "সব"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:468
+#: xxwidgets/src/xxwidgets_extractor.c:468
 msgid "Options..."
 msgstr "বিকল্পসমূহ..."
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:469
+#: xxwidgets/src/xxwidgets_extractor.c:469
 msgid "Deep scan"
 msgstr "গভীর স্ক্যান"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:474
+#: xxwidgets/src/xxwidgets_extractor.c:474
 msgid "Previous"
-msgstr ""
+msgstr "পূর্ববর্তী"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:478
+#: xxwidgets/src/xxwidgets_extractor.c:476
+msgid "Go"
+msgstr "যান"
+
+#: xxwidgets/src/xxwidgets_extractor.c:477
+msgid "Next"
+msgstr "পরবর্তী"
+
+#: xxwidgets/src/xxwidgets_extractor.c:478
 msgid "Dump selected"
+msgstr "নির্বাচিত ডাম্প করুন"
+
+#: xxwidgets/src/xxwidgets_extractor.c:573
+msgid "Extractor types"
+msgstr "এক্সট্রাক্টরের ধরন"
+
+#: xxwidgets/src/xxwidgets_extractor.c:634
+msgid "Dump all extractor objects"
+msgstr "সব এক্সট্রাক্টর অবজেক্ট ডাম্প করুন"
+
+#: xxwidgets/src/xxwidgets_extractor.c:677
+msgid "Scan complete"
+msgstr "স্ক্যান সম্পন্ন"
+
+#: xxwidgets/src/xxwidgets_extractor.c:680
+msgid "Scan cancelled; previous results retained"
+msgstr "স্ক্যান বাতিল; আগের ফলাফল রাখা হয়েছে"
+
+#: xxwidgets/src/xxwidgets_extractor.c:681
+msgid "Cannot scan extractable objects"
+msgstr "এক্সট্রাক্টযোগ্য অবজেক্ট স্ক্যান করা যাচ্ছে না"
+
+#: xxwidgets/src/xxwidgets_extractor.c:696
+msgid "Cannot read selected object's source bytes"
+msgstr "নির্বাচিত অবজেক্টের সোর্স বাইট পড়া যাচ্ছে না"
+
+#: xxwidgets/src/xxwidgets_extractor.c:712
+msgid "Select an object to dump"
+msgstr "ডাম্প করতে একটি অবজেক্ট নির্বাচন করুন"
+
+#: xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save extractor results"
+msgstr "এক্সট্রাক্টরের ফলাফল সংরক্ষণ করুন"
+
+#: xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save object dump"
+msgstr "অবজেক্ট ডাম্প সংরক্ষণ করুন"
+
+#: xxwidgets/src/xxwidgets_extractor.c:730
+msgid "Cannot write extractor output"
+msgstr "এক্সট্রাক্টরের আউটপুট লেখা যাচ্ছে না"
+
+#: xxwidgets/src/xxwidgets_extractor.c:732
+msgid "Output cancelled; completed files may remain"
+msgstr "আউটপুট বাতিল; সম্পন্ন ফাইল থেকে যেতে পারে"
+
+#: xxwidgets/src/xxwidgets_extractor.c:733
+msgid "Results saved"
+msgstr "ফলাফল সংরক্ষিত"
+
+#: xxwidgets/src/xxwidgets_extractor.c:734
+msgid "Objects dumped"
+msgstr "অবজেক্ট ডাম্প করা হয়েছে"
+
+#: xxwidgets/src/xxwidgets_extractor.c:752
+msgid "Cannot choose extractor types"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:46
+#: xxwidgets/src/xxwidgets_extractor.c:753
+msgid "Type selection changed; press Scan"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_extractor.c:770
+msgid "Invalid page number"
+msgstr "অবৈধ পৃষ্ঠা নম্বর"
+
+#: xxwidgets/src/xxwidgets_extractor.c:774
+msgid "Cannot read extractor results"
+msgstr "এক্সট্রাক্টরের ফলাফল পড়া যাচ্ছে না"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:543
+msgid "Folder:"
+msgstr "ফোল্ডার:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:543
+msgid "(drives)"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:545
+msgid "Cannot read this folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:546
+msgid "Too many entries: the first 20000 are shown"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:602
+msgid "Pick a folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:602
+msgid "Type or pick a name"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:619
+msgid "No such folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:651
+msgid "Not a folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:657
+msgid "No such file"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:668
+msgid "already exists. Replace it?"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:669
+msgid "Confirm Save As"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:669
+msgid "Replace"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Save As"
+msgstr "হিসাবে সংরক্ষণ করুন"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Choose Folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Open"
+msgstr "খুলুন"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:823
+msgid "Name:"
+msgstr "নাম:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:825
+msgid "Filter:"
+msgstr "ফিল্টার:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:828
+msgid "Choose"
+msgstr "বেছে নিন"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:830
+msgid "Up"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_header.c:46
 msgid "File size"
 msgstr "ফাইলের আকার"
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:47
+#: xxwidgets/src/xxwidgets_file_header.c:47
 msgid "Base address"
 msgstr "বেস ঠিকানা"
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:48
+#: xxwidgets/src/xxwidgets_file_header.c:48
 msgid "Entry point"
 msgstr "এন্ট্রি পয়েন্ট"
 
-#: dep/xxwidgets/src/xxwidgets_file_information.c:114
+#: xxwidgets/src/xxwidgets_file_information.c:113
+msgid "structure"
+msgid_plural "structures"
+msgstr[0] "স্ট্রাকচার"
+msgstr[1] "স্ট্রাকচারসমূহ"
+
+#: xxwidgets/src/xxwidgets_file_information.c:114
 msgid "Select a structure to inspect its fields"
-msgstr ""
+msgstr "ফিল্ড পরীক্ষা করতে একটি স্ট্রাকচার নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_file_information.c:245
+#: xxwidgets/src/xxwidgets_file_information.c:245
 msgid "Cannot copy that much data"
-msgstr ""
+msgstr "এত ডাটা কপি করা যাচ্ছে না"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:39
+#: xxwidgets/src/xxwidgets_file_name_bar.c:39
 msgid "File name"
 msgstr "ফাইলের নাম"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:40
+#: xxwidgets/src/xxwidgets_file_name_bar.c:40
 msgid "Recent files"
 msgstr "সাম্প্রতিক ফাইল"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:41
+#: xxwidgets/src/xxwidgets_file_name_bar.c:41
 msgid "Open file"
 msgstr "ফাইল খুলুন"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:42
+#: xxwidgets/src/xxwidgets_file_name_bar.c:42
 msgid "Choose folder"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:158
+#: xxwidgets/src/xxwidgets_font_options.c:177
 msgid "That font cannot be used. Pick 4..96 pt or edit above."
-msgstr ""
+msgstr "ঐ ফন্ট ব্যবহার করা যাবে না। 4..96 pt বেছে নিন বা উপরে সম্পাদনা করুন।"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:159
+#: xxwidgets/src/xxwidgets_font_options.c:178
 msgid "No font chooser now. Edit the family and size above."
+msgstr "এখন কোনো ফন্ট নির্বাচক নেই। উপরে ফ্যামিলি ও আকার সম্পাদনা করুন।"
+
+#: xxwidgets/src/xxwidgets_font_options.c:219
+#, c-format
+msgid "%u pt"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:238
+#: xxwidgets/src/xxwidgets_font_options.c:220
+msgid "default size"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:221
+msgid "default font"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:222
+msgid ", bold"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:222
+msgid ", italic"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:258
 msgid "Enter a font family and size 4..96; 0 uses the default size."
-msgstr ""
+msgstr "একটি ফন্ট ফ্যামিলি ও 4..96 আকার লিখুন; 0 ডিফল্ট আকার ব্যবহার করে।"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:374
-msgid "Edit family, size, and style, then select Preview."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Controls"
 msgstr "নিয়ন্ত্রণ"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Table views"
 msgstr "টেবিল ভিউ"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Tree views"
 msgstr "ট্রি ভিউ"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Text edits"
-msgstr ""
+msgstr "টেক্সট এডিট"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:339
+#: xxwidgets/src/xxwidgets_font_options.c:359
 msgid "Bold"
-msgstr ""
+msgstr "বোল্ড"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:340
+#: xxwidgets/src/xxwidgets_font_options.c:360
 msgid "Italic"
-msgstr ""
+msgstr "ইটালিক"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:341
-msgid "Choose"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_font_options.c:342
+#: xxwidgets/src/xxwidgets_font_options.c:362
 msgid "Default"
 msgstr "ডিফল্ট"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:348
+#: xxwidgets/src/xxwidgets_font_options.c:368
 msgid "Preview"
-msgstr ""
+msgstr "প্রিভিউ"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:31
+#: xxwidgets/src/xxwidgets_font_options.c:394
+msgid "Edit family, size, and style, then select Preview."
+msgstr "ফ্যামিলি, আকার ও শৈলী সম্পাদনা করুন, তারপর প্রিভিউ নির্বাচন করুন।"
+
+#: xxwidgets/src/xxwidgets_format_panel.c:31
 msgid "Resources"
 msgstr "রিসোর্সসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:41
+#: xxwidgets/src/xxwidgets_format_panel.c:41
 msgid "MANIFEST.MF"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:42
+#: xxwidgets/src/xxwidgets_format_panel.c:42
 msgid "AndroidManifest.xml"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:45
+#: xxwidgets/src/xxwidgets_format_panel.c:45
 msgid "Import"
 msgstr "আমদানি"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:46
+#: xxwidgets/src/xxwidgets_format_panel.c:46
 msgid "Export"
 msgstr "রপ্তানি"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:47
+#: xxwidgets/src/xxwidgets_format_panel.c:47
 msgid "Symbols"
 msgstr "প্রতীকসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "MSDOS"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "NE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "LE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "DEX"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "PE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "ELF"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "Mach-O"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:188
+#: xxwidgets/src/xxwidgets_forms.c:194
 msgid "TUI uses the terminal font; this preference is saved for GUI."
-msgstr ""
+msgstr "TUI টার্মিনালের ফন্ট ব্যবহার করে; এই পছন্দটি GUI-এর জন্য সংরক্ষিত হয়।"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:215
+#: xxwidgets/src/xxwidgets_forms.c:221
 msgid "Monospace font, automatic size."
-msgstr ""
+msgstr "মনোস্পেস ফন্ট, স্বয়ংক্রিয় আকার।"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:220
+#: xxwidgets/src/xxwidgets_forms.c:226
 msgid "Font family: up to 127 UTF-8 bytes. Size: 4..96, or 0 for automatic."
-msgstr ""
+msgstr "ফন্ট ফ্যামিলি: সর্বোচ্চ 127 UTF-8 বাইট। আকার: 4..96, বা স্বয়ংক্রিয়র জন্য 0।"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:228
+#: xxwidgets/src/xxwidgets_forms.c:234
 msgid "Edit the font family and point size above; 0 selects automatic size."
-msgstr ""
+msgstr "উপরে ফন্ট ফ্যামিলি ও পয়েন্ট আকার সম্পাদনা করুন; 0 স্বয়ংক্রিয় আকার নির্বাচন করে।"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:330
+#: xxwidgets/src/xxwidgets_forms.c:337
 msgid "One of the values is too long. Shorten it and choose OK."
-msgstr ""
+msgstr "একটি মান খুব দীর্ঘ। এটি ছোট করে ঠিক আছে বেছে নিন।"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:383
+#: xxwidgets/src/xxwidgets_forms.c:391
 msgid "No items."
-msgstr ""
+msgstr "কোনো আইটেম নেই।"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:399
+#: xxwidgets/src/xxwidgets_forms.c:407
 msgid "Select an item, then choose OK."
-msgstr ""
+msgstr "একটি আইটেম নির্বাচন করুন, তারপর ঠিক আছে বেছে নিন।"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:432
+#: xxwidgets/src/xxwidgets_forms.c:440
 msgid "Select bytes"
-msgstr ""
+msgstr "বাইট নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:493
+#: xxwidgets/src/xxwidgets_forms.c:501
 msgid "Select block"
-msgstr ""
+msgstr "ব্লক নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:548
+#: xxwidgets/src/xxwidgets_forms.c:563
 msgid "Run"
 msgstr "চালান"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:652
+#: xxwidgets/src/xxwidgets_forms.c:700
 msgid "Arrow keys move; Enter selects; Tab changes focus"
+msgstr "তীর কী দিয়ে সরান; Enter নির্বাচন করে; Tab ফোকাস বদলায়"
+
+#: xxwidgets/src/xxwidgets_forms.c:761
+msgid "Actions"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_hash.c:162
-msgid "Select a hash"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hash.c:162
-msgid "No hashes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hash.c:55
+#: xxwidgets/src/xxwidgets_hash.c:55
 msgid "Hashes"
-msgstr ""
+msgstr "হ্যাশসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_hash.c:55
+#: xxwidgets/src/xxwidgets_hash.c:55
 msgid "Copy selected"
-msgstr ""
+msgstr "নির্বাচিত কপি করুন"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:385
-msgid "Dump to file"
-msgstr "ফাইলে ডাম্প করুন"
+#: xxwidgets/src/xxwidgets_hash.c:55
+msgid "Select a hash"
+msgstr "একটি হ্যাশ নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:386
-msgid "Beginning"
-msgstr ""
+#: xxwidgets/src/xxwidgets_hash.c:126
+msgid "hash"
+msgid_plural "hashes"
+msgstr[0] "হ্যাশ"
+msgstr[1] "হ্যাশসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:387
-msgid "End"
-msgstr "শেষ"
+#: xxwidgets/src/xxwidgets_hash.c:127
+msgid "Whole file"
+msgstr "সম্পূর্ণ ফাইল"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:388
-msgid "Selection start"
-msgstr ""
+#: xxwidgets/src/xxwidgets_hash.c:162
+msgid "No hashes"
+msgstr "কোনো হ্যাশ নেই"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:389
-msgid "Selection end"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:391
-msgid "Row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:392
-msgid "Clear"
-msgstr "পরিষ্কার করুন"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:394
-msgid "Text"
-msgstr "টেক্সট"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:395
-msgid "C array"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:397
-msgid "Insert bytes..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:398
-msgid "Delete selected bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:399
-msgid "Undo"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:400
-msgid "Redo"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:401
-msgid "Overwrite bytes..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:402
-msgid "Paste bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:403
-msgid "Cut bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:404
-msgid "Insert pasted bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Go to"
-msgstr "যান"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Select"
-msgstr "নির্বাচন করুন"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Copy"
-msgstr "কপি"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Edit"
-msgstr "সম্পাদনা"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
-msgid "Base"
-msgstr "বেস"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
-msgid "Location"
-msgstr "অবস্থান"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:436
-msgid "Width"
-msgstr "প্রস্থ"
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "8 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "16 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "24 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "32 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "48 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "64 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Bytes per row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Editable"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Bold non-zero"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Hex font"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Point size"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "0 = automatic; 4..96 pt"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Show colons in addresses"
-msgstr "ঠিকানায় কোলন দেখান"
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2450
-msgid "Dump selected bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2453
-msgid "Output file:"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2457
-msgid "Replace existing file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:201
-msgid "Read only"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:205
-msgid "Selection"
-msgstr "নির্বাচন"
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:206
-msgid "Window"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:208
-msgid "Empty file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:393
-msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:427
-msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:435
-msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:122
-msgid "Encoding"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:126
-msgid "Copy hex"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:127
-msgid "Copy text"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:128
-msgid "Save selection"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:129
-msgid "Hex bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:130
-msgid "Choose a file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_imports.c:70
+#: xxwidgets/src/xxwidgets_imports.c:70
 msgid "No import selected"
-msgstr ""
+msgstr "কোনো ইমপোর্ট নির্বাচিত নয়"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:122
+#: xxwidgets/src/xxwidgets_imports.c:116
+msgid "import"
+msgid_plural "imports"
+msgstr[0] "ইমপোর্ট"
+msgstr[1] "ইমপোর্টসমূহ"
+
+#: xxwidgets/src/xxwidgets_imports.c:122
 msgid "Select an import"
-msgstr ""
+msgstr "একটি ইমপোর্ট নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:122
+#: xxwidgets/src/xxwidgets_imports.c:122
 msgid "No imports match"
-msgstr ""
+msgstr "কোনো ইমপোর্ট মেলে না"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:389
-msgid "Cannot copy that many imports"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_imports.c:167
+#: xxwidgets/src/xxwidgets_imports.c:167
 msgid "Imports"
-msgstr ""
+msgstr "ইমপোর্টসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:808
-msgid "Cannot read file data; reload or choose another region."
-msgstr ""
+#: xxwidgets/src/xxwidgets_imports.c:389
+msgid "Cannot copy that many imports"
+msgstr "এত ইমপোর্ট কপি করা যাচ্ছে না"
 
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
-msgid "Save Memory Map"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
-msgid "Dump region"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:874
-msgid "Searching file data..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:409
-msgid "Show all"
-msgstr "সব দেখান"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:413
-msgid "Readonly"
-msgstr "শুধুমাত্র পাঠযোগ্য"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:421
-msgid "Virtual address"
-msgstr "ভার্চুয়াল ঠিকানা"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:425
-msgid "Relative virtual address"
-msgstr "আপেক্ষিক ভার্চুয়াল ঠিকানা"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:431
-msgid "No file data at this location"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:435
-msgid "Memory Map"
-msgstr "মেমরি ম্যাপ"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map_export.c:472
-msgid "Dump all memory map regions"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Buffer size"
 msgstr "বাফার আকার"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "File buffer size"
 msgstr "File buffer size"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Use SSE2"
-msgstr ""
+msgstr "SSE2 ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Use AVX2"
-msgstr ""
+msgstr "AVX2 ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use SSE4.2"
-msgstr ""
+msgstr "SSE4.2 ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use AES"
-msgstr ""
+msgstr "AES ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use SHA"
-msgstr ""
+msgstr "SHA ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use VPCLMULQDQ"
-msgstr ""
+msgstr "VPCLMULQDQ ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm NEON"
-msgstr ""
+msgstr "Arm NEON ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm CRC32"
-msgstr ""
+msgstr "Arm CRC32 ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm AES/SHA"
-msgstr ""
+msgstr "Arm AES/SHA ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm Dot Product"
-msgstr ""
+msgstr "Arm Dot Product ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+#: xxwidgets/src/xxwidgets_optimization_options.c:339
 msgid "Use Arm PMULL"
-msgstr ""
+msgstr "Arm PMULL ব্যবহার করুন"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+#: xxwidgets/src/xxwidgets_optimization_options.c:339
 msgid "CPU acceleration"
-msgstr ""
+msgstr "CPU ত্বরণ"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:188
+#: xxwidgets/src/xxwidgets_options_pages.c:189
 msgid "This action is not available here."
-msgstr ""
+msgstr "এই কাজটি এখানে উপলব্ধ নয়।"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:189
+#: xxwidgets/src/xxwidgets_options_pages.c:190
 msgid "This action was refused; check the values here."
-msgstr ""
+msgstr "এই কাজটি প্রত্যাখ্যাত হয়েছে; এখানকার মানগুলো পরীক্ষা করুন।"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:190
+#: xxwidgets/src/xxwidgets_options_pages.c:191
 msgid "Close the other window first, then try again."
-msgstr ""
+msgstr "প্রথমে অন্য উইন্ডোটি বন্ধ করুন, তারপর আবার চেষ্টা করুন।"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:191
+#: xxwidgets/src/xxwidgets_options_pages.c:192
 msgid "This action failed; nothing was changed."
-msgstr ""
+msgstr "এই কাজটি ব্যর্থ হয়েছে; কিছুই পরিবর্তন হয়নি।"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:224
+#: xxwidgets/src/xxwidgets_options_pages.c:225
 msgid "Cannot apply these settings."
-msgstr ""
+msgstr "এই সেটিংস প্রয়োগ করা যাচ্ছে না।"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:523
+#: xxwidgets/src/xxwidgets_options_pages.c:524
 msgid "Cannot read the optimization settings."
-msgstr ""
+msgstr "অপ্টিমাইজেশন সেটিংস পড়া যাচ্ছে না।"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:562
+#: xxwidgets/src/xxwidgets_options_pages.c:563
 msgid "Applies to Hex views opened after OK."
-msgstr ""
+msgstr "ঠিক আছে চাপার পরে খোলা হেক্স ভিউতে প্রযোজ্য।"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:577
+#: xxwidgets/src/xxwidgets_options_pages.c:578
 msgid "Choose font"
-msgstr ""
+msgstr "ফন্ট বেছে নিন"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:831
+#: xxwidgets/src/xxwidgets_options_pages.c:832
 msgid "Cannot change the context menu. Check permissions and the application path."
-msgstr ""
+msgstr "কনটেক্সট মেনু পরিবর্তন করা যাচ্ছে না। অনুমতি ও অ্যাপ্লিকেশনের পাথ পরীক্ষা করুন।"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:879
+#: xxwidgets/src/xxwidgets_options_pages.c:880
 msgid "Scan after open"
 msgstr "খোলার পর স্ক্যান করুন"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:1125
+#: xxwidgets/src/xxwidgets_options_pages.c:1126
 #, c-format
 msgid "%s: the text is too long."
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_process.c:336
+#: xxwidgets/src/xxwidgets_process.c:336
 msgid "Working..."
-msgstr ""
+msgstr "কাজ চলছে..."
 
-#: dep/xxwidgets/src/xxwidgets_recent_files.c:184
+#: xxwidgets/src/xxwidgets_recent_files.c:207
 msgid "Clear recent files"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:76
+#: xxwidgets/src/xxwidgets_resources.c:76
 msgid "No resource selected"
-msgstr ""
+msgstr "কোনো রিসোর্স নির্বাচিত নয়"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:124
+#: xxwidgets/src/xxwidgets_resources.c:119
+msgid "resource"
+msgid_plural "resources"
+msgstr[0] "রিসোর্স"
+msgstr[1] "রিসোর্সসমূহ"
+
+#: xxwidgets/src/xxwidgets_resources.c:124
 msgid "Select a resource"
-msgstr ""
+msgstr "একটি রিসোর্স নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:124
+#: xxwidgets/src/xxwidgets_resources.c:124
 msgid "No resources match"
-msgstr ""
+msgstr "কোনো রিসোর্স মেলে না"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:417
+#: xxwidgets/src/xxwidgets_resources.c:417
 msgid "Cannot copy that many resources"
-msgstr ""
+msgstr "এত রিসোর্স কপি করা যাচ্ছে না"
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:45
+#: xxwidgets/src/xxwidgets_result_dialog.c:92
+msgid "Copy"
+msgstr "কপি"
+
+#: xxwidgets/src/xxwidgets_script_panel.c:45
 msgid "Script"
 msgstr "স্ক্রিপ্ট"
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:46
+#: xxwidgets/src/xxwidgets_script_panel.c:46
 msgid "Settings"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:47
+#: xxwidgets/src/xxwidgets_script_panel.c:47
 msgid "Output directory"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:164
+#: xxwidgets/src/xxwidgets_script_panel.c:164
 msgid "Set"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:169
+#: xxwidgets/src/xxwidgets_script_panel.c:169
 msgid "Store this value (Return)"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:170
+#: xxwidgets/src/xxwidgets_script_panel.c:170
 msgid "Set every setting to its default"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_search.c:377
-msgid "Find"
-msgstr "খুঁজুন"
-
-#: dep/xxwidgets/src/xxwidgets_search.c:380
-msgid "Find All"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_search.c:118
+#: xxwidgets/src/xxwidgets_search.c:118
 msgid "Check the search settings."
-msgstr ""
+msgstr "অনুসন্ধানের সেটিংস পরীক্ষা করুন।"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:121
+#: xxwidgets/src/xxwidgets_search.c:121
 msgid "Pattern is too long (maximum 4095 UTF-8 bytes)."
-msgstr ""
+msgstr "প্যাটার্ন খুব দীর্ঘ (সর্বোচ্চ 4095 UTF-8 বাইট)।"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:124
+#: xxwidgets/src/xxwidgets_search.c:124
 msgid "Encoding name is too long (maximum 63 UTF-8 bytes)."
-msgstr ""
+msgstr "এনকোডিংয়ের নাম খুব দীর্ঘ (সর্বোচ্চ 63 UTF-8 বাইট)।"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:137
+#: xxwidgets/src/xxwidgets_search.c:137
 msgid "Enter offsets, length, and alignment in decimal or 0x hexadecimal."
-msgstr ""
+msgstr "অফসেট, দৈর্ঘ্য ও অ্যালাইনমেন্ট দশমিকে বা 0x হেক্সাডেসিমালে লিখুন।"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:142
+#: xxwidgets/src/xxwidgets_search.c:142
 msgid "Alignment must be at least 1."
-msgstr ""
+msgstr "অ্যালাইনমেন্ট কমপক্ষে 1 হতে হবে।"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:144
+#: xxwidgets/src/xxwidgets_search.c:144
 msgid "The search range exceeds the maximum source offset."
-msgstr ""
+msgstr "অনুসন্ধানের পরিসর সর্বোচ্চ সোর্স অফসেট ছাড়িয়ে গেছে।"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:145
+#: xxwidgets/src/xxwidgets_search.c:145
 msgid "Enter an encoding name, for example UTF-8."
-msgstr ""
+msgstr "একটি এনকোডিংয়ের নাম লিখুন, যেমন UTF-8।"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:225
+#: xxwidgets/src/xxwidgets_search.c:225
 msgid "Search backward"
-msgstr ""
+msgstr "পিছনের দিকে অনুসন্ধান"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:226
+#: xxwidgets/src/xxwidgets_search.c:226
 msgid "Wrap at source boundaries"
-msgstr ""
+msgstr "সোর্সের সীমানায় ঘুরে যান"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:227
+#: xxwidgets/src/xxwidgets_search.c:227
 msgid "Selection only"
-msgstr ""
+msgstr "শুধু নির্বাচন"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:228
+#: xxwidgets/src/xxwidgets_search.c:228
 msgid "Case sensitive"
-msgstr ""
+msgstr "কেস সংবেদনশীল"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:232
+#: xxwidgets/src/xxwidgets_search.c:232
 msgid "Search pattern"
-msgstr ""
+msgstr "অনুসন্ধান প্যাটার্ন"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:233
+#: xxwidgets/src/xxwidgets_search.c:233
 msgid "Search mode"
-msgstr ""
+msgstr "অনুসন্ধান মোড"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:235
+#: xxwidgets/src/xxwidgets_search.c:234
+msgid "Encoding"
+msgstr "এনকোডিং"
+
+#: xxwidgets/src/xxwidgets_search.c:235
 msgid "Start offset"
-msgstr ""
+msgstr "শুরুর অফসেট"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:236
+#: xxwidgets/src/xxwidgets_search.c:236
 msgid "Length"
 msgstr "দৈর্ঘ্য"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:237
+#: xxwidgets/src/xxwidgets_search.c:237
 msgid "Alignment"
-msgstr ""
+msgstr "অ্যালাইনমেন্ট"
 
-#: dep/xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
+#: xxwidgets/src/xxwidgets_search.c:382
+msgid "Find"
+msgstr "খুঁজুন"
+
+#: xxwidgets/src/xxwidgets_search.c:385
+msgid "Find All"
+msgstr "সব খুঁজুন"
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
 msgid "Shortcut"
 msgstr "শর্টকাট"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:82
+#: xxwidgets/src/xxwidgets_strings.c:82
 msgid "No string selected"
-msgstr ""
+msgstr "কোনো স্ট্রিং নির্বাচিত নয়"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:265
+#: xxwidgets/src/xxwidgets_strings.c:181
+msgid "string"
+msgid_plural "strings"
+msgstr[0] "স্ট্রিং"
+msgstr[1] "স্ট্রিংসমূহ"
+
+#: xxwidgets/src/xxwidgets_strings.c:265
 msgid "0 / 0 strings"
-msgstr ""
+msgstr "0 / 0 স্ট্রিং"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:265
+#: xxwidgets/src/xxwidgets_strings.c:265
 msgid "View"
 msgstr "ভিউ"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:266
+#: xxwidgets/src/xxwidgets_strings.c:266
 msgid "Save CSV"
-msgstr ""
+msgstr "CSV সংরক্ষণ করুন"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:267
+#: xxwidgets/src/xxwidgets_strings.c:267
 msgid "String"
 msgstr "স্ট্রিং"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:88
+#: xxwidgets/src/xxwidgets_strings_dialog.c:88
 msgid "Saving strings"
-msgstr ""
+msgstr "স্ট্রিং সংরক্ষণ করা হচ্ছে"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:105
+#: xxwidgets/src/xxwidgets_strings_dialog.c:105
 msgid "Searching strings"
-msgstr ""
+msgstr "স্ট্রিং অনুসন্ধান করা হচ্ছে"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:316
+#: xxwidgets/src/xxwidgets_strings_dialog.c:316
 msgid "Rows"
-msgstr ""
+msgstr "সারিসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:320
+#: xxwidgets/src/xxwidgets_strings_dialog.c:320
 msgid "Search applies options and filters to the complete source"
-msgstr ""
+msgstr "অনুসন্ধান সম্পূর্ণ সোর্সে বিকল্প ও ফিল্টার প্রয়োগ করে"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:446
+#: xxwidgets/src/xxwidgets_strings_dialog.c:446
 msgid "Save filtered strings as CSV"
-msgstr ""
+msgstr "ফিল্টার করা স্ট্রিং CSV হিসেবে সংরক্ষণ করুন"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:458
+#: xxwidgets/src/xxwidgets_strings_dialog.c:458
 msgid "Cannot save CSV"
-msgstr ""
+msgstr "CSV সংরক্ষণ করা যাচ্ছে না"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:459
+#: xxwidgets/src/xxwidgets_strings_dialog.c:459
 msgid "Save cancelled"
-msgstr ""
+msgstr "সংরক্ষণ বাতিল"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:460
+#: xxwidgets/src/xxwidgets_strings_dialog.c:460
 msgid "CSV saved"
-msgstr ""
+msgstr "CSV সংরক্ষিত"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:474
+#: xxwidgets/src/xxwidgets_strings_dialog.c:474
 msgid "Cannot read search options"
-msgstr ""
+msgstr "অনুসন্ধানের বিকল্পসমূহ পড়া যাচ্ছে না"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:477
+#: xxwidgets/src/xxwidgets_strings_dialog.c:477
 msgid "Minimum length must be an integer of at least 2"
-msgstr ""
+msgstr "ন্যূনতম দৈর্ঘ্য কমপক্ষে 2 এর একটি পূর্ণসংখ্যা হতে হবে"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:498
+#: xxwidgets/src/xxwidgets_strings_dialog.c:498
 msgid "Select ANSI or Unicode before searching"
-msgstr ""
+msgstr "অনুসন্ধানের আগে ANSI বা ইউনিকোড নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:503
+#: xxwidgets/src/xxwidgets_strings_dialog.c:503
 msgid "Regular expression exceeds 1023 UTF-8 bytes"
-msgstr ""
+msgstr "রেগুলার এক্সপ্রেশন 1023 UTF-8 বাইট ছাড়িয়ে গেছে"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:512
+#: xxwidgets/src/xxwidgets_strings_dialog.c:512
 msgid "Select a valid format and memory map"
-msgstr ""
+msgstr "একটি বৈধ ফরম্যাট ও মেমরি ম্যাপ নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:578
+#: xxwidgets/src/xxwidgets_strings_dialog.c:578
 msgid "Search complete"
-msgstr ""
+msgstr "অনুসন্ধান সম্পন্ন"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:583
+#: xxwidgets/src/xxwidgets_strings_dialog.c:583
 msgid "Search cancelled; previous results retained"
-msgstr ""
+msgstr "অনুসন্ধান বাতিল; আগের ফলাফল রাখা হয়েছে"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:585
+#: xxwidgets/src/xxwidgets_strings_dialog.c:585
 msgid "Cannot search strings: invalid expression or options"
-msgstr ""
+msgstr "স্ট্রিং অনুসন্ধান করা যাচ্ছে না: অবৈধ এক্সপ্রেশন বা বিকল্প"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:586
+#: xxwidgets/src/xxwidgets_strings_dialog.c:586
 msgid "Cannot search strings"
-msgstr ""
+msgstr "স্ট্রিং অনুসন্ধান করা যাচ্ছে না"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:606
+#: xxwidgets/src/xxwidgets_strings_dialog.c:606
 msgid "ANSI"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:607
+#: xxwidgets/src/xxwidgets_strings_dialog.c:607
 msgid "Unicode"
 msgstr "ইউনিকোড"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:608
+#: xxwidgets/src/xxwidgets_strings_dialog.c:608
 msgid "Null-terminated"
 msgstr "নাল-টার্মিনেটেড"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:609
+#: xxwidgets/src/xxwidgets_strings_dialog.c:609
 msgid "Links"
 msgstr "লিঙ্কসমূহ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:610
+#: xxwidgets/src/xxwidgets_strings_dialog.c:610
 msgid "Minimum length"
-msgstr ""
+msgstr "ন্যূনতম দৈর্ঘ্য"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:612
+#: xxwidgets/src/xxwidgets_strings_dialog.c:612
 msgid "RegExp"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:748
+#: xxwidgets/src/xxwidgets_strings_dialog.c:748
 msgid "View preview"
-msgstr ""
+msgstr "প্রিভিউ দেখুন"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:749
+#: xxwidgets/src/xxwidgets_strings_dialog.c:749
 msgid "Copy preview"
-msgstr ""
+msgstr "প্রিভিউ কপি করুন"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:750
+#: xxwidgets/src/xxwidgets_strings_dialog.c:750
 msgid "Row text is a preview; Save exports complete strings"
-msgstr ""
+msgstr "সারির টেক্সট একটি প্রিভিউ; সংরক্ষণ করুন সম্পূর্ণ স্ট্রিং এক্সপোর্ট করে"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+#: xxwidgets/src/xxwidgets_strings_dialog.c:781
 msgid "Decoded string preview"
-msgstr ""
+msgstr "ডিকোড করা স্ট্রিংয়ের প্রিভিউ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+#: xxwidgets/src/xxwidgets_strings_dialog.c:781
 msgid "Decoded string"
-msgstr ""
+msgstr "ডিকোড করা স্ট্রিং"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:70
+#: xxwidgets/src/xxwidgets_symbols.c:70
 msgid "No symbol selected"
-msgstr ""
+msgstr "কোনো প্রতীক নির্বাচিত নয়"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+#: xxwidgets/src/xxwidgets_symbols.c:108
+msgid "symbol"
+msgid_plural "symbols"
+msgstr[0] "প্রতীক"
+msgstr[1] "প্রতীকসমূহ"
+
+#: xxwidgets/src/xxwidgets_symbols.c:113
 msgid "Select a symbol"
-msgstr ""
+msgstr "একটি প্রতীক নির্বাচন করুন"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+#: xxwidgets/src/xxwidgets_symbols.c:113
 msgid "No symbols match"
-msgstr ""
+msgstr "কোনো প্রতীক মেলে না"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:425
+#: xxwidgets/src/xxwidgets_symbols.c:425
 msgid "Cannot copy that many symbols"
-msgstr ""
+msgstr "এত প্রতীক কপি করা যাচ্ছে না"
 
-#: dep/xxwidgets/src/xxwidgets_treeview.c:688
+#: xxwidgets/src/xxwidgets_treeview.c:688
 msgid "more"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:187
-msgid "Toggle"
-msgstr "টগল"
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:188
-msgid "Check shown"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:189
-msgid "Uncheck shown"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "On"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "Category"
-msgstr ""
+msgstr "বিভাগ"
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "Presets"
 msgstr ""
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/xxwidgets_type_picker.c:187
+msgid "Toggle"
+msgstr "টগল"
+
+#: xxwidgets/src/xxwidgets_type_picker.c:188
+msgid "Check shown"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_type_picker.c:189
+msgid "Uncheck shown"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+msgid "Undo"
+msgstr "পূর্বাবস্থায় ফেরান"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+msgid "Redo"
+msgstr "পুনরায় করুন"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Cut"
-msgstr ""
+msgstr "কাট"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Paste"
-msgstr ""
+msgstr "পেস্ট"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Select All"
-msgstr ""
+msgstr "সব নির্বাচন করুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2807
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2844
 #, c-format
 msgid "Hide %s"
-msgstr ""
+msgstr "%s লুকান"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2809
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2846
 msgid "Hide Others"
-msgstr ""
+msgstr "অন্যগুলো লুকান"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2812
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2849
 msgid "Show All"
 msgstr "সব দেখান"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2815
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2852
 #, c-format
 msgid "Quit %s"
-msgstr ""
+msgstr "%s বন্ধ করুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2839
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2858
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2874
+msgid "Window"
+msgstr "উইন্ডো"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2876
 msgid "Minimize"
-msgstr ""
+msgstr "ছোট করুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2840
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2877
 msgid "Zoom"
 msgstr "জুম"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3242
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3279
 msgid "DIE signature source editor"
-msgstr ""
+msgstr "DIE স্বাক্ষর সোর্স সম্পাদক"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3243
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3280
 msgid "JavaScript signature editor. Tab indents; Control-Tab moves focus."
-msgstr ""
+msgstr "JavaScript স্বাক্ষর সম্পাদক। Tab ইনডেন্ট করে; Control-Tab ফোকাস সরায়।"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3252
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3289
 msgid "Source code"
 msgstr "সোর্স কোড"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3356
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3393
 msgid "File overview"
-msgstr ""
+msgstr "ফাইলের সারসংক্ষেপ"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3357
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3394
 msgid "File overview: click or drag to go to a file offset"
-msgstr ""
+msgstr "ফাইলের সারসংক্ষেপ: ফাইল অফসেটে যেতে ক্লিক বা টেনে আনুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
 msgid "Binary canvas. Arrow keys select pixels."
-msgstr ""
+msgstr "বাইনারি ক্যানভাস। তীর কী পিক্সেল নির্বাচন করে।"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
 msgid "Resizable panel splitter"
-msgstr ""
+msgstr "আকার পরিবর্তনযোগ্য প্যানেল বিভাজক"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3373
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3410
 msgid "Entropy diagram. Click for sample details."
+msgstr "এনট্রপি চিত্র। নমুনার বিবরণের জন্য ক্লিক করুন।"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Controls font"
+msgstr "নিয়ন্ত্রণের ফন্ট"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Table views font"
+msgstr "টেবিল ভিউয়ের ফন্ট"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Tree views font"
+msgstr "ট্রি ভিউয়ের ফন্ট"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Text edits font"
+msgstr "টেক্সট এডিটের ফন্ট"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Hex views font"
+msgstr "হেক্স ভিউয়ের ফন্ট"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Disasm views font"
+msgstr "ডিসঅ্যাসেম্বলি ভিউয়ের ফন্ট"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy address"
 msgstr ""
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:3677
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy address range"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy selection size"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1504
+msgid "Follow in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1505
+msgid "Follow in Disasm"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1506
+msgid "Follow in Stack"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1507
+msgid "Show stack slot in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1509
+msgid "Find register..."
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1509
+msgid "Go to address..."
+msgstr "ঠিকানায় যান..."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1511
+msgid "Go to PC"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1512
+msgid "Go to FP"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1513
+msgid "Go to SP"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1514
+msgid "Forward"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1515
+msgid "Back"
+msgstr "পিছনে"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1516
+msgid "Find in Hex..."
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1517
+msgid "Next match"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1518
+msgid "Previous match"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1519
+msgid "Next changed byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1520
+msgid "Previous changed byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1521
+msgid "Copy changes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1522
+msgid "Follow operand"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1523
+msgid "Follow operand in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1524
+msgid "Follow operand in Disasm"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1525
+msgid "Copy operand address"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1526
+msgid "Edit value..."
+msgstr "Edit Value..."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1527
+msgid "Increment"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1528
+msgid "Decrement"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1529
+msgid "Add bookmark"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1530
+msgid "Copy module + offset"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1531
+msgid "Run to Cursor"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1532
+msgid "Toggle breakpoint"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Hexadecimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Signed decimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Unsigned decimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex bytes"
+msgstr "হেক্স বাইট"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 16-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 32-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 64-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1965
+msgid "Float32"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1965
+msgid "Float64"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Carry"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Even parity of the low byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Auxiliary carry"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Zero"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Sign"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Single-step trap"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "Interrupt enable"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "String operation direction"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "Signed overflow"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "I/O privilege level"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "Nested task"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "Resume"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Virtual 8086 mode"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Alignment check"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Virtual interrupt flag"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2050
+msgid "Virtual interrupt pending"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2050
+msgid "Identification"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2051
+msgid "Negative"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2052
+msgid "Cumulative saturation"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2052
+msgid "Greater than or equal flags"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "Asynchronous abort mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "IRQ mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "FIQ mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Thumb state"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Processor mode"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Debug exception mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2055
+msgid "Exception level"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2055
+msgid "Stack pointer selection"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2062
+msgid "T — Trace"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2063
+msgid "S — Supervisor"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2064
+msgid "IPL — Interrupt priority mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2065
+msgid "X — Extend"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2106
+msgid "Hex high to low, floats low to high"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy line"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy bytes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy instruction"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy comment"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy register"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy value"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy string"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible listing"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible instructions"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible bytes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2264
+msgid "Copy all registers"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2264
+msgid "Copy changed registers"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2265
+msgid "Copy all stack words"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2265
+msgid "Copy changed stack words"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2396
+msgid "Copy value details"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:4758
 msgid "Up one folder (Backspace)"
-msgstr ""
+msgstr "এক ফোল্ডার উপরে (Backspace)"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4449
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5584
 msgid "Save File"
 msgstr "ফাইল সংরক্ষণ করুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4450
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5585
 msgid "Select Folder"
-msgstr ""
+msgstr "ফোল্ডার নির্বাচন করুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4451
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5586
 msgid "Open File"
 msgstr "ফাইল খুলুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4456
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5591
 msgid "_Cancel"
-msgstr ""
+msgstr "_বাতিল"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4457
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5592
 msgid "_Save"
-msgstr ""
+msgstr "_সংরক্ষণ করুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4458
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5593
 msgid "_Select"
-msgstr ""
+msgstr "_নির্বাচন করুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4459
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5594
 msgid "_Open"
-msgstr ""
+msgstr "_খুলুন"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Controls font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Table views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Tree views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Text edits font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Hex views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Disasm views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_win32.c:5967
+#: xxwidgets/src/backends/xxwidgets_win32.c:6029
 msgid "The value copied to clipboard"
 msgstr "মানটি ক্লিপবোর্ডে কপি করা হয়েছে"
 
-#: dep/xxwidgets/src/backends/xxwidgets_win32.c:6343
+#: xxwidgets/src/backends/xxwidgets_win32.c:6405
 msgid "Check updates"
+msgstr "আপডেট পরীক্ষা করুন"
+
+#: xxwidgets/src/debugger/xxwidgets_debugger_project_dialog.c:317
+msgid "Program"
 msgstr ""
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
 msgid "Start/Continue"
-msgstr ""
+msgstr "শুরু/চালিয়ে যান"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
 msgid "Pause"
 msgstr "বিরতি"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
 msgid "Stop"
 msgstr "থামুন"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
 msgid "Into"
-msgstr ""
+msgstr "ভিতরে"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
 msgid "Over"
-msgstr ""
+msgstr "উপর দিয়ে"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
 msgid "Out"
-msgstr ""
+msgstr "বাইরে"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
 msgid "Toggle BP"
-msgstr ""
+msgstr "BP টগল করুন"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
 msgid "Clear BPs"
-msgstr ""
+msgstr "BP পরিষ্কার করুন"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
 msgid "Source"
-msgstr ""
+msgstr "সোর্স"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
 msgid "Call stack"
-msgstr ""
+msgstr "কল স্ট্যাক"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
 msgid "Locals"
-msgstr ""
+msgstr "স্থানীয় ভেরিয়েবল"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
 msgid "Watches"
-msgstr ""
+msgstr "ওয়াচ"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
 msgid "Ready"
-msgstr ""
+msgstr "প্রস্তুত"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
-msgid "Saving DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
-msgid "Unsaved changes. Close again to discard them."
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
-msgid "Unsaved changes. Choose again to discard them."
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
-msgid "Discard the unsaved signature changes"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
-msgid "Unsaved signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
-msgid "Open DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
-msgid "Save DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
-msgid "Replace the existing file"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
-msgid "Confirm signature replacement"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
-msgid "Open"
-msgstr "খুলুন"
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
-msgid "Save As"
-msgstr "হিসাবে সংরক্ষণ করুন"
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Read-only"
-msgstr ""
+msgstr "শুধুমাত্র পাঠযোগ্য"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Find next"
-msgstr ""
+msgstr "পরবর্তী খুঁজুন"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Clear result"
 msgstr "ফলাফল পরিষ্কার করুন"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:635
-msgid "Error"
-msgstr "ত্রুটি"
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
+msgid "Saving DIE signature"
+msgstr "DIE স্বাক্ষর সংরক্ষণ করা হচ্ছে"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:678
-msgid "File errors"
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
+msgid "Unsaved changes. Close again to discard them."
+msgstr "অসংরক্ষিত পরিবর্তন। বাতিল করতে আবার বন্ধ করুন।"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
+msgid "Unsaved changes. Choose again to discard them."
+msgstr "অসংরক্ষিত পরিবর্তন। বাতিল করতে আবার বেছে নিন।"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
+msgid "Discard the unsaved signature changes"
+msgstr "অসংরক্ষিত স্বাক্ষর পরিবর্তন বাতিল করুন"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
+msgid "Unsaved signature"
+msgstr "অসংরক্ষিত স্বাক্ষর"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Open DIE signature"
+msgstr "DIE স্বাক্ষর খুলুন"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Save DIE signature"
+msgstr "DIE স্বাক্ষর সংরক্ষণ করুন"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
+msgid "Replace the existing file"
+msgstr "বিদ্যমান ফাইলটি প্রতিস্থাপন করুন"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
+msgid "Confirm signature replacement"
+msgstr "স্বাক্ষর প্রতিস্থাপন নিশ্চিত করুন"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:120
+msgid "Linear disassembly"
+msgstr "লিনিয়ার ডিসঅ্যাসেম্বলি"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:120
+msgid "End of file"
+msgstr "ফাইলের শেষ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:121
+msgid "row"
+msgid_plural "rows"
+msgstr[0] "সারি"
+msgstr[1] "সারিসমূহ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:203
+msgid "Refresh"
+msgstr "রিফ্রেশ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:208
+msgid "Select a mode"
+msgstr "একটি মোড নির্বাচন করুন"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:251
+msgid "Choose an instruction mode for this file."
+msgstr "এই ফাইলের জন্য একটি নির্দেশনা মোড বেছে নিন।"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:371
+msgid "Choose a supported instruction mode."
+msgstr "একটি সমর্থিত নির্দেশনা মোড বেছে নিন।"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:372
+msgid "Cannot read/decode that offset; previous page retained."
+msgstr "ঐ অফসেট পড়া/ডিকোড করা যাচ্ছে না; আগের পৃষ্ঠা রাখা হয়েছে।"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:59
+msgid "Arrows"
+msgstr "তীরচিহ্ন"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:60
+msgid "Arrows Selected"
+msgstr "তীরচিহ্ন নির্বাচিত"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:61
+msgid "registers"
+msgstr "রেজিস্টারসমূহ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:62
+msgid "Numbers"
+msgstr "সংখ্যাসমূহ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:63
+msgid "instruction"
+msgstr "নির্দেশনা"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:64
+msgid "Refs"
+msgstr "রেফারেন্স"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:65
+msgid "Currentip"
+msgstr "বর্তমান IP"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:66
+msgid "x86 registers General"
+msgstr "x86 রেজিস্টার সাধারণ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:67
+msgid "x86 registers Stack"
+msgstr "x86 রেজিস্টার স্ট্যাক"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:68
+msgid "x86 registers Segment"
+msgstr "x86 রেজিস্টার সেগমেন্ট"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:69
+msgid "x86 registers Debug"
+msgstr "x86 রেজিস্টার ডিবাগ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:70
+msgid "x86 registers Ip"
+msgstr "x86 রেজিস্টার Ip"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:71
+msgid "x86 registers Flags"
+msgstr "x86 রেজিস্টার ফ্ল্যাগ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:72
+msgid "x86 registers Fpu"
+msgstr "x86 রেজিস্টার Fpu"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:73
+msgid "x86 registers Xmm"
+msgstr "x86 রেজিস্টার Xmm"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:74
+msgid "x86 registers Ymm"
+msgstr "x86 রেজিস্টার Ymm"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:75
+msgid "x86 registers Zmm"
+msgstr "x86 রেজিস্টার Zmm"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:76
+msgid "x86 instruction Call"
+msgstr "x86 নির্দেশনা Call"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:77
+msgid "x86 instruction Ret"
+msgstr "x86 নির্দেশনা Ret"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:78
+msgid "x86 instruction Nop"
+msgstr "x86 নির্দেশনা Nop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:79
+msgid "x86 instruction Push"
+msgstr "x86 নির্দেশনা Push"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:80
+msgid "x86 instruction Pop"
+msgstr "x86 নির্দেশনা Pop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:81
+msgid "x86 instruction Cond Jmp"
+msgstr "x86 নির্দেশনা Cond Jmp"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:82
+msgid "x86 instruction Jmp"
+msgstr "x86 নির্দেশনা Jmp"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:83
+msgid "x86 instruction Int3"
+msgstr "x86 নির্দেশনা Int3"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:84
+msgid "x86 instruction Syscall"
+msgstr "x86 নির্দেশনা Syscall"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:85
+msgid "ARM registers General"
+msgstr "ARM রেজিস্টার সাধারণ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:86
+msgid "ARM registers Stack"
+msgstr "ARM রেজিস্টার স্ট্যাক"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:87
+msgid "ARM instruction Branch"
+msgstr "ARM নির্দেশনা Branch"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:88
+msgid "ARM instruction Branchlink"
+msgstr "ARM নির্দেশনা Branchlink"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:89
+msgid "ARM instruction Ret"
+msgstr "ARM নির্দেশনা Ret"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:90
+msgid "ARM instruction Push"
+msgstr "ARM নির্দেশনা Push"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:91
+msgid "ARM instruction Pop"
+msgstr "ARM নির্দেশনা Pop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:92
+msgid "ARM instruction Nop"
+msgstr "ARM নির্দেশনা Nop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:93
+msgid "Addresses"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Directory errors"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:94
+msgid "Instruction bytes"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Detections"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:95
+msgid "Memory offsets"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Skipped"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:96
+msgid "Branch targets"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:706
-msgid "Scan options"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:97
+msgid "Comments"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:98
+msgid "Breakpoint marker"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:99
+msgid "Data transfer"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:100
+msgid "Arithmetic"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:101
+msgid "Logic and shifts"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:102
+msgid "Compare and test"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:103
+msgid "Instruction prefixes"
+msgstr ""
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:373
+msgid "Map"
+msgstr "ম্যাপ"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:378
+msgid "Block"
+msgstr "ব্লক"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:379
+msgid "Reload"
+msgstr "পুনরায় লোড করুন"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:382
+msgid "not packed (0%)"
+msgstr "প্যাক করা নয় (0%)"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:384
+msgid "Save diagram"
+msgstr "ডায়াগ্রাম সংরক্ষণ করুন"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:391
+msgid "Grid"
+msgstr "গ্রিড"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:393
+msgid "Entropy diagram"
+msgstr "এনট্রপি ডায়াগ্রাম"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy_dialog.c:19
+msgid "Cannot copy"
+msgstr "কপি করা যাচ্ছে না"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:385
+msgid "Dump to file"
+msgstr "ফাইলে ডাম্প করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:386
+msgid "Beginning"
+msgstr "শুরু"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:387
+msgid "End"
+msgstr "শেষ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:388
+msgid "Selection start"
+msgstr "নির্বাচনের শুরু"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:389
+msgid "Selection end"
+msgstr "নির্বাচনের শেষ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:391
+msgid "Row"
+msgstr "সারি"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:392
+msgid "Clear"
+msgstr "পরিষ্কার করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:394
+msgid "Text"
+msgstr "টেক্সট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:395
+msgid "C array"
+msgstr "C অ্যারে"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:397
+msgid "Insert bytes..."
+msgstr "বাইট প্রবেশ করান..."
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:398
+msgid "Delete selected bytes"
+msgstr "নির্বাচিত বাইট মুছুন"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:401
+msgid "Overwrite bytes..."
+msgstr "বাইট ওভাররাইট করুন..."
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:402
+msgid "Paste bytes"
+msgstr "বাইট পেস্ট করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:403
+msgid "Cut bytes"
+msgstr "বাইট কাট করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:404
+msgid "Insert pasted bytes"
+msgstr "পেস্ট করা বাইট প্রবেশ করান"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:406
+msgid "Go to"
+msgstr "যান"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:406
+msgid "Select"
+msgstr "নির্বাচন করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:432
+msgid "Base"
+msgstr "বেস"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:432
+msgid "Location"
+msgstr "অবস্থান"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:436
+msgid "Width"
+msgstr "প্রস্থ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "8 bytes"
+msgstr "8 বাইট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "16 bytes"
+msgstr "16 বাইট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "24 bytes"
+msgstr "24 বাইট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "32 bytes"
+msgstr "32 বাইট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "48 bytes"
+msgstr "48 বাইট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "64 bytes"
+msgstr "64 বাইট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Bytes per row"
+msgstr "প্রতি সারিতে বাইট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Editable"
+msgstr "সম্পাদনাযোগ্য"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Bold non-zero"
+msgstr "নন-জিরো বোল্ড"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Hex font"
+msgstr "হেক্স ফন্ট"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Point size"
+msgstr "পয়েন্ট আকার"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "0 = automatic; 4..96 pt"
+msgstr "0 = স্বয়ংক্রিয়; 4..96 pt"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Show colons in addresses"
+msgstr "ঠিকানায় কোলন দেখান"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2474
+msgid "Dump selected bytes"
+msgstr "নির্বাচিত বাইট ডাম্প করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2477
+msgid "Output file:"
+msgstr "আউটপুট ফাইল:"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2481
+msgid "Replace existing file"
+msgstr "বিদ্যমান ফাইল প্রতিস্থাপন করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:115
+msgid "Read only"
+msgstr "শুধুমাত্র পাঠযোগ্য"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:126
+msgid "Copy hex"
+msgstr "হেক্স কপি করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:127
+msgid "Copy text"
+msgstr "টেক্সট কপি করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:128
+msgid "Save selection"
+msgstr "নির্বাচন সংরক্ষণ করুন"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:130
+msgid "Choose a file"
+msgstr "একটি ফাইল বেছে নিন"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:205
+msgid "Selection"
+msgstr "নির্বাচন"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:206
+msgid "byte"
+msgid_plural "bytes"
+msgstr[0] "বাইট"
+msgstr[1] "বাইট"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:208
+msgid "Empty file"
+msgstr "খালি ফাইল"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:393
+msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
+msgstr "এই অবস্থানটি পড়া যাচ্ছে না; আগের বাইট রাখা হয়েছে। অন্য অফসেট চেষ্টা করুন বা রিফ্রেশ করুন।"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:427
+msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
+msgstr "কপি করতে সর্বোচ্চ 1 MiB নির্বাচন করুন। নির্বাচন সংরক্ষণ করুন বড় পরিসর এক্সপোর্ট করতে পারে।"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:435
+msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
+msgstr "কাজটি সম্পন্ন করা যাচ্ছে না। অফসেট বা ফাইল অ্যাক্সেস পরীক্ষা করুন; পড়তে ব্যর্থ হলে আগের বাইট রাখা হয়।"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:399
+msgid "Dump region"
+msgstr "অঞ্চল ডাম্প করুন"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:409
+msgid "Show all"
+msgstr "সব দেখান"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:413
+msgid "Readonly"
+msgstr "শুধুমাত্র পাঠযোগ্য"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:421
+msgid "Virtual address"
+msgstr "ভার্চুয়াল ঠিকানা"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:425
+msgid "Relative virtual address"
+msgstr "আপেক্ষিক ভার্চুয়াল ঠিকানা"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:431
+msgid "No file data at this location"
+msgstr "এই অবস্থানে কোনো ফাইল ডাটা নেই"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:435
+msgid "Memory Map"
+msgstr "মেমরি ম্যাপ"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:808
+msgid "Cannot read file data; reload or choose another region."
+msgstr "ফাইল ডাটা পড়া যাচ্ছে না; পুনরায় লোড করুন বা অন্য অঞ্চল বেছে নিন।"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:841
+msgid "Save Memory Map"
+msgstr "মেমরি ম্যাপ সংরক্ষণ করুন"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:874
+msgid "Searching file data..."
+msgstr "ফাইল ডাটা অনুসন্ধান করা হচ্ছে..."
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map_export.c:472
+msgid "Dump all memory map regions"
+msgstr "মেমরি ম্যাপের সব অঞ্চল ডাম্প করুন"
+
+#: xxwidgets/src/registers/xxwidgets_registers.c:15
+msgid "Register"
+msgstr "রেজিস্টার"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:416
 msgid "Recursive"
 msgstr "রিকার্সিভ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:416
 msgid "Directory scan results"
-msgstr ""
+msgstr "ডাইরেক্টরি স্ক্যানের ফলাফল"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:635
+msgid "Error"
+msgstr "ত্রুটি"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Scanning"
-msgstr ""
+msgstr "স্ক্যান চলছে"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Finished"
-msgstr ""
+msgstr "সম্পন্ন"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Cancelled"
-msgstr ""
+msgstr "বাতিল করা হয়েছে"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Failed"
-msgstr ""
+msgstr "ব্যর্থ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:152
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:678
+msgid "File errors"
+msgstr "ফাইল ত্রুটি"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Directory errors"
+msgstr "ডাইরেক্টরি ত্রুটি"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Detections"
+msgstr "শনাক্তকরণ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Skipped"
+msgstr "এড়িয়ে যাওয়া"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:706
+msgid "Scan options"
+msgstr "স্ক্যান বিকল্পসমূহ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:152
 msgid "Heuristic scan"
 msgstr "হিউরিস্টিক স্ক্যান"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:153
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:153
 msgid "Verbose results"
-msgstr ""
+msgstr "বিস্তারিত ফলাফল"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:154
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:154
 msgid "Aggressive scan"
 msgstr "আগ্রাসী স্ক্যান"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:155
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:155
 msgid "Hide unknown results"
-msgstr ""
+msgstr "অজানা ফলাফল লুকান"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:156
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:156
 msgid "Format text report"
-msgstr ""
+msgstr "টেক্সট রিপোর্ট ফরম্যাট করুন"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:159
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:159
 msgid "Scan flags"
-msgstr ""
+msgstr "স্ক্যান ফ্ল্যাগ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:160
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:160
 msgid "Databases"
 msgstr "ডাটাবেসসমূহ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:161
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:161
 msgid "Main database is always used"
-msgstr ""
+msgstr "মূল ডাটাবেস সর্বদা ব্যবহৃত হয়"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:868
-msgid "msec"
-msgstr "মিলিসেকেন্ড"
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:452
+msgid "No flags"
+msgstr "কোনো ফ্ল্যাগ নেই"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:923
-msgid "Scan report"
-msgstr ""
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:453
+msgid "Main database only"
+msgstr "শুধু মূল ডাটাবেস"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:933
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:456
+msgid "Scan results"
+msgstr "স্ক্যান ফলাফল"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:457
 msgid "Flags"
 msgstr "ফ্ল্যাগ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1092
-msgid "Include tags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1095
-msgid "Exclude tags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:452
-msgid "No flags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:453
-msgid "Main database only"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:456
-msgid "Scan results"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:461
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:461
 msgid "All tags"
-msgstr ""
+msgstr "সব ট্যাগ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:462
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:462
 msgid "No excluded tags"
+msgstr "কোনো বাদ দেওয়া ট্যাগ নেই"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:463
+msgid "Include tags"
+msgstr "ট্যাগ অন্তর্ভুক্ত করুন"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:464
+msgid "Exclude tags"
+msgstr "ট্যাগ বাদ দিন"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:868
+msgid "ms"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:935
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:923
+msgid "Scan report"
+msgstr "স্ক্যান রিপোর্ট"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:935
 msgid "Database"
 msgstr "ডাটাবেস"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:946
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:952
 msgid "Scan engine"
 msgstr "স্ক্যান ইঞ্জিন"

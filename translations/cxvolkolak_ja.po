@@ -7,2417 +7,2953 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/ui.c:205
+#: src/ui.c:204
 msgid "Required companion file check failed."
 msgstr ""
 
-#: src/ui.c:321
+#: src/ui.c:320
 msgid "Unpack cancelled."
 msgstr ""
 
-#: src/ui.c:321
+#: src/ui.c:320
 msgid "Scan cancelled."
-msgstr ""
+msgstr "スキャンをキャンセルしました。"
 
-#: src/ui.c:322
+#: src/ui.c:321
 msgid "See the result for details."
 msgstr ""
 
-#: src/ui.c:323
+#: src/ui.c:322
 msgid "Unpack complete."
 msgstr ""
 
-#: src/ui.c:323
+#: src/ui.c:322
 msgid "Scan complete."
 msgstr ""
 
-#: src/ui.c:440
+#: src/ui.c:439
 #, c-format
 msgid "%s → %s (%.1f× larger)"
 msgstr ""
 
-#: src/ui.c:441
+#: src/ui.c:440
 #, c-format
 msgid "%s → %s (%.1f%% smaller)"
 msgstr ""
 
-#: src/ui.c:444
+#: src/ui.c:443
 #, c-format
 msgid "%s → a directory"
 msgstr ""
 
-#: src/ui.c:449
+#: src/ui.c:448
 #, c-format
 msgid "%.1f s"
 msgstr ""
 
-#: src/ui.c:450
+#: src/ui.c:449
 msgid "unknown script"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:450
 msgid "xxdebug emulator adapter"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:450
 msgid "xxemul emulator"
 msgstr ""
 
-#: src/ui.c:452
+#: src/ui.c:451
 #, c-format
 msgid "%s has been unpacked"
 msgstr ""
 
-#: src/ui.c:455
+#: src/ui.c:454
 msgid "File"
 msgstr "ファイル"
 
-#: src/ui.c:456
+#: src/ui.c:455
 msgid "Size"
 msgstr "サイズ"
 
-#: src/ui.c:457
+#: src/ui.c:456
 msgid "Detected"
 msgstr ""
 
-#: src/ui.c:458
+#: src/ui.c:457
 msgid "Unpacker used"
 msgstr ""
 
-#: src/ui.c:459
+#: src/ui.c:458
 msgid "Format"
 msgstr "形式"
 
-#: src/ui.c:460
+#: src/ui.c:459
 msgid "Relocs"
 msgstr "再配置"
 
-#: src/ui.c:461
+#: src/ui.c:460
 msgid "Time"
 msgstr "時間"
 
-#: src/ui.c:462
+#: src/ui.c:461
 msgid "Output"
 msgstr "出力"
 
-#: src/ui.c:467
+#: src/ui.c:466
 msgid "Unpack complete"
 msgstr ""
 
-#: src/ui.c:467
+#: src/ui.c:466
 msgid "OK"
 msgstr "OK"
 
-#: src/ui.c:482
+#: src/ui.c:481
 #, c-format
 msgid "Unpacking %s"
 msgstr ""
 
-#: src/ui.c:534
+#: src/ui.c:520
+msgid "Bugreports:"
+msgstr "バグ報告:"
+
+#: src/ui.c:521
+msgid "Website:"
+msgstr "Webサイト:"
+
+#: src/ui.c:522
+msgid "Donate(Paypal):"
+msgstr ""
+
+#: src/ui.c:523
+msgid "Donate(BTC):"
+msgstr ""
+
+#: src/ui.c:524
+msgid "Source code:"
+msgstr "ソース コード:"
+
+#: src/ui.c:533
 msgid "About CXVolkolak"
 msgstr ""
 
-#: src/ui.c:539
+#: src/ui.c:538
 msgid "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script unpacks it in the xxemul emulator."
 msgstr ""
 
-#: src/ui.c:569
+#: src/ui.c:568
 msgid "native widgets and dialogs"
 msgstr ""
 
-#: src/ui.c:570
+#: src/ui.c:569
 msgid "signature database"
 msgstr ""
 
-#: src/ui.c:615
+#: src/ui.c:614
 msgid "Emulator"
 msgstr ""
 
-#: src/ui.c:616
+#: src/ui.c:615
 msgid "Use the xxdebug emulator adapter (--debug-emul)"
 msgstr ""
 
-#: src/ui.c:617
+#: src/ui.c:616
 msgid "Unpack script"
 msgstr ""
 
-#: src/ui.c:618
+#: src/ui.c:617
 msgid "Script options (NAME=value;NAME=value)"
 msgstr ""
 
-#: src/ui.c:619
+#: src/ui.c:618
 msgid "Script options override the selected script's defaults."
 msgstr ""
 
-#: src/ui.c:812
+#: src/ui.c:627
+msgid "System"
+msgstr ""
+
+#: src/ui.c:639
+msgid "Language"
+msgstr "言語"
+
+#: src/ui.c:641
+msgid "Language changes apply after restarting."
+msgstr ""
+
+#: src/ui.c:648
+msgid "Scan"
+msgstr "スキャン"
+
+#: src/ui.c:649
+msgid "Unpack"
+msgstr "アンパック"
+
+#: src/ui.c:650
+msgid "Appearance"
+msgstr "外観"
+
+#: src/ui.c:651
+msgid "Fonts"
+msgstr "フォント"
+
+#: src/ui.c:654
+msgid "Options"
+msgstr "設定"
+
+#: src/ui.c:672
+msgid "Restart CXVolkolak to use the new language."
+msgstr ""
+
+#: src/ui.c:672
+msgid "Options saved for this session."
+msgstr ""
+
+#: src/ui.c:811
 msgid "Ready."
 msgstr ""
 
-#: src/ui.c:858
+#: src/ui.c:857
 #, c-format
 msgid "Cannot read the script: %s"
 msgstr ""
 
-#: src/ui.c:858
+#: src/ui.c:857
 msgid "unknown error"
 msgstr ""
 
-#: src/ui.c:864
+#: src/ui.c:863
 msgid "The script's default options cannot be shown."
 msgstr ""
 
-#: src/ui.c:897
+#: src/ui.c:896
 msgid "Advanced: choose the script and its settings, then Unpack."
 msgstr ""
 
-#: src/ui.c:898
+#: src/ui.c:897
 msgid "No unpack scripts for this file's format."
 msgstr ""
 
-#: src/ui.c:898
+#: src/ui.c:897
 msgid "Enter an input file path to list its scripts."
 msgstr ""
 
-#: src/ui.c:987
+#: src/ui.c:986
 msgid "Required companion file check"
 msgstr ""
 
-#: src/ui.c:1022
+#: src/ui.c:1021
 msgid "Log"
 msgstr "ログ"
 
-#: src/ui.c:1037
+#: src/ui.c:1036
 msgid "Recent files cleared."
 msgstr ""
 
-#: src/ui.c:1049
+#: src/ui.c:1048
 msgid "Choose the output directory"
 msgstr ""
 
-#: src/ui.c:1049
+#: src/ui.c:1048
 msgid "Open executable"
 msgstr ""
 
-#: src/ui.c:1065
+#: src/ui.c:1064
 msgid "A path is too long."
 msgstr ""
 
-#: src/ui.c:1070
+#: src/ui.c:1069
 msgid "Enter an input file path."
 msgstr ""
 
-#: src/ui.c:1072
+#: src/ui.c:1071
 msgid "Cannot list the file types."
 msgstr ""
 
-#: src/ui.c:1084
+#: src/ui.c:1083
 msgid "Cannot read the scan settings."
 msgstr ""
 
-#: src/ui.c:1096
+#: src/ui.c:1095
 msgid "Choose a script."
 msgstr ""
 
-#: src/ui.c:1099
+#: src/ui.c:1098
 msgid "The script settings are too long."
 msgstr ""
 
-#: src/ui.c:1123
+#: src/ui.c:1122
 msgid "Unable to start the operation."
 msgstr ""
 
-#: src/ui.c:1124
+#: src/ui.c:1123
 msgid "Scanning and unpacking..."
 msgstr ""
 
-#: src/ui.c:1124
+#: src/ui.c:1123
 msgid "Scanning..."
-msgstr ""
+msgstr "スキャン中..."
 
-#: src/ui.c:1218
+#: src/ui.c:1217
 msgid "Enter a value, as in the Default column."
 msgstr ""
 
-#: src/ui.c:1219
+#: src/ui.c:1218
 msgid "Setting changed."
 msgstr ""
 
-#: src/ui.c:1648
+#: src/ui.c:1647
 msgid "Scan (Ctrl+R)"
 msgstr ""
 
-#: src/ui.c:1651
+#: src/ui.c:1650
 msgid "File type"
 msgstr "ファイルの種類"
 
-#: src/ui.c:1654
+#: src/ui.c:1653
 msgid "Scan as this file type (Automatic: DIE's choice)"
 msgstr ""
 
 #: src/ui.c:1657
-msgid "Unpack"
-msgstr "アンパック"
-
-#: src/ui.c:1658
 msgid "Advanced"
 msgstr "拡張"
 
 #: src/ui.c:1659
-msgid "Options"
-msgstr "設定"
-
-#: src/ui.c:1660
 msgid "About"
 msgstr "DIE について"
 
-#: src/ui.c:1661
+#: src/ui.c:1660
 msgid "Exit"
 msgstr "終了"
 
-#: src/ui.c:1676
+#: src/ui.c:1675
 msgid "Choose the unpack script and its settings"
 msgstr ""
 
-#: src/ui.c:1679
+#: src/ui.c:1678
 msgid "Scan and unpack (Ctrl+U)"
 msgstr ""
 
-#: src/ui.c:1680
+#: src/ui.c:1679
 msgid "Options (Ctrl+O)"
 msgstr ""
 
-#: src/ui.c:1681
+#: src/ui.c:1680
 msgid "About (F1)"
 msgstr ""
 
-#: src/ui.c:1682
+#: src/ui.c:1681
 msgid "Exit (Ctrl+Q)"
 msgstr ""
 
-#: src/ui.c:521
-msgid "Bugreports:"
-msgstr "バグ報告:"
-
-#: src/ui.c:522
-msgid "Website:"
-msgstr "Webサイト:"
-
-#: src/ui.c:523
-msgid "Donate(Paypal):"
-msgstr ""
-
-#: src/ui.c:524
-msgid "Donate(BTC):"
-msgstr ""
-
-#: src/ui.c:525
-msgid "Source code:"
-msgstr "ソース コード:"
-
-#: src/ui.c:628
-msgid "System"
-msgstr ""
-
-#: src/ui.c:640
-msgid "Language"
-msgstr "言語"
-
-#: src/ui.c:642
-msgid "Language changes apply after restarting."
-msgstr ""
-
-#: src/ui.c:649
-msgid "Scan"
-msgstr "スキャン"
-
-#: src/ui.c:651
-msgid "Appearance"
-msgstr "外観"
-
-#: src/ui.c:652
-msgid "Fonts"
-msgstr "フォント"
-
-#: src/ui.c:673
-msgid "Restart CXVolkolak to use the new language."
-msgstr ""
-
-#: src/ui.c:673
-msgid "Options saved for this session."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Type"
 msgstr "種類"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Name"
 msgstr "名前"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:32
+#: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Offset"
 msgstr "オフセット"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Library"
 msgstr "ライブラリ"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Ordinal"
-msgstr ""
+msgstr "序数"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Address"
 msgstr "アドレス"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:38
+#: xxwidgets/src/xxwidget_binaryviewer.c:38
 msgid "Kind"
-msgstr ""
+msgstr "種別"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:44
+#: xxwidgets/src/xxwidget_binaryviewer.c:44
 msgid "Forwarder"
-msgstr ""
+msgstr "フォワーダー"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+#: xxwidgets/src/xxwidget_binaryviewer.c:50
 msgid "Value"
 msgstr "値"
 
-#: dep/xxwidgets/src/xxwidget_binaryviewer.c:50
+#: xxwidgets/src/xxwidget_binaryviewer.c:50
 msgid "Binding"
 msgstr "バインディング"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:289
+#: xxwidgets/src/xxwidget_systemprocessesviewer.c:289
 msgid "Dump saved"
-msgstr ""
+msgstr "ダンプを保存しました"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer.c:311
+#: xxwidgets/src/xxwidget_systemprocessesviewer.c:311
 msgid "Dump failed"
-msgstr ""
+msgstr "ダンプに失敗しました"
 
-#: dep/xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
+#: xxwidgets/src/xxwidget_systemprocessesviewer_hexview.c:137
 msgid "Hex view unavailable"
-msgstr ""
+msgstr "16 進数ビューは利用できません"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:190
-msgid "No selection"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:411
-msgid "Field"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:412
-msgid "Before"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:413
-msgid "After"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Context"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Added"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:32
+#: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Removed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Modified"
-msgstr ""
+msgstr "更新日時"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Kind changed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:33
+#: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Access changed"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+#: xxwidgets/src/xxwidget_treediffviewer.c:190
+msgid "No selection"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:193
+msgid "field"
+msgid_plural "fields"
+msgstr[0] ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Path"
 msgstr "パス"
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:385
+#: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Changes"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidget_treediffviewer.c:386
+#: xxwidgets/src/xxwidget_treediffviewer.c:386
 msgid "Value bytes"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_about.c:287
+#: xxwidgets/src/xxwidget_treediffviewer.c:387
+msgid "Before"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:387
+msgid "After"
+msgstr ""
+
+#: xxwidgets/src/xxwidget_treediffviewer.c:411
+msgid "Field"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:287
+#: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copy failed"
-msgstr ""
+msgstr "コピーに失敗しました"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:302
+#: xxwidgets/src/xxwidgets_about.c:302
 msgid "About text"
-msgstr ""
+msgstr "バージョン情報のテキスト"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:508
+#: xxwidgets/src/xxwidgets_about.c:508
 msgid "Thanks"
 msgstr "謝辞"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:509
+#: xxwidgets/src/xxwidgets_about.c:509
 msgid "Check for updates"
 msgstr "更新の確認"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Info"
 msgstr "情報"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Libraries"
 msgstr "ライブラリ"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:525
+#: xxwidgets/src/xxwidgets_about.c:525
 msgid "Social Media"
 msgstr "ソーシャルメディア"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:574
+#: xxwidgets/src/xxwidgets_about.c:574
 msgid "Follow me"
 msgstr "フォロー"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:708
+#: xxwidgets/src/xxwidgets_about.c:709
 msgid "Copy all"
-msgstr ""
+msgstr "すべてコピー"
 
-#: dep/xxwidgets/src/xxwidgets_about.c:769
+#: xxwidgets/src/xxwidgets_about.c:770
 msgid "Close"
 msgstr "閉じる"
 
-#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+#: xxwidgets/src/xxwidgets_archivebrowser.c:788
 msgid "Packed Size"
-msgstr ""
+msgstr "圧縮後サイズ"
 
-#: dep/xxwidgets/src/xxwidgets_archivebrowser.c:788
+#: xxwidgets/src/xxwidgets_archivebrowser.c:788
 msgid "Attributes"
 msgstr "属性"
 
-#: dep/xxwidgets/src/xxwidgets_combobox.c:448
+#: xxwidgets/src/xxwidgets_combobox.c:448
 msgid "None selected"
-msgstr ""
+msgstr "選択なし"
 
-#: dep/xxwidgets/src/xxwidgets_combobox.c:452
+#: xxwidgets/src/xxwidgets_combobox.c:452
 #, c-format
 msgid "%zu selected"
-msgstr ""
+msgstr "%zu 件選択"
 
-#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:414
 msgid "Enable Explorer context menu"
-msgstr ""
+msgstr "エクスプローラーのコンテキストメニューを有効にする"
 
-#: dep/xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:414
 msgid "Apply"
-msgstr ""
+msgstr "適用"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:429
+#: xxwidgets/src/xxwidgets_data_struct_table.c:429
 msgid "Version"
 msgstr "バージョン"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+#: xxwidgets/src/xxwidgets_data_struct_table.c:430
 msgid "Relative offset"
-msgstr ""
+msgstr "相対オフセット"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:430
+#: xxwidgets/src/xxwidgets_data_struct_table.c:430
 msgid "File offset"
 msgstr "オフセット値"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Role"
-msgstr ""
+msgstr "役割"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Raw"
 msgstr "Raw"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:431
+#: xxwidgets/src/xxwidgets_data_struct_table.c:431
 msgid "Comment"
 msgstr "コメント"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+#: xxwidgets/src/xxwidgets_data_struct_table.c:433
 msgid "Entropy"
 msgstr "エントロピー"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:433
+#: xxwidgets/src/xxwidgets_data_struct_table.c:433
 msgid "Status"
 msgstr "状態"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+#: xxwidgets/src/xxwidgets_data_struct_table.c:434
 msgid "Byte"
 msgstr "バイト"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:434
+#: xxwidgets/src/xxwidgets_data_struct_table.c:434
 msgid "Count"
 msgstr "個数"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_table.c:436
+#: xxwidgets/src/xxwidgets_data_struct_table.c:436
 msgid "PID"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structures"
-msgstr ""
+msgstr "データ構造"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Structure fields"
-msgstr ""
+msgstr "構造体のフィールド"
 
-#: dep/xxwidgets/src/xxwidgets_data_struct_view.c:276
+#: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structure details"
-msgstr ""
+msgstr "データ構造の詳細"
 
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:101
-msgid "Browse..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:105
-msgid "Empty paths use the default signature folders."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:109
-msgid "Defaults"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:112
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:150
-msgid "Cannot load databases. Check the main folder and try again."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:155
-msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+#: xxwidgets/src/xxwidgets_database_paths.c:61
 msgid "Main database"
-msgstr ""
+msgstr "メイン データベース"
 
-#: dep/xxwidgets/src/xxwidgets_database_paths.c:61
+#: xxwidgets/src/xxwidgets_database_paths.c:61
 msgid "Custom database"
 msgstr "カスタム データベース"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:107
-msgid "Disassembly"
-msgstr ""
+#: xxwidgets/src/xxwidgets_database_paths.c:101
+msgid "Browse..."
+msgstr "参照..."
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:108
+#: xxwidgets/src/xxwidgets_database_paths.c:105
+msgid "Empty paths use the default signature folders."
+msgstr "空のパスは既定のシグネチャ フォルダーを使用します。"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:109
+msgid "Defaults"
+msgstr "既定値"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:112
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:150
+msgid "Cannot load databases. Check the main folder and try again."
+msgstr "データベースを読み込めません。メイン フォルダーを確認してからもう一度お試しください。"
+
+#: xxwidgets/src/xxwidgets_database_paths.c:155
+msgid "Enter a valid UTF-8 path shorter than 16384 bytes."
+msgstr "16384 バイト未満の有効な UTF-8 パスを入力してください。"
+
+#: xxwidgets/src/xxwidgets_debugger.c:160
+msgid "Disassembly"
+msgstr "逆アセンブリ"
+
+#: xxwidgets/src/xxwidgets_debugger.c:161
 msgid "Registers"
 msgstr "レジスタ"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:109
+#: xxwidgets/src/xxwidgets_debugger.c:162
 msgid "Hex"
 msgstr "16 進数"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:110
+#: xxwidgets/src/xxwidgets_debugger.c:163
 msgid "Stack"
 msgstr "スタック"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:115
+#: xxwidgets/src/xxwidgets_debugger.c:168
 msgid "Resize left and right panes"
-msgstr ""
+msgstr "左右のペインのサイズを変更"
 
-#: dep/xxwidgets/src/xxwidgets_debugger.c:116
+#: xxwidgets/src/xxwidgets_debugger.c:169
 msgid "Resize upper and lower panes"
-msgstr ""
+msgstr "上下のペインのサイズを変更"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+#: xxwidgets/src/xxwidgets_debugger_tables.c:31
 msgid "Bytes"
 msgstr "バイト"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:36
+#: xxwidgets/src/xxwidgets_debugger_tables.c:31
 msgid "Instruction"
-msgstr ""
+msgstr "命令"
 
-#: dep/xxwidgets/src/xxwidgets_debugger_tables.c:45
-msgid "Register"
-msgstr "レジスタ"
-
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:38
+#: xxwidgets/src/xxwidgets_die_main_panel.c:38
 msgid "Demangle"
 msgstr "デマングル"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:39
+#: xxwidgets/src/xxwidgets_die_main_panel.c:39
 msgid "Update database"
-msgstr ""
+msgstr "データベースの更新"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:40
+#: xxwidgets/src/xxwidgets_die_main_panel.c:40
 msgid "Shortcuts"
 msgstr "ショートカット"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:45
+#: xxwidgets/src/xxwidgets_die_main_panel.c:45
 msgid "File info"
 msgstr "ファイル情報"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:46
+#: xxwidgets/src/xxwidgets_die_main_panel.c:46
 msgid "Memory map"
 msgstr "メモリ マップ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:47
+#: xxwidgets/src/xxwidgets_die_main_panel.c:47
 msgid "Disasm"
 msgstr "逆アセンブル"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:49
+#: xxwidgets/src/xxwidgets_die_main_panel.c:49
 msgid "Strings"
 msgstr "文字列"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:50
+#: xxwidgets/src/xxwidgets_die_main_panel.c:50
 msgid "Signatures"
 msgstr "署名"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:51
+#: xxwidgets/src/xxwidgets_die_main_panel.c:51
 msgid "VirusTotal"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:52
+#: xxwidgets/src/xxwidgets_die_main_panel.c:52
 msgid "MIME"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:53
+#: xxwidgets/src/xxwidgets_die_main_panel.c:53
 msgid "Visualization"
 msgstr "構造を可視化"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:54
+#: xxwidgets/src/xxwidgets_die_main_panel.c:54
 msgid "Search"
 msgstr "検索"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:55
+#: xxwidgets/src/xxwidgets_die_main_panel.c:55
 msgid "Hash"
 msgstr "ハッシュ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:57
+#: xxwidgets/src/xxwidgets_die_main_panel.c:57
 msgid "Extractor"
 msgstr "抽出ツール"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:58
+#: xxwidgets/src/xxwidgets_die_main_panel.c:58
 msgid "YARA"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:89
+#: xxwidgets/src/xxwidgets_die_main_panel.c:89
 msgid "Endianness"
 msgstr "エンディアン"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:90
+#: xxwidgets/src/xxwidgets_die_main_panel.c:90
 msgid "Mode"
 msgstr "モード"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:91
+#: xxwidgets/src/xxwidgets_die_main_panel.c:91
 msgid "Architecture"
 msgstr "アーキテクチャ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:95
+#: xxwidgets/src/xxwidgets_die_main_panel.c:95
 msgid "Directory"
 msgstr "ディレクトリ"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:345
+#: xxwidgets/src/xxwidgets_die_main_panel.c:345
 msgid "Not available in this version"
-msgstr ""
+msgstr "このバージョンでは利用できません"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+#: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Automatic"
 msgstr "自動"
 
-#: dep/xxwidgets/src/xxwidgets_die_main_panel.c:435
+#: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Detect It Easy (DiE)"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_disasm.c:108
-msgid "bytes"
-msgstr "バイト"
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:110
-msgid "Linear disassembly"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:110
-msgid "End of file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:246
-msgid "Choose an instruction mode for this file."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:361
-msgid "Clipboard unavailable"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:366
-msgid "Choose a supported instruction mode."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:367
-msgid "Cannot read/decode that offset; previous page retained."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:195
-msgid "Go"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:196
-msgid "Back"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:197
-msgid "Next"
-msgstr "次"
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:198
-msgid "Refresh"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:201
-msgid "Copy row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm.c:203
-msgid "Select a mode"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:48
-msgid "Arrows"
-msgstr "矢印"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:49
-msgid "Arrows Selected"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:50
-msgid "registers"
-msgstr "レジスタ"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:51
-msgid "Numbers"
-msgstr "数値"
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:52
-msgid "instruction"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:53
-msgid "Refs"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:54
-msgid "Currentip"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:55
-msgid "x86 registers General"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:56
-msgid "x86 registers Stack"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:57
-msgid "x86 registers Segment"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:58
-msgid "x86 registers Debug"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:59
-msgid "x86 registers Ip"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:60
-msgid "x86 registers Flags"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:61
-msgid "x86 registers Fpu"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:62
-msgid "x86 registers Xmm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:63
-msgid "x86 registers Ymm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:64
-msgid "x86 registers Zmm"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:65
-msgid "x86 instruction Call"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:66
-msgid "x86 instruction Ret"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:67
-msgid "x86 instruction Nop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:68
-msgid "x86 instruction Push"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:69
-msgid "x86 instruction Pop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:70
-msgid "x86 instruction Cond Jmp"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:71
-msgid "x86 instruction Jmp"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:72
-msgid "x86 instruction Int3"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:73
-msgid "x86 instruction Syscall"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:74
-msgid "ARM registers General"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:75
-msgid "ARM registers Stack"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:76
-msgid "ARM instruction Branch"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:77
-msgid "ARM instruction Branchlink"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:78
-msgid "ARM instruction Ret"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:79
-msgid "ARM instruction Push"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:80
-msgid "ARM instruction Pop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disasm_options.c:81
-msgid "ARM instruction Nop"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:268
+#: xxwidgets/src/xxwidgets_disk_write.c:268
 msgid "Destination:"
-msgstr ""
+msgstr "保存先:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:270
+#: xxwidgets/src/xxwidgets_disk_write.c:270
 msgid "Current file:"
-msgstr ""
+msgstr "現在のファイル:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:272
+#: xxwidgets/src/xxwidgets_disk_write.c:272
 msgid "Files"
 msgstr "ファイル"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:279
+#: xxwidgets/src/xxwidgets_disk_write.c:279
 msgid "Writing to disk..."
-msgstr ""
+msgstr "ディスクに書き込み中..."
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:293
+#: xxwidgets/src/xxwidgets_disk_write.c:293
 msgid "undetermined"
-msgstr ""
+msgstr "未確定"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:300
+#: xxwidgets/src/xxwidgets_disk_write.c:300
 msgid "Files:"
 msgstr "ファイル:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:308
+#: xxwidgets/src/xxwidgets_disk_write.c:308
 msgid "Bytes:"
 msgstr "バイト:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:315
+#: xxwidgets/src/xxwidgets_disk_write.c:315
 msgid "Elapsed:"
 msgstr "経過時間:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:321
+#: xxwidgets/src/xxwidgets_disk_write.c:321
 msgid "Speed:"
-msgstr ""
+msgstr "速度:"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:327
+#: xxwidgets/src/xxwidgets_disk_write.c:327
 msgid "Remaining:"
 msgstr "残り時間 :"
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:330
+#: xxwidgets/src/xxwidgets_disk_write.c:330
 msgid "Stopping safely..."
-msgstr ""
+msgstr "安全に停止中..."
 
-#: dep/xxwidgets/src/xxwidgets_disk_write.c:347
+#: xxwidgets/src/xxwidgets_disk_write.c:347
 msgid "Stopping..."
-msgstr ""
+msgstr "停止中..."
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:402
-msgid "Regions"
-msgstr "領域"
+#: xxwidgets/src/xxwidgets_exports.c:70
+msgid "No export selected"
+msgstr "エクスポートが選択されていません"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:402
-msgid "Whole file"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:119
+msgid "bytes"
+msgstr "バイト"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:373
-msgid "Map"
-msgstr "マップ"
+#: xxwidgets/src/xxwidgets_exports.c:120
+msgid "export"
+msgid_plural "exports"
+msgstr[0] "エクスポート"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:378
-msgid "Block"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:126
+msgid "Select an export"
+msgstr "エクスポートを選択"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:379
-msgid "Reload"
-msgstr "再読み込み"
+#: xxwidgets/src/xxwidgets_exports.c:126
+msgid "No exports match"
+msgstr "一致するエクスポートはありません"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:382
-msgid "not packed (0%)"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:383
-msgid "Save"
-msgstr "保存"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:384
-msgid "Save diagram"
-msgstr "グラフを保存"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:387
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Filter"
 msgstr "フィルター"
 
-#: dep/xxwidgets/src/xxwidgets_entropy.c:391
-msgid "Grid"
-msgstr "グリッド"
-
-#: dep/xxwidgets/src/xxwidgets_entropy.c:393
-msgid "Entropy diagram"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_entropy_dialog.c:19
-msgid "Cannot copy"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:70
-msgid "No export selected"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:126
-msgid "Select an export"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:126
-msgid "No exports match"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:382
-msgid "Cannot apply filter (maximum 256 bytes)"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:393
-msgid "Cannot copy that many exports"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Reset"
-msgstr ""
+msgstr "リセット"
 
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Exports"
-msgstr ""
+msgstr "エクスポート"
 
-#: dep/xxwidgets/src/xxwidgets_exports.c:171
+#: xxwidgets/src/xxwidgets_exports.c:171
+msgid "Copy row"
+msgstr "行をコピー"
+
+#: xxwidgets/src/xxwidgets_exports.c:171
 msgid "Copy visible"
-msgstr ""
+msgstr "表示項目をコピー"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:141
-msgid "Saving extractor results"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:382
+msgid "Cannot apply filter (maximum 256 bytes)"
+msgstr "フィルターを適用できません (最大 256 バイト)"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:141
-msgid "Dumping objects"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:393
+msgid "Cannot copy that many exports"
+msgstr "これほど多くのエクスポートはコピーできません"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:159
-msgid "Scanning extractable objects"
-msgstr ""
+#: xxwidgets/src/xxwidgets_exports.c:399
+msgid "Clipboard unavailable"
+msgstr "クリップボードを使用できません"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:161
-msgid "Extracting objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:278
-msgid "Page"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:306
-msgid "Heuristic"
-msgstr "ヒューリスティック"
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:330
-msgid "Binary"
-msgstr "バイナリ"
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:573
-msgid "Extractor types"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:634
-msgid "Dump all extractor objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:677
-msgid "Scan complete"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:680
-msgid "Scan cancelled; previous results retained"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:681
-msgid "Cannot scan extractable objects"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:696
-msgid "Cannot read selected object's source bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:712
-msgid "Select an object to dump"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:720
-msgid "Save extractor results"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:720
-msgid "Save object dump"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:730
-msgid "Cannot write extractor output"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:732
-msgid "Output cancelled; completed files may remain"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:733
-msgid "Results saved"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:734
-msgid "Objects dumped"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:752
-msgid "Cannot choose extractor types"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:753
-msgid "Type selection changed; press Scan"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:770
-msgid "Invalid page number"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:774
-msgid "Cannot read extractor results"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+#: xxwidgets/src/xxwidgets_extractor.c:43
 msgid "Region"
 msgstr "領域"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:43
+#: xxwidgets/src/xxwidgets_extractor.c:43
 msgid "Method"
 msgstr "方式"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:463
+#: xxwidgets/src/xxwidgets_extractor.c:44
+msgid "Heuristic"
+msgstr "ヒューリスティック"
+
+#: xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Saving extractor results"
+msgstr "抽出ツールの結果を保存中"
+
+#: xxwidgets/src/xxwidgets_extractor.c:141
+msgid "Dumping objects"
+msgstr "オブジェクトをダンプ中"
+
+#: xxwidgets/src/xxwidgets_extractor.c:159
+msgid "Scanning extractable objects"
+msgstr "抽出可能なオブジェクトをスキャン中"
+
+#: xxwidgets/src/xxwidgets_extractor.c:161
+msgid "Extracting objects"
+msgstr "オブジェクトを抽出中"
+
+#: xxwidgets/src/xxwidgets_extractor.c:278
+msgid "object"
+msgid_plural "objects"
+msgstr[0] "オブジェクト"
+
+#: xxwidgets/src/xxwidgets_extractor.c:278
+msgid "Page"
+msgstr "ページ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:330
+msgid "Binary"
+msgstr "バイナリ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:331
+msgid "Regions"
+msgstr "領域"
+
+#: xxwidgets/src/xxwidgets_extractor.c:463
 msgid "Dump all"
 msgstr "全てダンプ"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:467
+#: xxwidgets/src/xxwidgets_extractor.c:464
+msgid "Save"
+msgstr "保存"
+
+#: xxwidgets/src/xxwidgets_extractor.c:467
 msgid "All"
 msgstr "すべて"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:468
+#: xxwidgets/src/xxwidgets_extractor.c:468
 msgid "Options..."
 msgstr "設定..."
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:469
+#: xxwidgets/src/xxwidgets_extractor.c:469
 msgid "Deep scan"
 msgstr "ディープスキャン"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:474
+#: xxwidgets/src/xxwidgets_extractor.c:474
 msgid "Previous"
-msgstr ""
+msgstr "前"
 
-#: dep/xxwidgets/src/xxwidgets_extractor.c:478
+#: xxwidgets/src/xxwidgets_extractor.c:476
+msgid "Go"
+msgstr "移動"
+
+#: xxwidgets/src/xxwidgets_extractor.c:477
+msgid "Next"
+msgstr "次"
+
+#: xxwidgets/src/xxwidgets_extractor.c:478
 msgid "Dump selected"
+msgstr "選択項目をダンプ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:573
+msgid "Extractor types"
+msgstr "抽出ツールの種類"
+
+#: xxwidgets/src/xxwidgets_extractor.c:634
+msgid "Dump all extractor objects"
+msgstr "抽出ツールの全オブジェクトをダンプ"
+
+#: xxwidgets/src/xxwidgets_extractor.c:677
+msgid "Scan complete"
+msgstr "スキャン完了"
+
+#: xxwidgets/src/xxwidgets_extractor.c:680
+msgid "Scan cancelled; previous results retained"
+msgstr "スキャンをキャンセルしました。前回の結果を保持しています"
+
+#: xxwidgets/src/xxwidgets_extractor.c:681
+msgid "Cannot scan extractable objects"
+msgstr "抽出可能なオブジェクトをスキャンできません"
+
+#: xxwidgets/src/xxwidgets_extractor.c:696
+msgid "Cannot read selected object's source bytes"
+msgstr "選択したオブジェクトのソース バイトを読み取れません"
+
+#: xxwidgets/src/xxwidgets_extractor.c:712
+msgid "Select an object to dump"
+msgstr "ダンプするオブジェクトを選択してください"
+
+#: xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save extractor results"
+msgstr "抽出ツールの結果を保存"
+
+#: xxwidgets/src/xxwidgets_extractor.c:720
+msgid "Save object dump"
+msgstr "オブジェクトのダンプを保存"
+
+#: xxwidgets/src/xxwidgets_extractor.c:730
+msgid "Cannot write extractor output"
+msgstr "抽出ツールの出力を書き込めません"
+
+#: xxwidgets/src/xxwidgets_extractor.c:732
+msgid "Output cancelled; completed files may remain"
+msgstr "出力をキャンセルしました。完了済みのファイルが残っている可能性があります"
+
+#: xxwidgets/src/xxwidgets_extractor.c:733
+msgid "Results saved"
+msgstr "結果を保存しました"
+
+#: xxwidgets/src/xxwidgets_extractor.c:734
+msgid "Objects dumped"
+msgstr "オブジェクトをダンプしました"
+
+#: xxwidgets/src/xxwidgets_extractor.c:752
+msgid "Cannot choose extractor types"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:46
+#: xxwidgets/src/xxwidgets_extractor.c:753
+msgid "Type selection changed; press Scan"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_extractor.c:770
+msgid "Invalid page number"
+msgstr "無効なページ番号"
+
+#: xxwidgets/src/xxwidgets_extractor.c:774
+msgid "Cannot read extractor results"
+msgstr "抽出ツールの結果を読み取れません"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:543
+msgid "Folder:"
+msgstr "フォルダー:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:543
+msgid "(drives)"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:545
+msgid "Cannot read this folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:546
+msgid "Too many entries: the first 20000 are shown"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:602
+msgid "Pick a folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:602
+msgid "Type or pick a name"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:619
+msgid "No such folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:651
+msgid "Not a folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:657
+msgid "No such file"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:668
+msgid "already exists. Replace it?"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:669
+msgid "Confirm Save As"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:669
+msgid "Replace"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Save As"
+msgstr "名前を付けて保存"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Choose Folder"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:744
+msgid "Open"
+msgstr "開く"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:823
+msgid "Name:"
+msgstr "名前:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:825
+msgid "Filter:"
+msgstr "フィルター:"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:828
+msgid "Choose"
+msgstr "選択"
+
+#: xxwidgets/src/xxwidgets_file_chooser.c:830
+msgid "Up"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_file_header.c:46
 msgid "File size"
 msgstr "ファイル サイズ"
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:47
+#: xxwidgets/src/xxwidgets_file_header.c:47
 msgid "Base address"
 msgstr "ベースアドレス"
 
-#: dep/xxwidgets/src/xxwidgets_file_header.c:48
+#: xxwidgets/src/xxwidgets_file_header.c:48
 msgid "Entry point"
 msgstr "エントリ ポイント"
 
-#: dep/xxwidgets/src/xxwidgets_file_information.c:114
+#: xxwidgets/src/xxwidgets_file_information.c:113
+msgid "structure"
+msgid_plural "structures"
+msgstr[0] "構造体"
+
+#: xxwidgets/src/xxwidgets_file_information.c:114
 msgid "Select a structure to inspect its fields"
-msgstr ""
+msgstr "フィールドを調べる構造体を選択してください"
 
-#: dep/xxwidgets/src/xxwidgets_file_information.c:245
+#: xxwidgets/src/xxwidgets_file_information.c:245
 msgid "Cannot copy that much data"
-msgstr ""
+msgstr "これほど多くのデータはコピーできません"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:39
+#: xxwidgets/src/xxwidgets_file_name_bar.c:39
 msgid "File name"
 msgstr "ファイル名"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:40
+#: xxwidgets/src/xxwidgets_file_name_bar.c:40
 msgid "Recent files"
 msgstr "最近使ったファイル"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:41
+#: xxwidgets/src/xxwidgets_file_name_bar.c:41
 msgid "Open file"
 msgstr "ファイルを開く"
 
-#: dep/xxwidgets/src/xxwidgets_file_name_bar.c:42
+#: xxwidgets/src/xxwidgets_file_name_bar.c:42
 msgid "Choose folder"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:158
+#: xxwidgets/src/xxwidgets_font_options.c:177
 msgid "That font cannot be used. Pick 4..96 pt or edit above."
-msgstr ""
+msgstr "そのフォントは使用できません。4..96 pt を選ぶか、上で編集してください。"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:159
+#: xxwidgets/src/xxwidgets_font_options.c:178
 msgid "No font chooser now. Edit the family and size above."
+msgstr "フォント選択ダイアログは現在使えません。上のファミリーとサイズを編集してください。"
+
+#: xxwidgets/src/xxwidgets_font_options.c:219
+#, c-format
+msgid "%u pt"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:238
+#: xxwidgets/src/xxwidgets_font_options.c:220
+msgid "default size"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:221
+msgid "default font"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:222
+msgid ", bold"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:222
+msgid ", italic"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_font_options.c:258
 msgid "Enter a font family and size 4..96; 0 uses the default size."
-msgstr ""
+msgstr "フォント ファミリーと 4..96 のサイズを入力してください。0 は既定のサイズを使用します。"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:374
-msgid "Edit family, size, and style, then select Preview."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Controls"
 msgstr "コントロール"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Table views"
 msgstr "テーブルビュー"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Tree views"
 msgstr "ツリービュー"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:294
+#: xxwidgets/src/xxwidgets_font_options.c:314
 msgid "Text edits"
-msgstr ""
+msgstr "テキスト編集"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:339
+#: xxwidgets/src/xxwidgets_font_options.c:359
 msgid "Bold"
-msgstr ""
+msgstr "太字"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:340
+#: xxwidgets/src/xxwidgets_font_options.c:360
 msgid "Italic"
-msgstr ""
+msgstr "斜体"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:341
-msgid "Choose"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_font_options.c:342
+#: xxwidgets/src/xxwidgets_font_options.c:362
 msgid "Default"
 msgstr "既定"
 
-#: dep/xxwidgets/src/xxwidgets_font_options.c:348
+#: xxwidgets/src/xxwidgets_font_options.c:368
 msgid "Preview"
-msgstr ""
+msgstr "プレビュー"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:31
+#: xxwidgets/src/xxwidgets_font_options.c:394
+msgid "Edit family, size, and style, then select Preview."
+msgstr "ファミリー、サイズ、スタイルを編集してからプレビューを選択してください。"
+
+#: xxwidgets/src/xxwidgets_format_panel.c:31
 msgid "Resources"
 msgstr "リソース"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:41
+#: xxwidgets/src/xxwidgets_format_panel.c:41
 msgid "MANIFEST.MF"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:42
+#: xxwidgets/src/xxwidgets_format_panel.c:42
 msgid "AndroidManifest.xml"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:45
+#: xxwidgets/src/xxwidgets_format_panel.c:45
 msgid "Import"
 msgstr "インポート"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:46
+#: xxwidgets/src/xxwidgets_format_panel.c:46
 msgid "Export"
 msgstr "エクスポート"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:47
+#: xxwidgets/src/xxwidgets_format_panel.c:47
 msgid "Symbols"
 msgstr "シンボル"
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "MSDOS"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "NE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:49
+#: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "LE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "DEX"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "PE"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "ELF"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_format_panel.c:50
+#: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "Mach-O"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:188
+#: xxwidgets/src/xxwidgets_forms.c:194
 msgid "TUI uses the terminal font; this preference is saved for GUI."
-msgstr ""
+msgstr "TUI は端末のフォントを使用します。この設定は GUI 用に保存されます。"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:215
+#: xxwidgets/src/xxwidgets_forms.c:221
 msgid "Monospace font, automatic size."
-msgstr ""
+msgstr "等幅フォント、自動サイズ。"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:220
+#: xxwidgets/src/xxwidgets_forms.c:226
 msgid "Font family: up to 127 UTF-8 bytes. Size: 4..96, or 0 for automatic."
-msgstr ""
+msgstr "フォント ファミリー: 最大 127 UTF-8 バイト。サイズ: 4..96、または自動なら 0。"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:228
+#: xxwidgets/src/xxwidgets_forms.c:234
 msgid "Edit the font family and point size above; 0 selects automatic size."
-msgstr ""
+msgstr "上のフォント ファミリーとポイント サイズを編集してください。0 は自動サイズです。"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:330
+#: xxwidgets/src/xxwidgets_forms.c:337
 msgid "One of the values is too long. Shorten it and choose OK."
-msgstr ""
+msgstr "いずれかの値が長すぎます。短くしてから OK を選択してください。"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:383
+#: xxwidgets/src/xxwidgets_forms.c:391
 msgid "No items."
-msgstr ""
+msgstr "項目はありません。"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:399
+#: xxwidgets/src/xxwidgets_forms.c:407
 msgid "Select an item, then choose OK."
-msgstr ""
+msgstr "項目を選択してから OK を選択してください。"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:432
+#: xxwidgets/src/xxwidgets_forms.c:440
 msgid "Select bytes"
-msgstr ""
+msgstr "バイトを選択"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:493
+#: xxwidgets/src/xxwidgets_forms.c:501
 msgid "Select block"
-msgstr ""
+msgstr "ブロックを選択"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:548
+#: xxwidgets/src/xxwidgets_forms.c:563
 msgid "Run"
 msgstr "実行"
 
-#: dep/xxwidgets/src/xxwidgets_forms.c:652
+#: xxwidgets/src/xxwidgets_forms.c:700
 msgid "Arrow keys move; Enter selects; Tab changes focus"
+msgstr "矢印キーで移動、Enter で選択、Tab でフォーカス切り替え"
+
+#: xxwidgets/src/xxwidgets_forms.c:761
+msgid "Actions"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_hash.c:162
-msgid "Select a hash"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hash.c:162
-msgid "No hashes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hash.c:55
+#: xxwidgets/src/xxwidgets_hash.c:55
 msgid "Hashes"
-msgstr ""
+msgstr "ハッシュ"
 
-#: dep/xxwidgets/src/xxwidgets_hash.c:55
+#: xxwidgets/src/xxwidgets_hash.c:55
 msgid "Copy selected"
-msgstr ""
+msgstr "選択項目をコピー"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:385
-msgid "Dump to file"
-msgstr "ファイルにダンプ"
+#: xxwidgets/src/xxwidgets_hash.c:55
+msgid "Select a hash"
+msgstr "ハッシュを選択"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:386
-msgid "Beginning"
-msgstr ""
+#: xxwidgets/src/xxwidgets_hash.c:126
+msgid "hash"
+msgid_plural "hashes"
+msgstr[0] "ハッシュ"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:387
-msgid "End"
-msgstr "終わり"
+#: xxwidgets/src/xxwidgets_hash.c:127
+msgid "Whole file"
+msgstr "ファイル全体"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:388
-msgid "Selection start"
-msgstr ""
+#: xxwidgets/src/xxwidgets_hash.c:162
+msgid "No hashes"
+msgstr "ハッシュなし"
 
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:389
-msgid "Selection end"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:391
-msgid "Row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:392
-msgid "Clear"
-msgstr "消去"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:394
-msgid "Text"
-msgstr "テキスト"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:395
-msgid "C array"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:397
-msgid "Insert bytes..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:398
-msgid "Delete selected bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:399
-msgid "Undo"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:400
-msgid "Redo"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:401
-msgid "Overwrite bytes..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:402
-msgid "Paste bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:403
-msgid "Cut bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:404
-msgid "Insert pasted bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Go to"
-msgstr "移動"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Select"
-msgstr "選択"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Copy"
-msgstr "コピー"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:406
-msgid "Edit"
-msgstr "編集"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
-msgid "Base"
-msgstr "ベース"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:432
-msgid "Location"
-msgstr "位置"
-
-#: dep/xxwidgets/src/xxwidgets_hex_columns.c:436
-msgid "Width"
-msgstr "幅"
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "8 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "16 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "24 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "32 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "48 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:75
-msgid "64 bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Bytes per row"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Editable"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:199
-msgid "Bold non-zero"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Hex font"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Point size"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "0 = automatic; 4..96 pt"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hex_options.c:200
-msgid "Show colons in addresses"
-msgstr "アドレスにコロンを表示"
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2450
-msgid "Dump selected bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2453
-msgid "Output file:"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview.c:2457
-msgid "Replace existing file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:201
-msgid "Read only"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:205
-msgid "Selection"
-msgstr "選択"
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:206
-msgid "Window"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:208
-msgid "Empty file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:393
-msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:427
-msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:435
-msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:122
-msgid "Encoding"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:126
-msgid "Copy hex"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:127
-msgid "Copy text"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:128
-msgid "Save selection"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:129
-msgid "Hex bytes"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_hexview_browser.c:130
-msgid "Choose a file"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_imports.c:70
+#: xxwidgets/src/xxwidgets_imports.c:70
 msgid "No import selected"
-msgstr ""
+msgstr "インポートが選択されていません"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:122
+#: xxwidgets/src/xxwidgets_imports.c:116
+msgid "import"
+msgid_plural "imports"
+msgstr[0] "インポート"
+
+#: xxwidgets/src/xxwidgets_imports.c:122
 msgid "Select an import"
-msgstr ""
+msgstr "インポートを選択"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:122
+#: xxwidgets/src/xxwidgets_imports.c:122
 msgid "No imports match"
-msgstr ""
+msgstr "一致するインポートはありません"
 
-#: dep/xxwidgets/src/xxwidgets_imports.c:389
-msgid "Cannot copy that many imports"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_imports.c:167
+#: xxwidgets/src/xxwidgets_imports.c:167
 msgid "Imports"
-msgstr ""
+msgstr "インポート"
 
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:808
-msgid "Cannot read file data; reload or choose another region."
-msgstr ""
+#: xxwidgets/src/xxwidgets_imports.c:389
+msgid "Cannot copy that many imports"
+msgstr "これほど多くのインポートはコピーできません"
 
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
-msgid "Save Memory Map"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:841
-msgid "Dump region"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:874
-msgid "Searching file data..."
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:409
-msgid "Show all"
-msgstr "すべて表示"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:413
-msgid "Readonly"
-msgstr "読み取り専用"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:421
-msgid "Virtual address"
-msgstr "仮想アドレス"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:425
-msgid "Relative virtual address"
-msgstr "相対仮想アドレス"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:431
-msgid "No file data at this location"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_memory_map.c:435
-msgid "Memory Map"
-msgstr "メモリ マップ"
-
-#: dep/xxwidgets/src/xxwidgets_memory_map_export.c:472
-msgid "Dump all memory map regions"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Buffer size"
 msgstr "バッファサイズ"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "File buffer size"
 msgstr "ファイル バッファサイズ"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Use SSE2"
-msgstr ""
+msgstr "SSE2 を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:336
+#: xxwidgets/src/xxwidgets_optimization_options.c:336
 msgid "Use AVX2"
-msgstr ""
+msgstr "AVX2 を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use SSE4.2"
-msgstr ""
+msgstr "SSE4.2 を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use AES"
-msgstr ""
+msgstr "AES を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use SHA"
-msgstr ""
+msgstr "SHA を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:337
+#: xxwidgets/src/xxwidgets_optimization_options.c:337
 msgid "Use VPCLMULQDQ"
-msgstr ""
+msgstr "VPCLMULQDQ を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm NEON"
-msgstr ""
+msgstr "Arm NEON を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm CRC32"
-msgstr ""
+msgstr "Arm CRC32 を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm AES/SHA"
-msgstr ""
+msgstr "Arm AES/SHA を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:338
+#: xxwidgets/src/xxwidgets_optimization_options.c:338
 msgid "Use Arm Dot Product"
-msgstr ""
+msgstr "Arm Dot Product を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+#: xxwidgets/src/xxwidgets_optimization_options.c:339
 msgid "Use Arm PMULL"
-msgstr ""
+msgstr "Arm PMULL を使用する"
 
-#: dep/xxwidgets/src/xxwidgets_optimization_options.c:339
+#: xxwidgets/src/xxwidgets_optimization_options.c:339
 msgid "CPU acceleration"
-msgstr ""
+msgstr "CPU アクセラレーション"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:188
+#: xxwidgets/src/xxwidgets_options_pages.c:189
 msgid "This action is not available here."
-msgstr ""
+msgstr "この操作はここでは利用できません。"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:189
+#: xxwidgets/src/xxwidgets_options_pages.c:190
 msgid "This action was refused; check the values here."
-msgstr ""
+msgstr "この操作は拒否されました。ここの値を確認してください。"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:190
+#: xxwidgets/src/xxwidgets_options_pages.c:191
 msgid "Close the other window first, then try again."
-msgstr ""
+msgstr "先に他のウィンドウを閉じてから、もう一度お試しください。"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:191
+#: xxwidgets/src/xxwidgets_options_pages.c:192
 msgid "This action failed; nothing was changed."
-msgstr ""
+msgstr "この操作は失敗しました。何も変更されていません。"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:224
+#: xxwidgets/src/xxwidgets_options_pages.c:225
 msgid "Cannot apply these settings."
-msgstr ""
+msgstr "これらの設定を適用できません。"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:523
+#: xxwidgets/src/xxwidgets_options_pages.c:524
 msgid "Cannot read the optimization settings."
-msgstr ""
+msgstr "最適化の設定を読み取れません。"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:562
+#: xxwidgets/src/xxwidgets_options_pages.c:563
 msgid "Applies to Hex views opened after OK."
-msgstr ""
+msgstr "OK の後に開いた 16 進数ビューに適用されます。"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:577
+#: xxwidgets/src/xxwidgets_options_pages.c:578
 msgid "Choose font"
-msgstr ""
+msgstr "フォントを選択"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:831
+#: xxwidgets/src/xxwidgets_options_pages.c:832
 msgid "Cannot change the context menu. Check permissions and the application path."
-msgstr ""
+msgstr "コンテキストメニューを変更できません。権限とアプリケーションのパスを確認してください。"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:879
+#: xxwidgets/src/xxwidgets_options_pages.c:880
 msgid "Scan after open"
 msgstr "開いたらすぐスキャン開始"
 
-#: dep/xxwidgets/src/xxwidgets_options_pages.c:1125
+#: xxwidgets/src/xxwidgets_options_pages.c:1126
 #, c-format
 msgid "%s: the text is too long."
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_process.c:336
+#: xxwidgets/src/xxwidgets_process.c:336
 msgid "Working..."
-msgstr ""
+msgstr "処理中..."
 
-#: dep/xxwidgets/src/xxwidgets_recent_files.c:184
+#: xxwidgets/src/xxwidgets_recent_files.c:207
 msgid "Clear recent files"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:76
+#: xxwidgets/src/xxwidgets_resources.c:76
 msgid "No resource selected"
-msgstr ""
+msgstr "リソースが選択されていません"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:124
+#: xxwidgets/src/xxwidgets_resources.c:119
+msgid "resource"
+msgid_plural "resources"
+msgstr[0] "リソース"
+
+#: xxwidgets/src/xxwidgets_resources.c:124
 msgid "Select a resource"
-msgstr ""
+msgstr "リソースを選択"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:124
+#: xxwidgets/src/xxwidgets_resources.c:124
 msgid "No resources match"
-msgstr ""
+msgstr "一致するリソースはありません"
 
-#: dep/xxwidgets/src/xxwidgets_resources.c:417
+#: xxwidgets/src/xxwidgets_resources.c:417
 msgid "Cannot copy that many resources"
-msgstr ""
+msgstr "これほど多くのリソースはコピーできません"
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:45
+#: xxwidgets/src/xxwidgets_result_dialog.c:92
+msgid "Copy"
+msgstr "コピー"
+
+#: xxwidgets/src/xxwidgets_script_panel.c:45
 msgid "Script"
 msgstr "スクリプト"
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:46
+#: xxwidgets/src/xxwidgets_script_panel.c:46
 msgid "Settings"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:47
+#: xxwidgets/src/xxwidgets_script_panel.c:47
 msgid "Output directory"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:164
+#: xxwidgets/src/xxwidgets_script_panel.c:164
 msgid "Set"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:169
+#: xxwidgets/src/xxwidgets_script_panel.c:169
 msgid "Store this value (Return)"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_script_panel.c:170
+#: xxwidgets/src/xxwidgets_script_panel.c:170
 msgid "Set every setting to its default"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_search.c:377
-msgid "Find"
-msgstr "検索"
-
-#: dep/xxwidgets/src/xxwidgets_search.c:380
-msgid "Find All"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_search.c:118
+#: xxwidgets/src/xxwidgets_search.c:118
 msgid "Check the search settings."
-msgstr ""
+msgstr "検索設定を確認してください。"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:121
+#: xxwidgets/src/xxwidgets_search.c:121
 msgid "Pattern is too long (maximum 4095 UTF-8 bytes)."
-msgstr ""
+msgstr "パターンが長すぎます (最大 4095 UTF-8 バイト)。"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:124
+#: xxwidgets/src/xxwidgets_search.c:124
 msgid "Encoding name is too long (maximum 63 UTF-8 bytes)."
-msgstr ""
+msgstr "エンコーディング名が長すぎます (最大 63 UTF-8 バイト)。"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:137
+#: xxwidgets/src/xxwidgets_search.c:137
 msgid "Enter offsets, length, and alignment in decimal or 0x hexadecimal."
-msgstr ""
+msgstr "オフセット、長さ、アライメントを 10 進数または 0x 付き 16 進数で入力してください。"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:142
+#: xxwidgets/src/xxwidgets_search.c:142
 msgid "Alignment must be at least 1."
-msgstr ""
+msgstr "アライメントは 1 以上でなければなりません。"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:144
+#: xxwidgets/src/xxwidgets_search.c:144
 msgid "The search range exceeds the maximum source offset."
-msgstr ""
+msgstr "検索範囲がソースの最大オフセットを超えています。"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:145
+#: xxwidgets/src/xxwidgets_search.c:145
 msgid "Enter an encoding name, for example UTF-8."
-msgstr ""
+msgstr "エンコーディング名を入力してください (例: UTF-8)。"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:225
+#: xxwidgets/src/xxwidgets_search.c:225
 msgid "Search backward"
-msgstr ""
+msgstr "後方検索"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:226
+#: xxwidgets/src/xxwidgets_search.c:226
 msgid "Wrap at source boundaries"
-msgstr ""
+msgstr "ソースの境界で折り返す"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:227
+#: xxwidgets/src/xxwidgets_search.c:227
 msgid "Selection only"
-msgstr ""
+msgstr "選択範囲のみ"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:228
+#: xxwidgets/src/xxwidgets_search.c:228
 msgid "Case sensitive"
-msgstr ""
+msgstr "大文字と小文字を区別"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:232
+#: xxwidgets/src/xxwidgets_search.c:232
 msgid "Search pattern"
-msgstr ""
+msgstr "検索パターン"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:233
+#: xxwidgets/src/xxwidgets_search.c:233
 msgid "Search mode"
-msgstr ""
+msgstr "検索モード"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:235
+#: xxwidgets/src/xxwidgets_search.c:234
+msgid "Encoding"
+msgstr "エンコーディング"
+
+#: xxwidgets/src/xxwidgets_search.c:235
 msgid "Start offset"
-msgstr ""
+msgstr "開始オフセット"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:236
+#: xxwidgets/src/xxwidgets_search.c:236
 msgid "Length"
 msgstr "長さ"
 
-#: dep/xxwidgets/src/xxwidgets_search.c:237
+#: xxwidgets/src/xxwidgets_search.c:237
 msgid "Alignment"
-msgstr ""
+msgstr "アライメント"
 
-#: dep/xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
+#: xxwidgets/src/xxwidgets_search.c:382
+msgid "Find"
+msgstr "検索"
+
+#: xxwidgets/src/xxwidgets_search.c:385
+msgid "Find All"
+msgstr "すべて検索"
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:140
 msgid "Shortcut"
 msgstr "ショートカット"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:82
+#: xxwidgets/src/xxwidgets_strings.c:82
 msgid "No string selected"
-msgstr ""
+msgstr "文字列が選択されていません"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:265
+#: xxwidgets/src/xxwidgets_strings.c:181
+msgid "string"
+msgid_plural "strings"
+msgstr[0] "文字列"
+
+#: xxwidgets/src/xxwidgets_strings.c:265
 msgid "0 / 0 strings"
-msgstr ""
+msgstr "0 / 0 文字列"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:265
+#: xxwidgets/src/xxwidgets_strings.c:265
 msgid "View"
 msgstr "表示"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:266
+#: xxwidgets/src/xxwidgets_strings.c:266
 msgid "Save CSV"
-msgstr ""
+msgstr "CSV を保存"
 
-#: dep/xxwidgets/src/xxwidgets_strings.c:267
+#: xxwidgets/src/xxwidgets_strings.c:267
 msgid "String"
 msgstr "文字列"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:88
+#: xxwidgets/src/xxwidgets_strings_dialog.c:88
 msgid "Saving strings"
-msgstr ""
+msgstr "文字列を保存中"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:105
+#: xxwidgets/src/xxwidgets_strings_dialog.c:105
 msgid "Searching strings"
-msgstr ""
+msgstr "文字列を検索中"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:316
+#: xxwidgets/src/xxwidgets_strings_dialog.c:316
 msgid "Rows"
-msgstr ""
+msgstr "行"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:320
+#: xxwidgets/src/xxwidgets_strings_dialog.c:320
 msgid "Search applies options and filters to the complete source"
-msgstr ""
+msgstr "検索はオプションとフィルターをソース全体に適用します"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:446
+#: xxwidgets/src/xxwidgets_strings_dialog.c:446
 msgid "Save filtered strings as CSV"
-msgstr ""
+msgstr "フィルターした文字列を CSV として保存"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:458
+#: xxwidgets/src/xxwidgets_strings_dialog.c:458
 msgid "Cannot save CSV"
-msgstr ""
+msgstr "CSV を保存できません"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:459
+#: xxwidgets/src/xxwidgets_strings_dialog.c:459
 msgid "Save cancelled"
-msgstr ""
+msgstr "保存をキャンセルしました"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:460
+#: xxwidgets/src/xxwidgets_strings_dialog.c:460
 msgid "CSV saved"
-msgstr ""
+msgstr "CSV を保存しました"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:474
+#: xxwidgets/src/xxwidgets_strings_dialog.c:474
 msgid "Cannot read search options"
-msgstr ""
+msgstr "検索オプションを読み取れません"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:477
+#: xxwidgets/src/xxwidgets_strings_dialog.c:477
 msgid "Minimum length must be an integer of at least 2"
-msgstr ""
+msgstr "最小の長さは 2 以上の整数でなければなりません"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:498
+#: xxwidgets/src/xxwidgets_strings_dialog.c:498
 msgid "Select ANSI or Unicode before searching"
-msgstr ""
+msgstr "検索前に ANSI またはユニコードを選択してください"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:503
+#: xxwidgets/src/xxwidgets_strings_dialog.c:503
 msgid "Regular expression exceeds 1023 UTF-8 bytes"
-msgstr ""
+msgstr "正規表現が 1023 UTF-8 バイトを超えています"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:512
+#: xxwidgets/src/xxwidgets_strings_dialog.c:512
 msgid "Select a valid format and memory map"
-msgstr ""
+msgstr "有効な形式とメモリ マップを選択してください"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:578
+#: xxwidgets/src/xxwidgets_strings_dialog.c:578
 msgid "Search complete"
-msgstr ""
+msgstr "検索完了"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:583
+#: xxwidgets/src/xxwidgets_strings_dialog.c:583
 msgid "Search cancelled; previous results retained"
-msgstr ""
+msgstr "検索をキャンセルしました。前回の結果を保持しています"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:585
+#: xxwidgets/src/xxwidgets_strings_dialog.c:585
 msgid "Cannot search strings: invalid expression or options"
-msgstr ""
+msgstr "文字列を検索できません: 式またはオプションが無効です"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:586
+#: xxwidgets/src/xxwidgets_strings_dialog.c:586
 msgid "Cannot search strings"
-msgstr ""
+msgstr "文字列を検索できません"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:606
+#: xxwidgets/src/xxwidgets_strings_dialog.c:606
 msgid "ANSI"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:607
+#: xxwidgets/src/xxwidgets_strings_dialog.c:607
 msgid "Unicode"
 msgstr "ユニコード"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:608
+#: xxwidgets/src/xxwidgets_strings_dialog.c:608
 msgid "Null-terminated"
 msgstr "NULL-終端"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:609
+#: xxwidgets/src/xxwidgets_strings_dialog.c:609
 msgid "Links"
 msgstr "リンク"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:610
+#: xxwidgets/src/xxwidgets_strings_dialog.c:610
 msgid "Minimum length"
-msgstr ""
+msgstr "最小の長さ"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:612
+#: xxwidgets/src/xxwidgets_strings_dialog.c:612
 msgid "RegExp"
-msgstr ""
+msgstr "正規表現"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:748
+#: xxwidgets/src/xxwidgets_strings_dialog.c:748
 msgid "View preview"
-msgstr ""
+msgstr "プレビューを表示"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:749
+#: xxwidgets/src/xxwidgets_strings_dialog.c:749
 msgid "Copy preview"
-msgstr ""
+msgstr "プレビューをコピー"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:750
+#: xxwidgets/src/xxwidgets_strings_dialog.c:750
 msgid "Row text is a preview; Save exports complete strings"
-msgstr ""
+msgstr "行のテキストはプレビューです。保存で完全な文字列を出力します"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+#: xxwidgets/src/xxwidgets_strings_dialog.c:781
 msgid "Decoded string preview"
-msgstr ""
+msgstr "デコードされた文字列のプレビュー"
 
-#: dep/xxwidgets/src/xxwidgets_strings_dialog.c:781
+#: xxwidgets/src/xxwidgets_strings_dialog.c:781
 msgid "Decoded string"
-msgstr ""
+msgstr "デコードされた文字列"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:70
+#: xxwidgets/src/xxwidgets_symbols.c:70
 msgid "No symbol selected"
-msgstr ""
+msgstr "シンボルが選択されていません"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+#: xxwidgets/src/xxwidgets_symbols.c:108
+msgid "symbol"
+msgid_plural "symbols"
+msgstr[0] "シンボル"
+
+#: xxwidgets/src/xxwidgets_symbols.c:113
 msgid "Select a symbol"
-msgstr ""
+msgstr "シンボルを選択"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:113
+#: xxwidgets/src/xxwidgets_symbols.c:113
 msgid "No symbols match"
-msgstr ""
+msgstr "一致するシンボルはありません"
 
-#: dep/xxwidgets/src/xxwidgets_symbols.c:425
+#: xxwidgets/src/xxwidgets_symbols.c:425
 msgid "Cannot copy that many symbols"
-msgstr ""
+msgstr "これほど多くのシンボルはコピーできません"
 
-#: dep/xxwidgets/src/xxwidgets_treeview.c:688
+#: xxwidgets/src/xxwidgets_treeview.c:688
 msgid "more"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:187
-msgid "Toggle"
-msgstr "切り替え"
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:188
-msgid "Check shown"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:189
-msgid "Uncheck shown"
-msgstr ""
-
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "On"
 msgstr ""
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "Category"
-msgstr ""
+msgstr "カテゴリ"
 
-#: dep/xxwidgets/src/xxwidgets_type_picker.c:150
+#: xxwidgets/src/xxwidgets_type_picker.c:150
 msgid "Presets"
 msgstr ""
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/xxwidgets_type_picker.c:187
+msgid "Toggle"
+msgstr "切り替え"
+
+#: xxwidgets/src/xxwidgets_type_picker.c:188
+msgid "Check shown"
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_type_picker.c:189
+msgid "Uncheck shown"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+msgid "Undo"
+msgstr "元に戻す"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+msgid "Redo"
+msgstr "やり直し"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Cut"
-msgstr ""
+msgstr "切り取り"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Paste"
-msgstr ""
+msgstr "貼り付け"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:1403
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
 msgid "Select All"
-msgstr ""
+msgstr "すべて選択"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2807
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2844
 #, c-format
 msgid "Hide %s"
-msgstr ""
+msgstr "%s を隠す"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2809
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2846
 msgid "Hide Others"
-msgstr ""
+msgstr "ほかを隠す"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2812
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2849
 msgid "Show All"
 msgstr "すべて表示"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2815
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2852
 #, c-format
 msgid "Quit %s"
-msgstr ""
+msgstr "%s を終了"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2839
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2858
+msgid "Edit"
+msgstr "編集"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2874
+msgid "Window"
+msgstr "ウィンドウ"
+
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2876
 msgid "Minimize"
-msgstr ""
+msgstr "しまう"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:2840
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2877
 msgid "Zoom"
 msgstr "ズーム"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3242
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3279
 msgid "DIE signature source editor"
-msgstr ""
+msgstr "DIE シグネチャ ソース エディター"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3243
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3280
 msgid "JavaScript signature editor. Tab indents; Control-Tab moves focus."
-msgstr ""
+msgstr "JavaScript シグネチャ エディター。Tab でインデント、Control-Tab でフォーカス移動。"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3252
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3289
 msgid "Source code"
 msgstr "ソース コード"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3356
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3393
 msgid "File overview"
-msgstr ""
+msgstr "ファイル概要"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3357
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3394
 msgid "File overview: click or drag to go to a file offset"
-msgstr ""
+msgstr "ファイル概要: クリックまたはドラッグでファイル オフセットへ移動"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
 msgid "Binary canvas. Arrow keys select pixels."
-msgstr ""
+msgstr "バイナリ キャンバス。矢印キーでピクセルを選択します。"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3369
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3406
 msgid "Resizable panel splitter"
-msgstr ""
+msgstr "サイズ変更可能なパネル分割バー"
 
-#: dep/xxwidgets/src/backends/xxwidgets_cocoa.m:3373
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3410
 msgid "Entropy diagram. Click for sample details."
+msgstr "エントロピー図。クリックするとサンプルの詳細を表示します。"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Controls font"
+msgstr "コントロールのフォント"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Table views font"
+msgstr "テーブルビューのフォント"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:397
+msgid "Tree views font"
+msgstr "ツリービューのフォント"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Text edits font"
+msgstr "テキスト編集のフォント"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Hex views font"
+msgstr "16 進数ビューのフォント"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:398
+msgid "Disasm views font"
+msgstr "逆アセンブル ビューのフォント"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy address"
 msgstr ""
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:3677
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy address range"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1263
+msgid "Copy selection size"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1504
+msgid "Follow in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1505
+msgid "Follow in Disasm"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1506
+msgid "Follow in Stack"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1507
+msgid "Show stack slot in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1509
+msgid "Find register..."
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1509
+msgid "Go to address..."
+msgstr "アドレスに移動..."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1511
+msgid "Go to PC"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1512
+msgid "Go to FP"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1513
+msgid "Go to SP"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1514
+msgid "Forward"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1515
+msgid "Back"
+msgstr "戻る"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1516
+msgid "Find in Hex..."
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1517
+msgid "Next match"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1518
+msgid "Previous match"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1519
+msgid "Next changed byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1520
+msgid "Previous changed byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1521
+msgid "Copy changes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1522
+msgid "Follow operand"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1523
+msgid "Follow operand in Hex"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1524
+msgid "Follow operand in Disasm"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1525
+msgid "Copy operand address"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1526
+msgid "Edit value..."
+msgstr "値の編集..."
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1527
+msgid "Increment"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1528
+msgid "Decrement"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1529
+msgid "Add bookmark"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1530
+msgid "Copy module + offset"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1531
+msgid "Run to Cursor"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1532
+msgid "Toggle breakpoint"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Hexadecimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Signed decimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1963
+msgid "Unsigned decimal"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex bytes"
+msgstr "16 進数バイト"
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 16-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 32-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1964
+msgid "Hex 64-bit groups"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1965
+msgid "Float32"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:1965
+msgid "Float64"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Carry"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Even parity of the low byte"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2045
+msgid "Auxiliary carry"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Zero"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Sign"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2046
+msgid "Single-step trap"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "Interrupt enable"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "String operation direction"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2047
+msgid "Signed overflow"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "I/O privilege level"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "Nested task"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2048
+msgid "Resume"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Virtual 8086 mode"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Alignment check"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2049
+msgid "Virtual interrupt flag"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2050
+msgid "Virtual interrupt pending"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2050
+msgid "Identification"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2051
+msgid "Negative"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2052
+msgid "Cumulative saturation"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2052
+msgid "Greater than or equal flags"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "Asynchronous abort mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "IRQ mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2053
+msgid "FIQ mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Thumb state"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Processor mode"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2054
+msgid "Debug exception mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2055
+msgid "Exception level"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2055
+msgid "Stack pointer selection"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2062
+msgid "T — Trace"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2063
+msgid "S — Supervisor"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2064
+msgid "IPL — Interrupt priority mask"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2065
+msgid "X — Extend"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2106
+msgid "Hex high to low, floats low to high"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy line"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy bytes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy instruction"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2212
+msgid "Copy comment"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy register"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy value"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2213
+msgid "Copy string"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible listing"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible instructions"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2220
+msgid "Copy visible bytes"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2264
+msgid "Copy all registers"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2264
+msgid "Copy changed registers"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2265
+msgid "Copy all stack words"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2265
+msgid "Copy changed stack words"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:2396
+msgid "Copy value details"
+msgstr ""
+
+#: xxwidgets/src/backends/xxwidgets_gtk.c:4758
 msgid "Up one folder (Backspace)"
-msgstr ""
+msgstr "1 つ上のフォルダーへ (Backspace)"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4449
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5584
 msgid "Save File"
 msgstr "保存"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4450
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5585
 msgid "Select Folder"
-msgstr ""
+msgstr "フォルダーを選択"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4451
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5586
 msgid "Open File"
 msgstr "ファイルを開く"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4456
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5591
 msgid "_Cancel"
-msgstr ""
+msgstr "キャンセル(_C)"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4457
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5592
 msgid "_Save"
-msgstr ""
+msgstr "保存(_S)"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4458
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5593
 msgid "_Select"
-msgstr ""
+msgstr "選択(_S)"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:4459
+#: xxwidgets/src/backends/xxwidgets_gtk.c:5594
 msgid "_Open"
-msgstr ""
+msgstr "開く(_O)"
 
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Controls font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Table views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:390
-msgid "Tree views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Text edits font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Hex views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_gtk.c:391
-msgid "Disasm views font"
-msgstr ""
-
-#: dep/xxwidgets/src/backends/xxwidgets_win32.c:5967
+#: xxwidgets/src/backends/xxwidgets_win32.c:6029
 msgid "The value copied to clipboard"
 msgstr "クリップボードに値をコピーしました"
 
-#: dep/xxwidgets/src/backends/xxwidgets_win32.c:6343
+#: xxwidgets/src/backends/xxwidgets_win32.c:6405
 msgid "Check updates"
 msgstr "更新の確認"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
-msgid "Start/Continue"
+#: xxwidgets/src/debugger/xxwidgets_debugger_project_dialog.c:317
+msgid "Program"
 msgstr ""
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
+msgid "Start/Continue"
+msgstr "開始/続行"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:365
 msgid "Pause"
 msgstr "一時停止"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:366
 msgid "Stop"
 msgstr "停止"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:367
 msgid "Into"
-msgstr ""
+msgstr "ステップ イン"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:368
 msgid "Over"
-msgstr ""
+msgstr "ステップ オーバー"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:369
 msgid "Out"
-msgstr ""
+msgstr "ステップ アウト"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:370
 msgid "Toggle BP"
-msgstr ""
+msgstr "BP 切り替え"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:371
 msgid "Clear BPs"
-msgstr ""
+msgstr "BP を消去"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:372
 msgid "Source"
-msgstr ""
+msgstr "ソース"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:374
 msgid "Call stack"
-msgstr ""
+msgstr "コール スタック"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:376
 msgid "Locals"
-msgstr ""
+msgstr "ローカル変数"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:378
 msgid "Watches"
-msgstr ""
+msgstr "ウォッチ"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:385
 msgid "Ready"
-msgstr ""
+msgstr "準備完了"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
-msgid "Saving DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
-msgid "Unsaved changes. Close again to discard them."
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
-msgid "Unsaved changes. Choose again to discard them."
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
-msgid "Discard the unsaved signature changes"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
-msgid "Unsaved signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
-msgid "Open DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
-msgid "Save DIE signature"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
-msgid "Replace the existing file"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
-msgid "Confirm signature replacement"
-msgstr ""
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
-msgid "Open"
-msgstr "開く"
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
-msgid "Save As"
-msgstr "名前を付けて保存"
-
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Read-only"
-msgstr ""
+msgstr "読み取り専用"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Find next"
-msgstr ""
+msgstr "次を検索"
 
-#: dep/xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:47
 msgid "Clear result"
 msgstr "結果の消去"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:635
-msgid "Error"
-msgstr "エラー"
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:445
+msgid "Saving DIE signature"
+msgstr "DIE シグネチャを保存中"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:678
-msgid "File errors"
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:636
+msgid "Unsaved changes. Close again to discard them."
+msgstr "未保存の変更があります。破棄するにはもう一度閉じてください。"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:646
+msgid "Unsaved changes. Choose again to discard them."
+msgstr "未保存の変更があります。破棄するにはもう一度選択してください。"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:763
+msgid "Discard the unsaved signature changes"
+msgstr "未保存のシグネチャの変更を破棄"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:764
+msgid "Unsaved signature"
+msgstr "未保存のシグネチャ"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Open DIE signature"
+msgstr "DIE シグネチャを開く"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:772
+msgid "Save DIE signature"
+msgstr "DIE シグネチャを保存"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:793
+msgid "Replace the existing file"
+msgstr "既存のファイルを置き換える"
+
+#: xxwidgets/src/die_engine/xxwidgets_die_signature_editor.c:794
+msgid "Confirm signature replacement"
+msgstr "シグネチャの置き換えの確認"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:120
+msgid "Linear disassembly"
+msgstr "線形逆アセンブル"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:120
+msgid "End of file"
+msgstr "ファイルの終わり"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:121
+msgid "row"
+msgid_plural "rows"
+msgstr[0] "行"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:203
+msgid "Refresh"
+msgstr "更新"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:208
+msgid "Select a mode"
+msgstr "モードを選択"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:251
+msgid "Choose an instruction mode for this file."
+msgstr "このファイルの命令モードを選択してください。"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:371
+msgid "Choose a supported instruction mode."
+msgstr "サポートされている命令モードを選択してください。"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm.c:372
+msgid "Cannot read/decode that offset; previous page retained."
+msgstr "そのオフセットを読み取り/デコードできません。前のページを保持しています。"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:59
+msgid "Arrows"
+msgstr "矢印"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:60
+msgid "Arrows Selected"
+msgstr "選択された矢印"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:61
+msgid "registers"
+msgstr "レジスタ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:62
+msgid "Numbers"
+msgstr "数値"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:63
+msgid "instruction"
+msgstr "命令"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:64
+msgid "Refs"
+msgstr "参照"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:65
+msgid "Currentip"
+msgstr "現在の IP"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:66
+msgid "x86 registers General"
+msgstr "x86 レジスタ 汎用"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:67
+msgid "x86 registers Stack"
+msgstr "x86 レジスタ スタック"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:68
+msgid "x86 registers Segment"
+msgstr "x86 レジスタ セグメント"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:69
+msgid "x86 registers Debug"
+msgstr "x86 レジスタ デバッグ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:70
+msgid "x86 registers Ip"
+msgstr "x86 レジスタ IP"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:71
+msgid "x86 registers Flags"
+msgstr "x86 レジスタ フラグ"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:72
+msgid "x86 registers Fpu"
+msgstr "x86 レジスタ FPU"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:73
+msgid "x86 registers Xmm"
+msgstr "x86 レジスタ XMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:74
+msgid "x86 registers Ymm"
+msgstr "x86 レジスタ YMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:75
+msgid "x86 registers Zmm"
+msgstr "x86 レジスタ ZMM"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:76
+msgid "x86 instruction Call"
+msgstr "x86 命令 Call"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:77
+msgid "x86 instruction Ret"
+msgstr "x86 命令 Ret"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:78
+msgid "x86 instruction Nop"
+msgstr "x86 命令 Nop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:79
+msgid "x86 instruction Push"
+msgstr "x86 命令 Push"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:80
+msgid "x86 instruction Pop"
+msgstr "x86 命令 Pop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:81
+msgid "x86 instruction Cond Jmp"
+msgstr "x86 命令 Cond Jmp"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:82
+msgid "x86 instruction Jmp"
+msgstr "x86 命令 Jmp"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:83
+msgid "x86 instruction Int3"
+msgstr "x86 命令 Int3"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:84
+msgid "x86 instruction Syscall"
+msgstr "x86 命令 Syscall"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:85
+msgid "ARM registers General"
+msgstr "ARM レジスタ 汎用"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:86
+msgid "ARM registers Stack"
+msgstr "ARM レジスタ スタック"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:87
+msgid "ARM instruction Branch"
+msgstr "ARM 命令 Branch"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:88
+msgid "ARM instruction Branchlink"
+msgstr "ARM 命令 Branchlink"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:89
+msgid "ARM instruction Ret"
+msgstr "ARM 命令 Ret"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:90
+msgid "ARM instruction Push"
+msgstr "ARM 命令 Push"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:91
+msgid "ARM instruction Pop"
+msgstr "ARM 命令 Pop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:92
+msgid "ARM instruction Nop"
+msgstr "ARM 命令 Nop"
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:93
+msgid "Addresses"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Directory errors"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:94
+msgid "Instruction bytes"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Detections"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:95
+msgid "Memory offsets"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:679
-msgid "Skipped"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:96
+msgid "Branch targets"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:706
-msgid "Scan options"
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:97
+msgid "Comments"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:98
+msgid "Breakpoint marker"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:99
+msgid "Data transfer"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:100
+msgid "Arithmetic"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:101
+msgid "Logic and shifts"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:102
+msgid "Compare and test"
+msgstr ""
+
+#: xxwidgets/src/disasm/xxwidgets_disasm_options.c:103
+msgid "Instruction prefixes"
+msgstr ""
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:373
+msgid "Map"
+msgstr "マップ"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:378
+msgid "Block"
+msgstr "ブロック"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:379
+msgid "Reload"
+msgstr "再読み込み"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:382
+msgid "not packed (0%)"
+msgstr "非圧縮 (0%)"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:384
+msgid "Save diagram"
+msgstr "グラフを保存"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:391
+msgid "Grid"
+msgstr "グリッド"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy.c:393
+msgid "Entropy diagram"
+msgstr "エントロピー グラフ"
+
+#: xxwidgets/src/entropy/xxwidgets_entropy_dialog.c:19
+msgid "Cannot copy"
+msgstr "コピーできません"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:385
+msgid "Dump to file"
+msgstr "ファイルにダンプ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:386
+msgid "Beginning"
+msgstr "先頭"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:387
+msgid "End"
+msgstr "終わり"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:388
+msgid "Selection start"
+msgstr "選択範囲の先頭"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:389
+msgid "Selection end"
+msgstr "選択範囲の終わり"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:391
+msgid "Row"
+msgstr "行"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:392
+msgid "Clear"
+msgstr "消去"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:394
+msgid "Text"
+msgstr "テキスト"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:395
+msgid "C array"
+msgstr "C 配列"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:397
+msgid "Insert bytes..."
+msgstr "バイトを挿入..."
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:398
+msgid "Delete selected bytes"
+msgstr "選択したバイトを削除"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:401
+msgid "Overwrite bytes..."
+msgstr "バイトを上書き..."
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:402
+msgid "Paste bytes"
+msgstr "バイトを貼り付け"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:403
+msgid "Cut bytes"
+msgstr "バイトを切り取り"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:404
+msgid "Insert pasted bytes"
+msgstr "貼り付けたバイトを挿入"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:406
+msgid "Go to"
+msgstr "移動"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:406
+msgid "Select"
+msgstr "選択"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:432
+msgid "Base"
+msgstr "ベース"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:432
+msgid "Location"
+msgstr "位置"
+
+#: xxwidgets/src/hex/xxwidgets_hex_columns.c:436
+msgid "Width"
+msgstr "幅"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "8 bytes"
+msgstr "8 バイト"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "16 bytes"
+msgstr "16 バイト"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "24 bytes"
+msgstr "24 バイト"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "32 bytes"
+msgstr "32 バイト"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "48 bytes"
+msgstr "48 バイト"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:75
+msgid "64 bytes"
+msgstr "64 バイト"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Bytes per row"
+msgstr "1 行あたりのバイト数"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Editable"
+msgstr "編集可能"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:199
+msgid "Bold non-zero"
+msgstr "非ゼロを太字"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Hex font"
+msgstr "16 進数フォント"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Point size"
+msgstr "ポイント サイズ"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "0 = automatic; 4..96 pt"
+msgstr "0 = 自動; 4..96 pt"
+
+#: xxwidgets/src/hex/xxwidgets_hex_options.c:200
+msgid "Show colons in addresses"
+msgstr "アドレスにコロンを表示"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2474
+msgid "Dump selected bytes"
+msgstr "選択したバイトをダンプ"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2477
+msgid "Output file:"
+msgstr "出力ファイル:"
+
+#: xxwidgets/src/hex/xxwidgets_hexview.c:2481
+msgid "Replace existing file"
+msgstr "既存のファイルを置き換える"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:115
+msgid "Read only"
+msgstr "読み取り専用"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:126
+msgid "Copy hex"
+msgstr "16 進数をコピー"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:127
+msgid "Copy text"
+msgstr "テキストをコピー"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:128
+msgid "Save selection"
+msgstr "選択範囲を保存"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:130
+msgid "Choose a file"
+msgstr "ファイルを選択"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:205
+msgid "Selection"
+msgstr "選択"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:206
+msgid "byte"
+msgid_plural "bytes"
+msgstr[0] "バイト"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:208
+msgid "Empty file"
+msgstr "空のファイル"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:393
+msgid "Cannot read this location; previous bytes retained. Try another offset or Refresh."
+msgstr "この位置を読み取れません。以前のバイトを保持しています。別のオフセットを試すか、更新してください。"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:427
+msgid "Select at most 1 MiB to copy. Save selection can export larger ranges."
+msgstr "コピーできるのは最大 1 MiB です。より大きな範囲は選択範囲を保存で出力できます。"
+
+#: xxwidgets/src/hex/xxwidgets_hexview_browser.c:435
+msgid "Cannot complete action. Check the offset or file access; previous bytes retained on read failure."
+msgstr "操作を完了できません。オフセットまたはファイル アクセスを確認してください。読み取りに失敗したため以前のバイトを保持しています。"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:399
+msgid "Dump region"
+msgstr "領域をダンプ"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:409
+msgid "Show all"
+msgstr "すべて表示"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:413
+msgid "Readonly"
+msgstr "読み取り専用"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:421
+msgid "Virtual address"
+msgstr "仮想アドレス"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:425
+msgid "Relative virtual address"
+msgstr "相対仮想アドレス"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:431
+msgid "No file data at this location"
+msgstr "この位置にファイル データはありません"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:435
+msgid "Memory Map"
+msgstr "メモリ マップ"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:808
+msgid "Cannot read file data; reload or choose another region."
+msgstr "ファイル データを読み取れません。再読み込みするか、別の領域を選択してください。"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:841
+msgid "Save Memory Map"
+msgstr "メモリ マップを保存"
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map.c:874
+msgid "Searching file data..."
+msgstr "ファイル データを検索中..."
+
+#: xxwidgets/src/memorymap/xxwidgets_memory_map_export.c:472
+msgid "Dump all memory map regions"
+msgstr "メモリ マップの全領域をダンプ"
+
+#: xxwidgets/src/registers/xxwidgets_registers.c:15
+msgid "Register"
+msgstr "レジスタ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:416
 msgid "Recursive"
 msgstr "再帰的"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:416
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:416
 msgid "Directory scan results"
-msgstr ""
+msgstr "ディレクトリ スキャンの結果"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:635
+msgid "Error"
+msgstr "エラー"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Scanning"
-msgstr ""
+msgstr "スキャン中"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Finished"
-msgstr ""
+msgstr "完了"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Cancelled"
-msgstr ""
+msgstr "キャンセルされました"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_directory.c:675
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:675
 msgid "Failed"
-msgstr ""
+msgstr "失敗"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:152
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:678
+msgid "File errors"
+msgstr "ファイル エラー"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Directory errors"
+msgstr "ディレクトリ エラー"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Detections"
+msgstr "検出"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:679
+msgid "Skipped"
+msgstr "スキップ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_directory.c:706
+msgid "Scan options"
+msgstr "スキャン オプション"
+
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:152
 msgid "Heuristic scan"
 msgstr "ヒューリスティック スキャン"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:153
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:153
 msgid "Verbose results"
-msgstr ""
+msgstr "詳細な結果"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:154
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:154
 msgid "Aggressive scan"
 msgstr "アグレッシブスキャン"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:155
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:155
 msgid "Hide unknown results"
-msgstr ""
+msgstr "不明な結果を隠す"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:156
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:156
 msgid "Format text report"
-msgstr ""
+msgstr "テキスト レポートを整形"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:159
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:159
 msgid "Scan flags"
-msgstr ""
+msgstr "スキャン フラグ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:160
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:160
 msgid "Databases"
 msgstr "データベース"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_options.c:161
+#: xxwidgets/src/scan/xxwidgets_scan_options.c:161
 msgid "Main database is always used"
-msgstr ""
+msgstr "メイン データベースは常に使用されます"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:868
-msgid "msec"
-msgstr "ミリ秒"
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:452
+msgid "No flags"
+msgstr "フラグなし"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:923
-msgid "Scan report"
-msgstr ""
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:453
+msgid "Main database only"
+msgstr "メイン データベースのみ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:933
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:456
+msgid "Scan results"
+msgstr "スキャン結果"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:457
 msgid "Flags"
 msgstr "フラグ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1092
-msgid "Include tags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:1095
-msgid "Exclude tags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:452
-msgid "No flags"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:453
-msgid "Main database only"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:456
-msgid "Scan results"
-msgstr ""
-
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:461
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:461
 msgid "All tags"
-msgstr ""
+msgstr "すべてのタグ"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:462
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:462
 msgid "No excluded tags"
+msgstr "除外タグなし"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:463
+msgid "Include tags"
+msgstr "包含タグ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:464
+msgid "Exclude tags"
+msgstr "除外タグ"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:868
+msgid "ms"
 msgstr ""
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:935
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:923
+msgid "Scan report"
+msgstr "スキャン レポート"
+
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:935
 msgid "Database"
 msgstr "データベース"
 
-#: dep/xxwidgets/src/scan/xxwidgets_scan_panel.c:946
+#: xxwidgets/src/scan/xxwidgets_scan_panel.c:952
 msgid "Scan engine"
 msgstr "スキャンエンジン"
