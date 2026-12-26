@@ -332,12 +332,15 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
         VERBATIM)
     set(_cxv_about_sources "${CMAKE_CURRENT_BINARY_DIR}/cxvolkolak_about_image.c" src/about_png.c src/about_png.h)
     # The GUI keeps Recent files in xxfclib settings, which xxfclib's
-    # native_emul profile leaves out: build just the settings store here.
+    # native_emul profile leaves out: build just the settings store here, with
+    # xxwidgets' helpers for options, fonts and shortcuts over it.
     set(_cxv_settings_dir "${CXVOLKOLAK_XXFCLIB_SOURCE_DIR}/src/settings")
     set(_cxv_settings_sources
         "${_cxv_settings_dir}/xx_settings.c"
         "${_cxv_settings_dir}/xx_settings_ini.c"
         "${_cxv_settings_dir}/xx_settings_value.c"
+        "${_cxv_settings_dir}/xx_shortcuts.c"
+        "${CXVOLKOLAK_XXWIDGETS_SOURCE_DIR}/src/xxwidgets_settings.c"
         "${CXVOLKOLAK_XXFCLIB_SOURCE_DIR}/src/global/xx_settings_global.c")
     if(WIN32)
         list(APPEND _cxv_settings_sources "${_cxv_settings_dir}/platforms/xx_settings_file_windows.c" "${_cxv_settings_dir}/platforms/xx_settings_windows.c")
@@ -347,7 +350,7 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
         list(APPEND _cxv_settings_sources "${_cxv_settings_dir}/platforms/xx_settings_file_posix.c" "${_cxv_settings_dir}/platforms/xx_settings_posix.c")
     endif()
     add_library(cxvolkolak_settings STATIC ${_cxv_settings_sources})
-    target_link_libraries(cxvolkolak_settings PUBLIC xxfclib::xxfclib)
+    target_link_libraries(cxvolkolak_settings PUBLIC xxwidgets::xxwidgets xxfclib::xxfclib)
     if(APPLE)
         target_link_libraries(cxvolkolak_settings PUBLIC "-framework CoreFoundation")
     endif()

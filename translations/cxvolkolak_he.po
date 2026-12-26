@@ -7,343 +7,383 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/ui.c:204
+#: src/ui.c:206
 msgid "Required companion file check failed."
 msgstr ""
 
-#: src/ui.c:320
+#: src/ui.c:322
 msgid "Unpack cancelled."
 msgstr ""
 
-#: src/ui.c:320
+#: src/ui.c:322
 msgid "Scan cancelled."
 msgstr "הסריקה בוטלה."
 
-#: src/ui.c:321
+#: src/ui.c:323
 msgid "See the result for details."
 msgstr ""
 
-#: src/ui.c:322
+#: src/ui.c:324
 msgid "Unpack complete."
 msgstr ""
 
-#: src/ui.c:322
+#: src/ui.c:324
 msgid "Scan complete."
 msgstr ""
 
-#: src/ui.c:439
+#: src/ui.c:441
 #, c-format
 msgid "%s → %s (%.1f× larger)"
 msgstr ""
 
-#: src/ui.c:440
+#: src/ui.c:442
 #, c-format
 msgid "%s → %s (%.1f%% smaller)"
 msgstr ""
 
-#: src/ui.c:443
+#: src/ui.c:445
 #, c-format
 msgid "%s → a directory"
 msgstr ""
 
-#: src/ui.c:448
+#: src/ui.c:450
 #, c-format
 msgid "%.1f s"
 msgstr ""
 
-#: src/ui.c:449
+#: src/ui.c:451
 msgid "unknown script"
 msgstr ""
 
-#: src/ui.c:450
+#: src/ui.c:452
 msgid "xxdebug emulator adapter"
 msgstr ""
 
-#: src/ui.c:450
+#: src/ui.c:452
 msgid "xxemul emulator"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:453
 #, c-format
 msgid "%s has been unpacked"
 msgstr ""
 
-#: src/ui.c:454
+#: src/ui.c:456
 msgid "File"
 msgstr "קובץ"
 
-#: src/ui.c:455
+#: src/ui.c:457
 msgid "Size"
 msgstr "גודל"
 
-#: src/ui.c:456
+#: src/ui.c:458
 msgid "Detected"
 msgstr ""
 
-#: src/ui.c:457
+#: src/ui.c:459
 msgid "Unpacker used"
 msgstr ""
 
-#: src/ui.c:458
+#: src/ui.c:460
 msgid "Format"
 msgstr "פורמט"
 
-#: src/ui.c:459
+#: src/ui.c:461
 msgid "Relocs"
 msgstr "עוברת דירה מחדש"
 
-#: src/ui.c:460
+#: src/ui.c:462
 msgid "Time"
 msgstr "זמן"
 
-#: src/ui.c:461
+#: src/ui.c:463
 msgid "Output"
 msgstr "פלט"
 
-#: src/ui.c:466
+#: src/ui.c:468
 msgid "Unpack complete"
 msgstr ""
 
-#: src/ui.c:466
+#: src/ui.c:468
 msgid "OK"
 msgstr "אישור"
 
-#: src/ui.c:481
+#: src/ui.c:483
 #, c-format
 msgid "Unpacking %s"
 msgstr ""
 
-#: src/ui.c:520
+#: src/ui.c:522
 msgid "Bugreports:"
 msgstr "דיווחי שגיאות:"
 
-#: src/ui.c:521
+#: src/ui.c:523
 msgid "Website:"
 msgstr "אתר אינטרנט:"
 
-#: src/ui.c:522
+#: src/ui.c:524
 msgid "Donate(Paypal):"
 msgstr ""
 
-#: src/ui.c:523
+#: src/ui.c:525
 msgid "Donate(BTC):"
 msgstr ""
 
-#: src/ui.c:524
+#: src/ui.c:526
 msgid "Source code:"
 msgstr "קוד מקור:"
 
-#: src/ui.c:533
+#: src/ui.c:535
 msgid "About CXVolkolak"
 msgstr ""
 
-#: src/ui.c:538
+#: src/ui.c:540
 msgid "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script unpacks it in the xxemul emulator."
 msgstr ""
 
-#: src/ui.c:568
+#: src/ui.c:570
 msgid "native widgets and dialogs"
 msgstr ""
 
-#: src/ui.c:569
+#: src/ui.c:571
 msgid "signature database"
 msgstr ""
 
-#: src/ui.c:614
-msgid "Emulator"
-msgstr ""
-
-#: src/ui.c:615
-msgid "Use the xxdebug emulator adapter (--debug-emul)"
-msgstr ""
-
-#: src/ui.c:616
-msgid "Unpack script"
-msgstr ""
-
-#: src/ui.c:617
-msgid "Script options (NAME=value;NAME=value)"
-msgstr ""
-
-#: src/ui.c:618
-msgid "Script options override the selected script's defaults."
-msgstr ""
-
-#: src/ui.c:627
-msgid "System"
-msgstr ""
-
-#: src/ui.c:639
-msgid "Language"
-msgstr "שפה"
-
-#: src/ui.c:641
-msgid "Language changes apply after restarting."
-msgstr ""
-
-#: src/ui.c:648
+#: src/ui.c:624
 msgid "Scan"
 msgstr "סרוק"
 
-#: src/ui.c:649
+#: src/ui.c:625
 msgid "Unpack"
 msgstr "פרוק"
 
-#: src/ui.c:650
-msgid "Appearance"
-msgstr "מראה"
+#: src/ui.c:626
+msgid "Open executable"
+msgstr ""
 
-#: src/ui.c:651
-msgid "Fonts"
-msgstr "גופנים"
+#: src/ui.c:627
+msgid "Recent files"
+msgstr "קבצים אחרונים"
 
-#: src/ui.c:654
+#: src/ui.c:628
+msgid "Log"
+msgstr "יומן אירועים"
+
+#: src/ui.c:629
 msgid "Options"
 msgstr "אפשרויות"
 
-#: src/ui.c:672
-msgid "Restart CXVolkolak to use the new language."
+#: src/ui.c:630
+msgid "About"
+msgstr "אודות"
+
+#: src/ui.c:631
+msgid "Exit"
+msgstr "יציאה"
+
+#: src/ui.c:677
+msgid "Scan (Ctrl+R)"
 msgstr ""
 
-#: src/ui.c:672
+#: src/ui.c:678
+msgid "Scan and unpack (Ctrl+U)"
+msgstr ""
+
+#: src/ui.c:679
+msgid "Options (Ctrl+O)"
+msgstr ""
+
+#: src/ui.c:680
+msgid "About (F1)"
+msgstr ""
+
+#: src/ui.c:681
+msgid "Exit (Ctrl+Q)"
+msgstr ""
+
+#: src/ui.c:753
+msgid "Emulator"
+msgstr ""
+
+#: src/ui.c:754
+msgid "Use the xxdebug emulator adapter (--debug-emul)"
+msgstr ""
+
+#: src/ui.c:755
+msgid "Unpack script"
+msgstr ""
+
+#: src/ui.c:756
+msgid "Script options (NAME=value;NAME=value)"
+msgstr ""
+
+#: src/ui.c:757
+msgid "Script options override the selected script's defaults."
+msgstr ""
+
+#: src/ui.c:764
+msgid "System"
+msgstr ""
+
+#: src/ui.c:764
+msgid "Light"
+msgstr ""
+
+#: src/ui.c:764
+msgid "Dark"
+msgstr ""
+
+#: src/ui.c:786
+msgid "Stay on top"
+msgstr ""
+
+#: src/ui.c:787
+msgid "Remember the window size"
+msgstr ""
+
+#: src/ui.c:789
+msgid "Remember recent files"
+msgstr ""
+
+#: src/ui.c:791
+msgid "Recent files to remember"
+msgstr ""
+
+#: src/ui.c:794
+msgid "Style"
+msgstr ""
+
+#: src/ui.c:795
+msgid "Language"
+msgstr "שפה"
+
+#: src/ui.c:797
+msgid "Language changes apply after restarting."
+msgstr ""
+
+#: src/ui.c:804
+msgid "Appearance"
+msgstr "מראה"
+
+#: src/ui.c:805
+msgid "Shortcuts"
+msgstr "קיצורי דרך"
+
+#: src/ui.c:807
+msgid "Fonts"
+msgstr "גופנים"
+
+#: src/ui.c:853
 msgid "Options saved for this session."
 msgstr ""
 
-#: src/ui.c:811
+#: src/ui.c:854
+msgid "Restart CXVolkolak to use the new language."
+msgstr ""
+
+#: src/ui.c:855
+msgid "Options saved."
+msgstr ""
+
+#: src/ui.c:1032
 msgid "Ready."
 msgstr ""
 
-#: src/ui.c:857
+#: src/ui.c:1078
 #, c-format
 msgid "Cannot read the script: %s"
 msgstr ""
 
-#: src/ui.c:857
+#: src/ui.c:1078
 msgid "unknown error"
 msgstr ""
 
-#: src/ui.c:863
+#: src/ui.c:1084
 msgid "The script's default options cannot be shown."
 msgstr ""
 
-#: src/ui.c:896
+#: src/ui.c:1117
 msgid "Advanced: choose the script and its settings, then Unpack."
 msgstr ""
 
-#: src/ui.c:897
+#: src/ui.c:1118
 msgid "No unpack scripts for this file's format."
 msgstr ""
 
-#: src/ui.c:897
+#: src/ui.c:1118
 msgid "Enter an input file path to list its scripts."
 msgstr ""
 
-#: src/ui.c:986
+#: src/ui.c:1207
 msgid "Required companion file check"
 msgstr ""
 
-#: src/ui.c:1021
-msgid "Log"
-msgstr "יומן אירועים"
-
-#: src/ui.c:1036
+#: src/ui.c:1257
 msgid "Recent files cleared."
 msgstr ""
 
-#: src/ui.c:1048
+#: src/ui.c:1269
 msgid "Choose the output directory"
 msgstr ""
 
-#: src/ui.c:1048
-msgid "Open executable"
-msgstr ""
-
-#: src/ui.c:1064
+#: src/ui.c:1285
 msgid "A path is too long."
 msgstr ""
 
-#: src/ui.c:1069
+#: src/ui.c:1290
 msgid "Enter an input file path."
 msgstr ""
 
-#: src/ui.c:1071
+#: src/ui.c:1292
 msgid "Cannot list the file types."
 msgstr ""
 
-#: src/ui.c:1083
+#: src/ui.c:1304
 msgid "Cannot read the scan settings."
 msgstr ""
 
-#: src/ui.c:1095
+#: src/ui.c:1316
 msgid "Choose a script."
 msgstr ""
 
-#: src/ui.c:1098
+#: src/ui.c:1319
 msgid "The script settings are too long."
 msgstr ""
 
-#: src/ui.c:1122
+#: src/ui.c:1343
 msgid "Unable to start the operation."
 msgstr ""
 
-#: src/ui.c:1123
+#: src/ui.c:1344
 msgid "Scanning and unpacking..."
 msgstr ""
 
-#: src/ui.c:1123
+#: src/ui.c:1344
 msgid "Scanning..."
 msgstr "סורק..."
 
-#: src/ui.c:1225
+#: src/ui.c:1446
 msgid "Enter a value, as in the Default column."
 msgstr ""
 
-#: src/ui.c:1226
+#: src/ui.c:1447
 msgid "Setting changed."
 msgstr ""
 
-#: src/ui.c:1655
-msgid "Scan (Ctrl+R)"
-msgstr ""
-
-#: src/ui.c:1658
+#: src/ui.c:1884
 msgid "File type"
 msgstr "סוג קובץ"
 
-#: src/ui.c:1661
+#: src/ui.c:1887
 msgid "Scan as this file type (Automatic: DIE's choice)"
 msgstr ""
 
-#: src/ui.c:1665
+#: src/ui.c:1891
 msgid "Advanced"
 msgstr "מתקדם"
 
-#: src/ui.c:1667
-msgid "About"
-msgstr "אודות"
-
-#: src/ui.c:1668
-msgid "Exit"
-msgstr "יציאה"
-
-#: src/ui.c:1683
+#: src/ui.c:1909
 msgid "Choose the unpack script and its settings"
-msgstr ""
-
-#: src/ui.c:1686
-msgid "Scan and unpack (Ctrl+U)"
-msgstr ""
-
-#: src/ui.c:1687
-msgid "Options (Ctrl+O)"
-msgstr ""
-
-#: src/ui.c:1688
-msgid "About (F1)"
-msgstr ""
-
-#: src/ui.c:1689
-msgid "Exit (Ctrl+Q)"
 msgstr ""
 
 #: xxwidgets/src/xxwidget_binaryviewer.c:32
@@ -652,10 +692,6 @@ msgstr "להסיר"
 #: xxwidgets/src/xxwidgets_die_main_panel.c:39
 msgid "Update database"
 msgstr "עדכן מסד נתונים"
-
-#: xxwidgets/src/xxwidgets_die_main_panel.c:40
-msgid "Shortcuts"
-msgstr "קיצורי דרך"
 
 #: xxwidgets/src/xxwidgets_die_main_panel.c:45
 msgid "File info"
@@ -1095,10 +1131,6 @@ msgstr "לא ניתן להעתיק כל כך הרבה נתונים"
 msgid "File name"
 msgstr "שם קובץ"
 
-#: xxwidgets/src/xxwidgets_file_name_bar.c:40
-msgid "Recent files"
-msgstr "קבצים אחרונים"
-
 #: xxwidgets/src/xxwidgets_file_name_bar.c:41
 msgid "Open file"
 msgstr "פתח קובץ"
@@ -1429,6 +1461,14 @@ msgstr "סרוק לאחר הפתיחה"
 msgid "%s: the text is too long."
 msgstr ""
 
+#: xxwidgets/src/xxwidgets_options_pages.c:1256
+msgid "Shortcut"
+msgstr "קיצור"
+
+#: xxwidgets/src/xxwidgets_options_pages.c:1262
+msgid "Change shortcuts..."
+msgstr ""
+
 #: xxwidgets/src/xxwidgets_process.c:336
 msgid "Working..."
 msgstr "עובד..."
@@ -1568,27 +1608,27 @@ msgstr "חפש הכל"
 msgid "%s is already used by \"%s\"."
 msgstr ""
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:225
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:226
+msgid "Press Cmd, Ctrl or Option with a key, or a function key."
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:228
 msgid "Press Ctrl, Alt or Meta with a key, or a function key."
 msgstr ""
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:270
-msgid "Shortcut"
-msgstr "קיצור"
-
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:272
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:276
 msgid "Press the new shortcut"
 msgstr ""
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:273
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:277
 msgid "Clear"
 msgstr "נקה"
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:276
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:280
 msgid "Reset All"
 msgstr ""
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:337
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:341
 msgid "Shortcuts Editor"
 msgstr ""
 
@@ -1780,89 +1820,89 @@ msgstr ""
 msgid "Uncheck shown"
 msgstr ""
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1438
 msgid "Undo"
 msgstr "בטל פעולה"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1438
 msgid "Redo"
 msgstr "בצע שוב"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1438
 msgid "Cut"
 msgstr "גזור"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1438
 msgid "Paste"
 msgstr "הדבק"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:1435
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:1438
 msgid "Select All"
 msgstr "בחר הכל"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2913
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2916
 #, c-format
 msgid "Hide %s"
 msgstr "הסתר את %s"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2915
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2918
 msgid "Hide Others"
 msgstr "הסתר אחרים"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2918
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2921
 msgid "Show All"
 msgstr "הצג הכל"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2921
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2924
 #, c-format
 msgid "Quit %s"
 msgstr "צא מ-%s"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2927
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2930
 msgid "Edit"
 msgstr "עריכה"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2943
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2946
 msgid "Window"
 msgstr "חלון"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2945
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2948
 msgid "Minimize"
 msgstr "מזער"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:2946
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:2949
 msgid "Zoom"
 msgstr "זום"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3351
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3354
 msgid "DIE signature source editor"
 msgstr "עורך מקור חתימות DIE"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3352
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3355
 msgid "JavaScript signature editor. Tab indents; Control-Tab moves focus."
 msgstr "עורך חתימות JavaScript. Tab מזיח; Control-Tab מעביר מיקוד."
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3361
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3364
 msgid "Source code"
 msgstr "קוד מקור"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3466
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3469
 msgid "File overview"
 msgstr "סקירת קובץ"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3467
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3470
 msgid "File overview: click or drag to go to a file offset"
 msgstr "סקירת קובץ: לחץ או גרור כדי לעבור להיסט בקובץ"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3479
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3482
 msgid "Binary canvas. Arrow keys select pixels."
 msgstr "בד בינארי. מקשי החצים בוחרים פיקסלים."
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3479
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3482
 msgid "Resizable panel splitter"
 msgstr "מפריד חלוניות ניתן לשינוי גודל"
 
-#: xxwidgets/src/backends/xxwidgets_cocoa.m:3483
+#: xxwidgets/src/backends/xxwidgets_cocoa.m:3486
 msgid "Entropy diagram. Click for sample details."
 msgstr "תרשים אנטרופיה. לחץ לפרטי הדגימה."
 

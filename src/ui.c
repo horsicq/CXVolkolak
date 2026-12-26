@@ -15,6 +15,7 @@
 #include <xxfclib/scan/xx_scan.h>
 #include <xxfclib/threads/xx_threads.h>
 #include <xxwidgets/xxwidgets_options_pages.h>
+#include <xxwidgets/xxwidgets_settings.h>
 #include <xxwidgets/xxwidgets_process.h>
 #include <xxwidgets/xxwidgets_file_name_bar.h>
 #include <xxwidgets/xxwidgets_recent_files.h>
@@ -121,6 +122,7 @@ typedef struct volkolak_ui {
     int catalog_failed;
     char script_options[1024];
     xxwidgets_font_options fonts;
+    xxwidgets_shortcut_set shortcuts;
     size_t options_page;
     /* Filled by the workflow when an unpack succeeds (cxvolkolak_request). */
     char result_output[4096], result_script[256], result_detection[256];
@@ -595,6 +597,7 @@ static xxwidgets_status about_dialog(volkolak_ui *ui)
 /* Options: Detect It Easy's common dialog with its Scan and Fonts pages and
  * CXVolkolak's Unpack page. Scan edits the scan bar's Flags and Database. */
 static void save_language(volkolak_ui *ui);
+static void recent_save(volkolak_ui *ui);
 #define LANGUAGE_KEY "Language"
 /* The language before any choice: the system's, as in Detect It Easy. The
  * smoke build starts in English so its checks see the English captions. */
@@ -604,8 +607,144 @@ static void save_language(volkolak_ui *ui);
 #define DEFAULT_LANGUAGE XXWIDGETS_TR_SYSTEM
 #endif
 
+/* The other settings, by the names of their options. */
+#define KEY_SCAN_FLAGS "Scan/Flags"
+#define KEY_SCAN_DATABASES "Scan/Databases"
+#define KEY_DEBUG_EMUL "Unpack/DebugEmulator"
+#define KEY_SCRIPT_OPTIONS "Unpack/ScriptOptions"
+#define KEY_STAY_ON_TOP "View/StayOnTop"
+#define KEY_REMEMBER_SIZE "View/RememberSize"
+#define KEY_WINDOW_SIZE "View/WindowSize"
+#define KEY_STYLE "View/Style"
+#define KEY_REMEMBER_RECENT "View/RememberRecent"
+#define KEY_RECENT_LIMIT "View/RecentLimit"
+#define KEY_FONTS "Font/"
+#define KEY_SHORTCUTS "Shortcuts/"
+
+static const xxwidgets_shortcut_command shortcut_commands[] = {{"scan", N_("Scan"), "Ctrl+R", ACTION_SCAN},
+                                                               {"unpack", N_("Unpack"), "Ctrl+U", ACTION_UNPACK},
+                                                               {"open", N_("Open executable"), "", ACTION_BROWSE},
+                                                               {"recent", N_("Recent files"), "", ACTION_RECENT},
+                                                               {"log", N_("Log"), "", ACTION_LOG},
+                                                               {"options", N_("Options"), "Ctrl+O", ACTION_OPTIONS},
+                                                               {"about", N_("About"), "F1", ACTION_ABOUT},
+                                                               {"exit", N_("Exit"), "Ctrl+Q", ACTION_QUIT}};
+#define SHORTCUT_COUNT (sizeof(shortcut_commands) / sizeof(*shortcut_commands))
+static const char *const style_ids[] = {"system", "light", "dark"};
+static const char *const recent_limits[] = {"10", "5", "20"};
+#define CHOICES(array) (sizeof(array) / sizeof(*(array)))
+
+/* The index of a stored choice; the first one is the default. */
+static int stored_choice(const volkolak_ui *ui, const char *key, const char *const *items, size_t count)
+{
+    char text[32];
+    if (xxwidgets_settings_get_text(ui->settings, key, text, sizeof(text)))
+        for (size_t i = 0; i < count; ++i)
+            if (!strcmp(text, items[i])) return (int)i;
+    return 0;
+}
+
+static xxwidgets_status store_choice(volkolak_ui *ui, const char *key, const char *const *items, int choice)
+{
+    return xxwidgets_settings_set_text(ui->settings, key, choice > 0 ? items[choice] : "");
+}
+
+static int stored_bits(const volkolak_ui *ui, const char *key, unsigned int *bits)
+{
+    char text[32], *end;
+    unsigned long value;
+    if (!xxwidgets_settings_get_text(ui->settings, key, text, sizeof(text))) return 0;
+    value = strtoul(text, &end, 10);
+    if (end == text || *end || value > 0xffffffffUL) return 0;
+    *bits = (unsigned int)value;
+    return 1;
+}
+
+static xxwidgets_status store_bits(volkolak_ui *ui, const char *key, unsigned int bits)
+{
+    char text[32];
+    snprintf(text, sizeof(text), "%u", bits);
+    return xxwidgets_settings_set_text(ui->settings, key, text);
+}
+
+/* The keys, and the tooltips that name them. */
+static xxwidgets_status apply_shortcuts(volkolak_ui *ui)
+{
+    const struct {
+        xxwidgets_widget *widget;
+        int action;
+        const char *text;
+    } tips[] = {{ui->scan, ACTION_SCAN, TR("Scan (Ctrl+R)")},
+                {ui->unpack, ACTION_UNPACK, TR("Scan and unpack (Ctrl+U)")},
+                {ui->options, ACTION_OPTIONS, TR("Options (Ctrl+O)")},
+                {ui->about, ACTION_ABOUT, TR("About (F1)")},
+                {ui->quit, ACTION_QUIT, TR("Exit (Ctrl+Q)")}};
+    xxwidgets_status result = XXWIDGETS_OK;
+    char caption[256];
+    for (size_t i = 0; result == XXWIDGETS_OK && i < sizeof(tips) / sizeof(*tips); ++i) {
+        xxwidgets_shortcut_set_caption(&ui->shortcuts, tips[i].action, tips[i].text, caption, sizeof(caption));
+        result = xxwidgets_widget_set_tooltip(tips[i].widget, caption);
+    }
+    return result == XXWIDGETS_OK ? xxwidgets_shortcut_set_install(&ui->shortcuts, ui->window, NULL, 0) : result;
+}
+
+/* Stay on top and the colors, where the system has them. */
+static xxwidgets_status apply_window_options(volkolak_ui *ui)
+{
+    static const xxwidgets_color_scheme schemes[] = {XXWIDGETS_COLORS_SYSTEM, XXWIDGETS_COLORS_LIGHT, XXWIDGETS_COLORS_DARK};
+    xxwidgets_status result;
+    if (ui->backend == XXWIDGETS_BACKEND_TUI) return XXWIDGETS_OK;
+    result = xxwidgets_window_set_topmost(ui->window, xxwidgets_settings_get_bool(ui->settings, KEY_STAY_ON_TOP, 0));
+    if (result == XXWIDGETS_OK && xxwidgets_app_color_scheme_available(ui->app))
+        result = xxwidgets_app_set_color_scheme(ui->app, schemes[stored_choice(ui, KEY_STYLE, style_ids, CHOICES(style_ids))]);
+    return result;
+}
+
+static xxwidgets_status apply_fonts(volkolak_ui *ui)
+{
+    xxwidgets_status result = xxwidgets_app_set_font_options(ui->app, &ui->fonts);
+    /* Fonts change the measured sizes: lay out again. */
+    if (result == XXWIDGETS_OK) result = size_window(ui, 0);
+    if (result == XXWIDGETS_OK) result = layout(ui);
+    return result;
+}
+
+/* A new limit needs a new list: the newest files stay. */
+static xxwidgets_status open_recent(volkolak_ui *ui)
+{
+    size_t limit = (size_t)atoi(recent_limits[stored_choice(ui, KEY_RECENT_LIMIT, recent_limits, CHOICES(recent_limits))]);
+    xxwidgets_recent_files *recent = NULL;
+    xxwidgets_status result;
+    if (ui->recent && xxwidgets_recent_files_limit(ui->recent) == limit) return XXWIDGETS_OK;
+    result = xxwidgets_recent_files_create(limit, &recent);
+    if (result != XXWIDGETS_OK) return result;
+    for (size_t i = ui->recent ? xxwidgets_recent_files_count(ui->recent) : 0; i-- > 0;) (void)xxwidgets_recent_files_add(recent, xxwidgets_recent_files_get(ui->recent, i));
+    xxwidgets_recent_files_destroy(ui->recent);
+    ui->recent = recent;
+    return XXWIDGETS_OK;
+}
+
+static xxwidgets_options_form_field *add_field(xxwidgets_form_page_values *page, xxwidgets_form_field_kind kind, const char *label, int value)
+{
+    xxwidgets_options_form_field *field = &page->fields[page->count++];
+    field->kind = kind;
+    field->label = label;
+    field->value = value;
+    return field;
+}
+
+static xxwidgets_options_form_field *add_choice(xxwidgets_form_page_values *page, const char *label, const char *const *items, size_t count, int value)
+{
+    xxwidgets_options_form_field *field = add_field(page, XXWIDGETS_FORM_COMBOBOX, label, value);
+    field->items = items;
+    field->item_count = count;
+    return field;
+}
+
 static xxwidgets_status options_dialog(volkolak_ui *ui)
 {
+    enum { PAGE_SCAN, PAGE_UNPACK, PAGE_APPEARANCE, PAGE_SHORTCUTS, PAGE_FONTS, PAGE_COUNT };
+    const int native = ui->backend != XXWIDGETS_BACKEND_TUI;
     xxwidgets_scan_options scan;
     xxwidgets_font_options fonts = ui->fonts;
     char script_options[sizeof(ui->script_options)];
@@ -617,59 +756,140 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
         {XXWIDGETS_FORM_EDIT, TR("Script options (NAME=value;NAME=value)"), 0, 0, script_options, sizeof(script_options), "", NULL, 0},
         {XXWIDGETS_FORM_LABEL, TR("Script options override the selected script's defaults."), 0, 0, NULL, 0, NULL, NULL, 0}};
     xxwidgets_form_page_values unpack_values = {unpack, sizeof(unpack) / sizeof(*unpack)};
-    /* Appearance, as in Detect It Easy: the interface language. Only the
-     * languages whose catalog the program has are offered. */
+    /* Only the languages whose catalog the program has are offered. */
     const char *language_items[2 + 64];
     const char *language_codes[2 + 64];
     size_t language_count = 0;
     int language_index = 0;
+    const char *const styles[] = {TR(N_("System")), TR(N_("Light")), TR(N_("Dark"))};
+    xxwidgets_options_form_field appearance[8], *language, *style = NULL, *on_top = NULL, *keep_size = NULL, *keep_recent, *limit;
+    xxwidgets_form_page_values appearance_values = {appearance, 0};
+    xxwidgets_shortcut_edit keys[SHORTCUT_COUNT];
+    xxwidgets_shortcuts_page_values key_values = {keys, SHORTCUT_COUNT};
+    xxwidgets_options_page pages[PAGE_COUNT];
+    int accepted = 0, language_changed;
+    xxwidgets_status result, saved = XXWIDGETS_OK;
     language_codes[language_count] = XXWIDGETS_TR_SYSTEM;
     language_items[language_count++] = TR(N_("System"));
     language_codes[language_count] = XXWIDGETS_TR_ENGLISH;
     language_items[language_count++] = "English";
     for (size_t i = 0; i < xxwidgets_tr_language_count() && language_count < sizeof(language_items) / sizeof(*language_items); ++i) {
-        const xxwidgets_tr_language *language = xxwidgets_tr_language_at(i);
-        if (!cxvolkolak_language_available(ui->request.program, language->code)) continue;
-        language_codes[language_count] = language->code;
-        language_items[language_count++] = language->name;
+        const xxwidgets_tr_language *entry = xxwidgets_tr_language_at(i);
+        if (!cxvolkolak_language_available(ui->request.program, entry->code)) continue;
+        language_codes[language_count] = entry->code;
+        language_items[language_count++] = entry->name;
     }
     for (size_t i = 0; i < language_count; ++i)
         if (strcmp(language_codes[i], ui->language) == 0) language_index = (int)i;
-    xxwidgets_options_form_field appearance[] = {
-        {XXWIDGETS_FORM_COMBOBOX, TR(N_("Language")), language_index, strcmp(DEFAULT_LANGUAGE, XXWIDGETS_TR_ENGLISH) == 0, NULL, 0, NULL,
-         language_items, language_count},
-        {XXWIDGETS_FORM_LABEL, TR(N_("Language changes apply after restarting.")), 0, 0, NULL, 0, NULL, NULL, 0}};
-    xxwidgets_form_page_values appearance_values = {appearance, sizeof(appearance) / sizeof(*appearance)};
-    xxwidgets_options_page pages[4];
-    int accepted = 0;
+    memset(appearance, 0, sizeof(appearance));
+    if (native) {
+        on_top = add_field(&appearance_values, XXWIDGETS_FORM_CHECKBOX, TR(N_("Stay on top")), xxwidgets_settings_get_bool(ui->settings, KEY_STAY_ON_TOP, 0));
+        keep_size = add_field(&appearance_values, XXWIDGETS_FORM_CHECKBOX, TR(N_("Remember the window size")), xxwidgets_settings_get_bool(ui->settings, KEY_REMEMBER_SIZE, 0));
+    }
+    keep_recent = add_field(&appearance_values, XXWIDGETS_FORM_CHECKBOX, TR(N_("Remember recent files")), xxwidgets_settings_get_bool(ui->settings, KEY_REMEMBER_RECENT, 1));
+    keep_recent->default_value = 1;
+    limit = add_choice(&appearance_values, TR(N_("Recent files to remember")), recent_limits, CHOICES(recent_limits),
+                       stored_choice(ui, KEY_RECENT_LIMIT, recent_limits, CHOICES(recent_limits)));
+    if (native && xxwidgets_app_color_scheme_available(ui->app))
+        style = add_choice(&appearance_values, TR(N_("Style")), styles, CHOICES(styles), stored_choice(ui, KEY_STYLE, style_ids, CHOICES(style_ids)));
+    language = add_choice(&appearance_values, TR(N_("Language")), language_items, language_count, language_index);
+    language->default_value = strcmp(DEFAULT_LANGUAGE, XXWIDGETS_TR_ENGLISH) == 0;
+    add_field(&appearance_values, XXWIDGETS_FORM_LABEL, TR(N_("Language changes apply after restarting.")), 0);
+    xxwidgets_shortcut_set_get_edits(&ui->shortcuts, keys);
     memcpy(script_options, ui->script_options, sizeof(script_options));
-    xxwidgets_status result = xxwidgets_scan_panel_get_flags(ui->panel, &scan.flags);
+    result = xxwidgets_scan_panel_get_flags(ui->panel, &scan.flags);
     if (result == XXWIDGETS_OK) result = xxwidgets_scan_panel_get_databases(ui->panel, &scan.databases);
-    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_scan(&pages[0], TR(N_("Scan")), &scan);
-    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_form(&pages[1], TR(N_("Unpack")), &unpack_values);
-    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_form(&pages[2], TR(N_("Appearance")), &appearance_values);
-    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_fonts(&pages[3], TR(N_("Fonts")), &fonts);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_scan(&pages[PAGE_SCAN], TR(N_("Scan")), &scan);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_form(&pages[PAGE_UNPACK], TR(N_("Unpack")), &unpack_values);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_form(&pages[PAGE_APPEARANCE], TR(N_("Appearance")), &appearance_values);
+    if (result == XXWIDGETS_OK) result = xxwidgets_options_page_shortcuts(&pages[PAGE_SHORTCUTS], TR(N_("Shortcuts")), &key_values);
+    /* The terminal has its own font. */
+    if (result == XXWIDGETS_OK && native) result = xxwidgets_options_page_fonts(&pages[PAGE_FONTS], TR(N_("Fonts")), &fonts);
     if (result == XXWIDGETS_OK) {
-        pages[3].height = 23;
-        result = xxwidgets_options_pages_dialog(ui->window, TR(N_("Options")), pages, 4, &ui->options_page, &accepted);
+        if (native) pages[PAGE_FONTS].height = 23;
+        result = xxwidgets_options_pages_dialog(ui->window, TR(N_("Options")), pages, native ? PAGE_COUNT : PAGE_FONTS, &ui->options_page, &accepted);
     }
     if (result != XXWIDGETS_OK || !accepted) return result;
     result = xxwidgets_scan_panel_set_flags(ui->panel, scan.flags);
     if (result == XXWIDGETS_OK) result = xxwidgets_scan_panel_set_databases(ui->panel, scan.databases);
-    if (result == XXWIDGETS_OK) result = xxwidgets_app_set_font_options(ui->app, &fonts);
-    /* Fonts change the measured sizes: lay out again. */
-    if (result == XXWIDGETS_OK) result = size_window(ui, 0);
-    if (result == XXWIDGETS_OK) result = layout(ui);
-    if (result != XXWIDGETS_OK) return result;
-    ui->fonts = fonts;
     ui->debug_emul = unpack[UNPACK_DEBUG_EMUL].value;
-    int language_changed = strcmp(language_codes[appearance[0].value], ui->language) != 0;
+    memcpy(ui->script_options, script_options, sizeof(ui->script_options));
+    if (result == XXWIDGETS_OK && native) {
+        xxwidgets_font_options previous = ui->fonts;
+        ui->fonts = fonts;
+        result = apply_fonts(ui);
+        if (result != XXWIDGETS_OK) ui->fonts = previous;
+    }
+    if (xxwidgets_shortcut_set_set_edits(&ui->shortcuts, keys) && result == XXWIDGETS_OK) result = apply_shortcuts(ui);
+    if (result != XXWIDGETS_OK) return result;
+    /* What cannot be saved still holds for this session. */
+#define SAVE(call)                                            \
+    do {                                                      \
+        xxwidgets_status status = call;                       \
+        if (status != XXWIDGETS_OK) saved = status;           \
+    } while (0)
+    SAVE(store_bits(ui, KEY_SCAN_FLAGS, scan.flags));
+    SAVE(store_bits(ui, KEY_SCAN_DATABASES, scan.databases));
+    SAVE(xxwidgets_settings_set_bool(ui->settings, KEY_DEBUG_EMUL, ui->debug_emul));
+    SAVE(xxwidgets_settings_set_text(ui->settings, KEY_SCRIPT_OPTIONS, ui->script_options));
+    if (on_top) SAVE(xxwidgets_settings_set_bool(ui->settings, KEY_STAY_ON_TOP, on_top->value));
+    if (keep_size) SAVE(xxwidgets_settings_set_bool(ui->settings, KEY_REMEMBER_SIZE, keep_size->value));
+    SAVE(xxwidgets_settings_set_bool(ui->settings, KEY_REMEMBER_RECENT, keep_recent->value));
+    SAVE(store_choice(ui, KEY_RECENT_LIMIT, recent_limits, limit->value));
+    if (style) SAVE(store_choice(ui, KEY_STYLE, style_ids, style->value));
+    if (native) SAVE(xxwidgets_settings_set_fonts(ui->settings, KEY_FONTS, &ui->fonts));
+    SAVE(xxwidgets_shortcut_set_save(&ui->shortcuts, ui->settings, KEY_SHORTCUTS));
+#undef SAVE
+    result = open_recent(ui);
+    if (result != XXWIDGETS_OK) return result;
+    recent_save(ui);
+    result = apply_window_options(ui);
+    if (result != XXWIDGETS_OK) return result;
+    language_changed = strcmp(language_codes[language->value], ui->language) != 0;
     if (language_changed) {
-        snprintf(ui->language, sizeof(ui->language), "%s", language_codes[appearance[0].value]);
+        snprintf(ui->language, sizeof(ui->language), "%s", language_codes[language->value]);
         save_language(ui);
     }
-    memcpy(ui->script_options, script_options, sizeof(ui->script_options));
-    return xxwidgets_widget_set_text(ui->status, language_changed ? TR(N_("Restart CXVolkolak to use the new language.")) : TR(N_("Options saved for this session.")));
+    return xxwidgets_widget_set_text(ui->status, saved != XXWIDGETS_OK ? TR(N_("Options saved for this session."))
+                                                 : language_changed    ? TR(N_("Restart CXVolkolak to use the new language."))
+                                                                       : TR(N_("Options saved.")));
+}
+
+/* The saved options, once the window and its controls exist. */
+static xxwidgets_status load_options(volkolak_ui *ui)
+{
+    unsigned int bits;
+    int width = 0, height = 0;
+    xxwidgets_status result = xxwidgets_shortcut_set_load(&ui->shortcuts, shortcut_commands, SHORTCUT_COUNT, ui->settings, KEY_SHORTCUTS);
+    ui->debug_emul = xxwidgets_settings_get_bool(ui->settings, KEY_DEBUG_EMUL, 0);
+    (void)xxwidgets_settings_get_text(ui->settings, KEY_SCRIPT_OPTIONS, ui->script_options, sizeof(ui->script_options));
+    /* Bits of another version are refused: the panel keeps its own. */
+    if (stored_bits(ui, KEY_SCAN_FLAGS, &bits)) (void)xxwidgets_scan_panel_set_flags(ui->panel, bits);
+    if (stored_bits(ui, KEY_SCAN_DATABASES, &bits)) (void)xxwidgets_scan_panel_set_databases(ui->panel, bits);
+    if (result == XXWIDGETS_OK) result = apply_shortcuts(ui);
+    if (result != XXWIDGETS_OK || ui->backend == XXWIDGETS_BACKEND_TUI) return result;
+    xxwidgets_settings_get_fonts(ui->settings, KEY_FONTS, &ui->fonts);
+    if (apply_fonts(ui) != XXWIDGETS_OK) {
+        result = xxwidgets_font_options_init(&ui->fonts);
+        if (result == XXWIDGETS_OK) result = apply_fonts(ui);
+    }
+    (void)apply_window_options(ui);
+    if (result == XXWIDGETS_OK && xxwidgets_settings_get_bool(ui->settings, KEY_REMEMBER_SIZE, 0) &&
+        xxwidgets_settings_get_size(ui->settings, KEY_WINDOW_SIZE, &width, &height)) {
+        if (width < ui->minimum_columns) width = ui->minimum_columns;
+        if (height < ui->minimum_rows) height = ui->minimum_rows;
+        result = xxwidgets_widget_set_rect(ui->window, (xxwidgets_rect){0, 0, width, height});
+        if (result == XXWIDGETS_OK) result = layout(ui);
+    }
+    return result;
+}
+
+static void save_window_size(volkolak_ui *ui)
+{
+    xxwidgets_rect size;
+    if (ui->backend == XXWIDGETS_BACKEND_TUI || !ui->settings || !xxwidgets_settings_get_bool(ui->settings, KEY_REMEMBER_SIZE, 0)) return;
+    if (xxwidgets_widget_get_rect(ui->window, &size) == XXWIDGETS_OK && size.width >= ui->minimum_columns && size.height >= ui->minimum_rows)
+        (void)xxwidgets_settings_set_size(ui->settings, KEY_WINDOW_SIZE, size.width, size.height);
 }
 
 /* The settings store: CXVOLKOLAK_SETTINGS names an INI file to use instead
@@ -785,6 +1005,7 @@ static void recent_remember(volkolak_ui *ui, const char *path)
 {
     struct stat info;
     if (!ui->recent || !path || !*path || stat(path, &info) != 0) return;
+    if (!xxwidgets_settings_get_bool(ui->settings, KEY_REMEMBER_RECENT, 1)) return;
 #ifdef _WIN32
     char full[4096];
     if ((info.st_mode & _S_IFMT) != _S_IFREG) return;
@@ -1226,7 +1447,14 @@ static void event_handler(xxwidgets_app *app, const xxwidgets_event *event, void
         else if (script_action == XXWIDGETS_SCRIPT_PANEL_ACTION_CHANGED) (void)xxwidgets_widget_set_text(ui->status, TR("Setting changed."));
         return;
     }
-    if (event->type == XXWIDGETS_EVENT_SHORTCUT && event->widget == ui->window) action = event->value;
+    if (event->type == XXWIDGETS_EVENT_SHORTCUT && event->widget == ui->window) {
+        /* A key does no more than its button. */
+        xxwidgets_widget *button = event->value == ACTION_LOG      ? ui->log
+                                   : event->value == ACTION_RECENT ? ui->recent_button
+                                   : event->value == ACTION_BROWSE ? ui->browse
+                                                                   : NULL;
+        if (!button || xxwidgets_widget_is_enabled(button)) action = event->value;
+    }
     else if (event->type == XXWIDGETS_EVENT_CLICK) {
         if (event->widget == ui->scan) action = ACTION_SCAN;
         else if (event->widget == ui->unpack) action = ACTION_UNPACK;
@@ -1586,7 +1814,6 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     ui.backend = backend;
     xxwidgets_config config = {backend, event_handler, &ui};
     xxwidgets_status result = XXWIDGETS_OK;
-    const xxwidgets_shortcut shortcuts[] = {{"Ctrl+R", ACTION_SCAN}, {"Ctrl+U", ACTION_UNPACK}, {"Ctrl+O", ACTION_OPTIONS}, {"F1", ACTION_ABOUT}, {"Ctrl+Q", ACTION_QUIT}};
     if (parsed >= 0) return parsed;
     if (backend == XXWIDGETS_BACKEND_TUI) {
         if (!terminal_available()) {
@@ -1639,7 +1866,7 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     ui.input = xxwidgets_file_name_bar_control(ui.file_bar, XXWIDGETS_FILE_NAME_BAR_PATH);
     ui.browse = xxwidgets_file_name_bar_control(ui.file_bar, XXWIDGETS_FILE_NAME_BAR_BROWSE);
     ui.recent_button = xxwidgets_file_name_bar_control(ui.file_bar, XXWIDGETS_FILE_NAME_BAR_RECENT);
-    result = xxwidgets_recent_files_create(0, &ui.recent);
+    result = open_recent(&ui);
     if (result != XXWIDGETS_OK) goto cleanup;
     recent_load(&ui);
     if (argc == 2) result = xxwidgets_widget_set_text(ui.input, argv[1]);
@@ -1652,7 +1879,6 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     ui.report_button = xxwidgets_scan_panel_control(ui.panel, XXWIDGETS_SCAN_PANEL_REPORT);
     ui.log = xxwidgets_scan_panel_control(ui.panel, XXWIDGETS_SCAN_PANEL_LOG);
     result = xxwidgets_widget_set_enabled(ui.log, 0);
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.scan, TR("Scan (Ctrl+R)"));
     /* The list's box is captioned File type; choosing a type scans again. */
     if (result == XXWIDGETS_OK)
         result = xxwidgets_widget_set_text(xxwidgets_scan_panel_control(ui.panel, XXWIDGETS_SCAN_PANEL_FILE_TYPE_LABEL), TR("File type"));
@@ -1682,12 +1908,7 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     if (!xxwidgets_file_dialog_available(ui.app)) result = xxwidgets_widget_set_enabled(ui.browse_output, 0);
     if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.advanced, TR("Choose the unpack script and its settings"));
     if (result != XXWIDGETS_OK) goto cleanup;
-    /* The shortcuts are in the tooltips. */
-    result = xxwidgets_widget_set_tooltip(ui.unpack, TR("Scan and unpack (Ctrl+U)"));
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.options, TR("Options (Ctrl+O)"));
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.about, TR("About (F1)"));
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_set_tooltip(ui.quit, TR("Exit (Ctrl+Q)"));
-    if (result == XXWIDGETS_OK) result = xxwidgets_widget_create(ui.app, ui.window, XXWIDGETS_LABEL, TR("Ready."), (xxwidgets_rect){1, 23, 60, 1}, &ui.status);
+    result = xxwidgets_widget_create(ui.app, ui.window, XXWIDGETS_LABEL, TR("Ready."), (xxwidgets_rect){1, 23, 60, 1}, &ui.status);
     if (result == XXWIDGETS_OK && ui.catalog_failed)
         result = xxwidgets_widget_set_text(ui.status, "The translation for the chosen language cannot be loaded; using English.");
     if (result == XXWIDGETS_OK) result = size_window(&ui, 1);
@@ -1698,7 +1919,8 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
     ui.ready = 1;
     result = layout(&ui);
     if (result != XXWIDGETS_OK) goto cleanup;
-    result = xxwidgets_window_set_shortcuts(ui.window, shortcuts, sizeof(shortcuts) / sizeof(*shortcuts));
+    /* The shortcuts are in the tooltips. */
+    result = load_options(&ui);
     if (result != XXWIDGETS_OK) goto cleanup;
     if (backend != XXWIDGETS_BACKEND_TUI) (void)xxwidgets_window_set_accept_file_drops(ui.window, 1);
     result = xxwidgets_widget_focus(ui.input);
@@ -1726,6 +1948,7 @@ int cxvolkolak_ui_run(int argc, char **argv, xxwidgets_backend backend)
 #endif
     }
     exit_code = 0;
+    save_window_size(&ui);
 cleanup:
     ui.ready = 0;
     if (ui.worker) xx_thread_join(ui.worker, NULL);
