@@ -369,6 +369,18 @@ static void job_scanned(void *context, const char *slice, const xx_scan_result *
     (void)cxvolkolak_result_tree(result, ui->tree_hide_unknown, tree_add, &tree);
 }
 
+#ifdef CXVOLKOLAK_UI_SMOKE
+/* The status of a running emulation, or NULL. Call with the mutex locked. */
+static const char *smoke_emulation_status(const volkolak_ui *ui)
+{
+    for (int level = 0; level < XX_PD_LEVELS; ++level) {
+        const xx_pd_record *record = &ui->shared.records[level];
+        if (record->is_busy && strncmp(record->status, "Emulating", 9) == 0 && record->current) return record->status;
+    }
+    return NULL;
+}
+#endif
+
 /* Runs on the worker after each progress update and on every stop check:
  * publish a snapshot for the dialog and return the dialog's stop request. */
 static bool job_observer(const xx_pd_struct *progress, void *context)
@@ -376,6 +388,15 @@ static bool job_observer(const xx_pd_struct *progress, void *context)
     volkolak_ui *ui = context;
     xx_mutex_lock(ui->mutex);
     memcpy(ui->shared.records, progress->records, sizeof(ui->shared.records));
+#ifdef CXVOLKOLAK_UI_SMOKE
+    /* unpack-cancel: a fast emulation would end before the dialog's next
+     * update, so hold it (5 s at most) until the dialog has cancelled. */
+    for (int wait = 0; wait < 500 && ui->smoke_cancel && !ui->smoke_cancel_sent && smoke_emulation_status(ui); ++wait) {
+        xx_mutex_unlock(ui->mutex);
+        xx_thread_sleep(10);
+        xx_mutex_lock(ui->mutex);
+    }
+#endif
     int stop = ui->stop_requested;
     xx_mutex_unlock(ui->mutex);
     return stop != 0;
@@ -1793,14 +1814,11 @@ static void smoke_dialog_update(volkolak_ui *ui)
     ++ui->smoke_dialog_polls;
     if (!ui->smoke_cancel || ui->smoke_cancel_sent) return;
     xx_mutex_lock(ui->mutex);
-    for (int level = 0; level < XX_PD_LEVELS; ++level) {
-        const xx_pd_record *record = &ui->shared.records[level];
-        if (record->is_busy && strncmp(record->status, "Emulating", 9) == 0 && record->current) {
-            snprintf(ui->smoke_cancel_at, sizeof(ui->smoke_cancel_at), "%s", record->status);
-            ui->stop_requested = 1;
-            ui->smoke_cancel_sent = 1;
-            break;
-        }
+    const char *status = smoke_emulation_status(ui);
+    if (status) {
+        snprintf(ui->smoke_cancel_at, sizeof(ui->smoke_cancel_at), "%s", status);
+        ui->stop_requested = 1;
+        ui->smoke_cancel_sent = 1;
     }
     xx_mutex_unlock(ui->mutex);
 }
