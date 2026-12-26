@@ -14,6 +14,7 @@
 #include <xxfclib/settings/xx_settings.h>
 #include <xxfclib/scan/xx_scan.h>
 #include <xxfclib/threads/xx_threads.h>
+#include <xxwidgets/xxwidgets_context_options.h>
 #include <xxwidgets/xxwidgets_options_pages.h>
 #include <xxwidgets/xxwidgets_settings.h>
 #include <xxwidgets/xxwidgets_process.h>
@@ -741,6 +742,14 @@ static xxwidgets_options_form_field *add_choice(xxwidgets_form_page_values *page
     return field;
 }
 
+/* The entry in the context menu of files. The system keeps it: there is no
+ * setting. caption receives its text. */
+static xxwidgets_context_config context_entry(const char *program, char *caption, size_t size)
+{
+    snprintf(caption, size, TR(N_("Open with %s")), "CXVolkolak");
+    return (xxwidgets_context_config){"CXVolkolak", caption, "*", program, XXWIDGETS_CONTEXT_CURRENT_USER};
+}
+
 static xxwidgets_status options_dialog(volkolak_ui *ui)
 {
     enum { PAGE_SCAN, PAGE_UNPACK, PAGE_APPEARANCE, PAGE_SHORTCUTS, PAGE_FONTS, PAGE_COUNT };
@@ -762,12 +771,14 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     size_t language_count = 0;
     int language_index = 0;
     const char *const styles[] = {TR(N_("System")), TR(N_("Light")), TR(N_("Dark"))};
-    xxwidgets_options_form_field appearance[8], *language, *style = NULL, *on_top = NULL, *keep_size = NULL, *keep_recent, *limit;
+    xxwidgets_options_form_field appearance[10], *in_menu = NULL, *language, *style = NULL, *on_top = NULL, *keep_size = NULL, *keep_recent, *limit;
     xxwidgets_form_page_values appearance_values = {appearance, 0};
     xxwidgets_shortcut_edit keys[SHORTCUT_COUNT];
     xxwidgets_shortcuts_page_values key_values = {keys, SHORTCUT_COUNT};
     xxwidgets_options_page pages[PAGE_COUNT];
-    int accepted = 0, language_changed;
+    int accepted = 0, language_changed, registered = 0, menu_failed;
+    char *program = NULL, menu_caption[128];
+    xxwidgets_context_config entry;
     xxwidgets_status result, saved = XXWIDGETS_OK;
     language_codes[language_count] = XXWIDGETS_TR_SYSTEM;
     language_items[language_count++] = TR(N_("System"));
@@ -795,6 +806,15 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
     language = add_choice(&appearance_values, TR(N_("Language")), language_items, language_count, language_index);
     language->default_value = strcmp(DEFAULT_LANGUAGE, XXWIDGETS_TR_ENGLISH) == 0;
     add_field(&appearance_values, XXWIDGETS_FORM_LABEL, TR(N_("Language changes apply after restarting.")), 0);
+    /* Only where the system has such a menu. */
+    if (native && xxwidgets_context_available()) program = xxwidgets_context_program();
+    if (program) {
+        entry = context_entry(program, menu_caption, sizeof(menu_caption));
+        if (xxwidgets_context_is_registered(&entry, &registered) == XXWIDGETS_OK) {
+            in_menu = add_field(&appearance_values, XXWIDGETS_FORM_CHECKBOX, TR(N_("Add to context menu")), registered);
+            add_field(&appearance_values, XXWIDGETS_FORM_LABEL, xxwidgets_context_hint(ui->app), 0);
+        }
+    }
     xxwidgets_shortcut_set_get_edits(&ui->shortcuts, keys);
     memcpy(script_options, ui->script_options, sizeof(script_options));
     result = xxwidgets_scan_panel_get_flags(ui->panel, &scan.flags);
@@ -809,6 +829,9 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
         if (native) pages[PAGE_FONTS].height = 23;
         result = xxwidgets_options_pages_dialog(ui->window, TR(N_("Options")), pages, native ? PAGE_COUNT : PAGE_FONTS, &ui->options_page, &accepted);
     }
+    if (result == XXWIDGETS_OK && accepted && in_menu && in_menu->value != registered) saved = xxwidgets_context_set_enabled(&entry, in_menu->value);
+    menu_failed = saved != XXWIDGETS_OK;
+    free(program);
     if (result != XXWIDGETS_OK || !accepted) return result;
     result = xxwidgets_scan_panel_set_flags(ui->panel, scan.flags);
     if (result == XXWIDGETS_OK) result = xxwidgets_scan_panel_set_databases(ui->panel, scan.databases);
@@ -850,6 +873,7 @@ static xxwidgets_status options_dialog(volkolak_ui *ui)
         snprintf(ui->language, sizeof(ui->language), "%s", language_codes[language->value]);
         save_language(ui);
     }
+    if (menu_failed) return xxwidgets_widget_set_text(ui->status, TR(N_("Cannot change the context menu.")));
     return xxwidgets_widget_set_text(ui->status, saved != XXWIDGETS_OK ? TR(N_("Options saved for this session."))
                                                  : language_changed    ? TR(N_("Restart CXVolkolak to use the new language."))
                                                                        : TR(N_("Options saved.")));

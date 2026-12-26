@@ -7,384 +7,397 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/ui.c:206
+#: src/ui.c:207
 msgid "Required companion file check failed."
-msgstr ""
+msgstr "Проверка необходимых сопутствующих файлов не пройдена."
 
-#: src/ui.c:322
+#: src/ui.c:323
 msgid "Unpack cancelled."
-msgstr ""
+msgstr "Распаковка отменена."
 
-#: src/ui.c:322
+#: src/ui.c:323
 msgid "Scan cancelled."
 msgstr "Сканирование отменено."
 
-#: src/ui.c:323
+#: src/ui.c:324
 msgid "See the result for details."
-msgstr ""
+msgstr "Подробности смотрите в результате."
 
-#: src/ui.c:324
+#: src/ui.c:325
 msgid "Unpack complete."
-msgstr ""
+msgstr "Распаковка завершена."
 
-#: src/ui.c:324
+#: src/ui.c:325
 msgid "Scan complete."
-msgstr ""
-
-#: src/ui.c:441
-#, c-format
-msgid "%s → %s (%.1f× larger)"
-msgstr ""
+msgstr "Сканирование завершено."
 
 #: src/ui.c:442
 #, c-format
-msgid "%s → %s (%.1f%% smaller)"
-msgstr ""
+msgid "%s → %s (%.1f× larger)"
+msgstr "%s → %s (в %.1f раза больше)"
 
-#: src/ui.c:445
+#: src/ui.c:443
+#, c-format
+msgid "%s → %s (%.1f%% smaller)"
+msgstr "%s → %s (на %.1f%% меньше)"
+
+#: src/ui.c:446
 #, c-format
 msgid "%s → a directory"
-msgstr ""
-
-#: src/ui.c:450
-#, c-format
-msgid "%.1f s"
-msgstr ""
+msgstr "%s → каталог"
 
 #: src/ui.c:451
+#, c-format
+msgid "%.1f s"
+msgstr "%.1f с"
+
+#: src/ui.c:452
 msgid "unknown script"
-msgstr ""
-
-#: src/ui.c:452
-msgid "xxdebug emulator adapter"
-msgstr ""
-
-#: src/ui.c:452
-msgid "xxemul emulator"
-msgstr ""
+msgstr "неизвестный скрипт"
 
 #: src/ui.c:453
+msgid "xxdebug emulator adapter"
+msgstr "адаптер эмулятора xxdebug"
+
+#: src/ui.c:453
+msgid "xxemul emulator"
+msgstr "эмулятор xxemul"
+
+#: src/ui.c:454
 #, c-format
 msgid "%s has been unpacked"
-msgstr ""
+msgstr "%s распакован"
 
-#: src/ui.c:456
+#: src/ui.c:457
 msgid "File"
 msgstr "Файл"
 
-#: src/ui.c:457
+#: src/ui.c:458
 msgid "Size"
 msgstr "Размер"
 
-#: src/ui.c:458
-msgid "Detected"
-msgstr ""
-
 #: src/ui.c:459
-msgid "Unpacker used"
-msgstr ""
+msgid "Detected"
+msgstr "Обнаружено"
 
 #: src/ui.c:460
+msgid "Unpacker used"
+msgstr "Использованный распаковщик"
+
+#: src/ui.c:461
 msgid "Format"
 msgstr "Формат"
 
-#: src/ui.c:461
+#: src/ui.c:462
 msgid "Relocs"
 msgstr "Релокации"
 
-#: src/ui.c:462
+#: src/ui.c:463
 msgid "Time"
 msgstr "Время"
 
-#: src/ui.c:463
+#: src/ui.c:464
 msgid "Output"
 msgstr "Вывод"
 
-#: src/ui.c:468
+#: src/ui.c:469
 msgid "Unpack complete"
-msgstr ""
+msgstr "Распаковка завершена"
 
-#: src/ui.c:468
+#: src/ui.c:469
 msgid "OK"
 msgstr "ОК"
 
-#: src/ui.c:483
+#: src/ui.c:484
 #, c-format
 msgid "Unpacking %s"
-msgstr ""
+msgstr "Распаковка %s"
 
-#: src/ui.c:522
+#: src/ui.c:523
 msgid "Bugreports:"
 msgstr "Сообщения об ошибках:"
 
-#: src/ui.c:523
+#: src/ui.c:524
 msgid "Website:"
 msgstr "Веб-сайт:"
 
-#: src/ui.c:524
-msgid "Donate(Paypal):"
-msgstr ""
-
 #: src/ui.c:525
-msgid "Donate(BTC):"
-msgstr ""
+msgid "Donate(Paypal):"
+msgstr "Пожертвовать (PayPal):"
 
 #: src/ui.c:526
+msgid "Donate(BTC):"
+msgstr "Пожертвовать (BTC):"
+
+#: src/ui.c:527
 msgid "Source code:"
 msgstr "Исходный код:"
 
-#: src/ui.c:535
+#: src/ui.c:536
 msgid "About CXVolkolak"
-msgstr ""
+msgstr "О программе CXVolkolak"
 
-#: src/ui.c:540
+#: src/ui.c:541
 msgid "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script unpacks it in the xxemul emulator."
-msgstr ""
-
-#: src/ui.c:570
-msgid "native widgets and dialogs"
-msgstr ""
+msgstr "Распаковщик исполняемых файлов: Detect It Easy определяет упаковщик, а скрипт xxdebugscript распаковывает файл в эмуляторе xxemul."
 
 #: src/ui.c:571
-msgid "signature database"
-msgstr ""
+msgid "native widgets and dialogs"
+msgstr "системные элементы управления и диалоги"
 
-#: src/ui.c:624
+#: src/ui.c:572
+msgid "signature database"
+msgstr "база сигнатур"
+
+#: src/ui.c:625
 msgid "Scan"
 msgstr "Сканировать"
 
-#: src/ui.c:625
+#: src/ui.c:626
 msgid "Unpack"
 msgstr "Распаковать"
 
-#: src/ui.c:626
-msgid "Open executable"
-msgstr ""
-
 #: src/ui.c:627
+msgid "Open executable"
+msgstr "Открыть исполняемый файл"
+
+#: src/ui.c:628
 msgid "Recent files"
 msgstr "Недавние файлы"
 
-#: src/ui.c:628
+#: src/ui.c:629
 msgid "Log"
 msgstr "Журнал"
 
-#: src/ui.c:629
+#: src/ui.c:630
 msgid "Options"
 msgstr "Настройки"
 
-#: src/ui.c:630
+#: src/ui.c:631
 msgid "About"
 msgstr "О программе"
 
-#: src/ui.c:631
+#: src/ui.c:632
 msgid "Exit"
 msgstr "Выход"
 
-#: src/ui.c:677
-msgid "Scan (Ctrl+R)"
-msgstr ""
-
 #: src/ui.c:678
-msgid "Scan and unpack (Ctrl+U)"
-msgstr ""
+msgid "Scan (Ctrl+R)"
+msgstr "Сканировать (Ctrl+R)"
 
 #: src/ui.c:679
-msgid "Options (Ctrl+O)"
-msgstr ""
+msgid "Scan and unpack (Ctrl+U)"
+msgstr "Сканировать и распаковать (Ctrl+U)"
 
 #: src/ui.c:680
-msgid "About (F1)"
-msgstr ""
+msgid "Options (Ctrl+O)"
+msgstr "Настройки (Ctrl+O)"
 
 #: src/ui.c:681
+msgid "About (F1)"
+msgstr "О программе (F1)"
+
+#: src/ui.c:682
 msgid "Exit (Ctrl+Q)"
-msgstr ""
+msgstr "Выход (Ctrl+Q)"
 
-#: src/ui.c:753
+#: src/ui.c:749
+#, c-format
+msgid "Open with %s"
+msgstr "Открыть в %s"
+
+#: src/ui.c:762
 msgid "Emulator"
-msgstr ""
+msgstr "Эмулятор"
 
-#: src/ui.c:754
+#: src/ui.c:763
 msgid "Use the xxdebug emulator adapter (--debug-emul)"
-msgstr ""
+msgstr "Использовать адаптер эмулятора xxdebug (--debug-emul)"
 
-#: src/ui.c:755
+#: src/ui.c:764
 msgid "Unpack script"
-msgstr ""
+msgstr "Скрипт распаковки"
 
-#: src/ui.c:756
+#: src/ui.c:765
 msgid "Script options (NAME=value;NAME=value)"
-msgstr ""
+msgstr "Параметры скрипта (ИМЯ=значение;ИМЯ=значение)"
 
-#: src/ui.c:757
+#: src/ui.c:766
 msgid "Script options override the selected script's defaults."
-msgstr ""
+msgstr "Параметры скрипта заменяют значения по умолчанию выбранного скрипта."
 
-#: src/ui.c:764
+#: src/ui.c:773
 msgid "System"
-msgstr ""
+msgstr "Как в системе"
 
-#: src/ui.c:764
+#: src/ui.c:773
 msgid "Light"
-msgstr ""
+msgstr "Светлый"
 
-#: src/ui.c:764
+#: src/ui.c:773
 msgid "Dark"
-msgstr ""
+msgstr "Тёмный"
 
-#: src/ui.c:786
+#: src/ui.c:797
 msgid "Stay on top"
-msgstr ""
+msgstr "Поверх всех окон"
 
-#: src/ui.c:787
+#: src/ui.c:798
 msgid "Remember the window size"
-msgstr ""
+msgstr "Запоминать размер окна"
 
-#: src/ui.c:789
+#: src/ui.c:800
 msgid "Remember recent files"
-msgstr ""
+msgstr "Запоминать недавние файлы"
 
-#: src/ui.c:791
+#: src/ui.c:802
 msgid "Recent files to remember"
-msgstr ""
+msgstr "Сколько недавних файлов помнить"
 
-#: src/ui.c:794
+#: src/ui.c:805
 msgid "Style"
-msgstr ""
+msgstr "Стиль"
 
-#: src/ui.c:795
+#: src/ui.c:806
 msgid "Language"
 msgstr "Язык"
 
-#: src/ui.c:797
+#: src/ui.c:808
 msgid "Language changes apply after restarting."
-msgstr ""
+msgstr "Язык изменится после перезапуска."
 
-#: src/ui.c:804
+#: src/ui.c:814
+msgid "Add to context menu"
+msgstr "Добавить программу в контекстное меню"
+
+#: src/ui.c:824
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#: src/ui.c:805
+#: src/ui.c:825
 msgid "Shortcuts"
 msgstr "Сочетания клавиш"
 
-#: src/ui.c:807
+#: src/ui.c:827
 msgid "Fonts"
 msgstr "Шрифты"
 
-#: src/ui.c:853
+#: src/ui.c:876
+msgid "Cannot change the context menu."
+msgstr "Не удаётся изменить контекстное меню."
+
+#: src/ui.c:877
 msgid "Options saved for this session."
-msgstr ""
+msgstr "Настройки сохранены до конца сеанса."
 
-#: src/ui.c:854
+#: src/ui.c:878
 msgid "Restart CXVolkolak to use the new language."
-msgstr ""
+msgstr "Перезапустите CXVolkolak, чтобы сменить язык."
 
-#: src/ui.c:855
+#: src/ui.c:879
 msgid "Options saved."
-msgstr ""
+msgstr "Настройки сохранены."
 
-#: src/ui.c:1032
+#: src/ui.c:1056
 msgid "Ready."
 msgstr "Готово."
 
-#: src/ui.c:1078
+#: src/ui.c:1102
 #, c-format
 msgid "Cannot read the script: %s"
-msgstr ""
+msgstr "Не удаётся прочитать скрипт: %s"
 
-#: src/ui.c:1078
+#: src/ui.c:1102
 msgid "unknown error"
-msgstr ""
+msgstr "неизвестная ошибка"
 
-#: src/ui.c:1084
+#: src/ui.c:1108
 msgid "The script's default options cannot be shown."
-msgstr ""
+msgstr "Не удаётся показать параметры скрипта по умолчанию."
 
-#: src/ui.c:1117
+#: src/ui.c:1141
 msgid "Advanced: choose the script and its settings, then Unpack."
-msgstr ""
+msgstr "Дополнительно: выберите скрипт и его параметры, затем «Распаковать»."
 
-#: src/ui.c:1118
+#: src/ui.c:1142
 msgid "No unpack scripts for this file's format."
-msgstr ""
+msgstr "Для формата этого файла нет скриптов распаковки."
 
-#: src/ui.c:1118
+#: src/ui.c:1142
 msgid "Enter an input file path to list its scripts."
-msgstr ""
+msgstr "Укажите путь к файлу, чтобы увидеть его скрипты."
 
-#: src/ui.c:1207
+#: src/ui.c:1231
 msgid "Required companion file check"
-msgstr ""
+msgstr "Проверка необходимых сопутствующих файлов"
 
-#: src/ui.c:1257
+#: src/ui.c:1281
 msgid "Recent files cleared."
 msgstr "Список недавних файлов очищен."
 
-#: src/ui.c:1269
+#: src/ui.c:1293
 msgid "Choose the output directory"
-msgstr ""
+msgstr "Выберите каталог для результата"
 
-#: src/ui.c:1285
+#: src/ui.c:1309
 msgid "A path is too long."
-msgstr ""
+msgstr "Слишком длинный путь."
 
-#: src/ui.c:1290
+#: src/ui.c:1314
 msgid "Enter an input file path."
-msgstr ""
-
-#: src/ui.c:1292
-msgid "Cannot list the file types."
-msgstr ""
-
-#: src/ui.c:1304
-msgid "Cannot read the scan settings."
-msgstr ""
+msgstr "Укажите путь к входному файлу."
 
 #: src/ui.c:1316
-msgid "Choose a script."
-msgstr ""
+msgid "Cannot list the file types."
+msgstr "Не удаётся получить список типов файла."
 
-#: src/ui.c:1319
-msgid "The script settings are too long."
-msgstr ""
+#: src/ui.c:1328
+msgid "Cannot read the scan settings."
+msgstr "Не удаётся прочитать настройки сканирования."
+
+#: src/ui.c:1340
+msgid "Choose a script."
+msgstr "Выберите скрипт."
 
 #: src/ui.c:1343
+msgid "The script settings are too long."
+msgstr "Параметры скрипта слишком длинные."
+
+#: src/ui.c:1367
 msgid "Unable to start the operation."
-msgstr ""
+msgstr "Не удаётся начать операцию."
 
-#: src/ui.c:1344
+#: src/ui.c:1368
 msgid "Scanning and unpacking..."
-msgstr ""
+msgstr "Сканирование и распаковка..."
 
-#: src/ui.c:1344
+#: src/ui.c:1368
 msgid "Scanning..."
 msgstr "Сканирование..."
 
-#: src/ui.c:1446
+#: src/ui.c:1470
 msgid "Enter a value, as in the Default column."
-msgstr ""
+msgstr "Введите значение, как в столбце «По умолчанию»."
 
-#: src/ui.c:1447
+#: src/ui.c:1471
 msgid "Setting changed."
-msgstr ""
+msgstr "Параметр изменён."
 
-#: src/ui.c:1884
+#: src/ui.c:1908
 msgid "File type"
 msgstr "Тип файла"
 
-#: src/ui.c:1887
+#: src/ui.c:1911
 msgid "Scan as this file type (Automatic: DIE's choice)"
-msgstr ""
+msgstr "Сканировать как этот тип файла (автоматически: выбор DIE)"
 
-#: src/ui.c:1891
+#: src/ui.c:1915
 msgid "Advanced"
 msgstr "Продвинутый"
 
-#: src/ui.c:1909
+#: src/ui.c:1933
 msgid "Choose the unpack script and its settings"
-msgstr ""
+msgstr "Выбрать скрипт распаковки и его параметры"
 
 #: xxwidgets/src/xxwidget_binaryviewer.c:32
 msgid "Type"
@@ -440,15 +453,15 @@ msgstr "Hex-вид недоступен"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Context"
-msgstr ""
+msgstr "Контекст"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Added"
-msgstr ""
+msgstr "Добавлено"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:32
 msgid "Removed"
-msgstr ""
+msgstr "Удалено"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Modified"
@@ -456,15 +469,15 @@ msgstr "Изменён"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Kind changed"
-msgstr ""
+msgstr "Изменён вид"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:33
 msgid "Access changed"
-msgstr ""
+msgstr "Изменён доступ"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:190
 msgid "No selection"
-msgstr ""
+msgstr "Ничего не выбрано"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:193
 msgid "field"
@@ -479,23 +492,23 @@ msgstr "Путь"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:385
 msgid "Changes"
-msgstr ""
+msgstr "Изменения"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:386
 msgid "Value bytes"
-msgstr ""
+msgstr "Байты значения"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:387
 msgid "Before"
-msgstr ""
+msgstr "До"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:387
 msgid "After"
-msgstr ""
+msgstr "После"
 
 #: xxwidgets/src/xxwidget_treediffviewer.c:411
 msgid "Field"
-msgstr ""
+msgstr "Поле"
 
 #: xxwidgets/src/xxwidgets_about.c:287
 msgid "Copied"
@@ -558,11 +571,31 @@ msgstr "Ничего не выбрано"
 msgid "%zu selected"
 msgstr "Выбрано: %zu"
 
-#: xxwidgets/src/xxwidgets_context_options.c:414
-msgid "Enable Explorer context menu"
-msgstr "Включить контекстное меню Проводника"
+#: xxwidgets/src/xxwidgets_context_options.c:328
+msgid "Right-click a file in Explorer. Windows 11 shows it under Show more options."
+msgstr "Правый щелчок по файлу в Проводнике. В Windows 11 — «Показать дополнительные параметры»."
 
-#: xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:330
+msgid "Right-click a file in Finder and look under Quick Actions or Services."
+msgstr "Правый щелчок по файлу в Finder, раздел «Быстрые действия» или «Службы»."
+
+#: xxwidgets/src/xxwidgets_context_options.c:332
+msgid "Right-click a file in Files (under Scripts), Dolphin, Nemo or Caja."
+msgstr "Правый щелчок по файлу в Файлах (раздел «Сценарии»), Dolphin, Nemo или Caja."
+
+#: xxwidgets/src/xxwidgets_context_options.c:492
+msgid "The program is in the context menu of files."
+msgstr "Программа есть в контекстном меню файлов."
+
+#: xxwidgets/src/xxwidgets_context_options.c:492
+msgid "The program is not in the context menu of files."
+msgstr "Программы нет в контекстном меню файлов."
+
+#: xxwidgets/src/xxwidgets_context_options.c:505
+msgid "Cannot change the context menu. Check permissions and the application path."
+msgstr "Не удалось изменить контекстное меню. Проверьте права доступа и путь к приложению."
+
+#: xxwidgets/src/xxwidgets_context_options.c:518
 msgid "Apply"
 msgstr "Применить"
 
@@ -608,7 +641,7 @@ msgstr "Число"
 
 #: xxwidgets/src/xxwidgets_data_struct_table.c:436
 msgid "PID"
-msgstr ""
+msgstr "PID"
 
 #: xxwidgets/src/xxwidgets_data_struct_view.c:276
 msgid "Data structures"
@@ -716,11 +749,11 @@ msgstr "Сигнатуры"
 
 #: xxwidgets/src/xxwidgets_die_main_panel.c:51
 msgid "VirusTotal"
-msgstr ""
+msgstr "VirusTotal"
 
 #: xxwidgets/src/xxwidgets_die_main_panel.c:52
 msgid "MIME"
-msgstr ""
+msgstr "MIME"
 
 #: xxwidgets/src/xxwidgets_die_main_panel.c:53
 msgid "Visualization"
@@ -740,7 +773,7 @@ msgstr "Экстрактор"
 
 #: xxwidgets/src/xxwidgets_die_main_panel.c:58
 msgid "YARA"
-msgstr ""
+msgstr "YARA"
 
 #: xxwidgets/src/xxwidgets_die_main_panel.c:89
 msgid "Endianness"
@@ -768,7 +801,7 @@ msgstr "Автоматически"
 
 #: xxwidgets/src/xxwidgets_die_main_panel.c:435
 msgid "Detect It Easy (DiE)"
-msgstr ""
+msgstr "Detect It Easy (DiE)"
 
 #: xxwidgets/src/xxwidgets_disk_write.c:268
 msgid "Destination:"
@@ -1010,11 +1043,11 @@ msgstr "Объекты сдамплены"
 
 #: xxwidgets/src/xxwidgets_extractor.c:752
 msgid "Cannot choose extractor types"
-msgstr ""
+msgstr "Не удаётся выбрать типы для извлечения"
 
 #: xxwidgets/src/xxwidgets_extractor.c:753
 msgid "Type selection changed; press Scan"
-msgstr ""
+msgstr "Выбор типов изменён; нажмите «Сканировать»"
 
 #: xxwidgets/src/xxwidgets_extractor.c:770
 msgid "Invalid page number"
@@ -1218,11 +1251,11 @@ msgstr "Ресурсы"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:41
 msgid "MANIFEST.MF"
-msgstr ""
+msgstr "MANIFEST.MF"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:42
 msgid "AndroidManifest.xml"
-msgstr ""
+msgstr "AndroidManifest.xml"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:45
 msgid "Import"
@@ -1238,31 +1271,31 @@ msgstr "Символы"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "MSDOS"
-msgstr ""
+msgstr "MSDOS"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "NE"
-msgstr ""
+msgstr "NE"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:49
 msgid "LE"
-msgstr ""
+msgstr "LE"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "DEX"
-msgstr ""
+msgstr "DEX"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "PE"
-msgstr ""
+msgstr "PE"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "ELF"
-msgstr ""
+msgstr "ELF"
 
 #: xxwidgets/src/xxwidgets_format_panel.c:50
 msgid "Mach-O"
-msgstr ""
+msgstr "Mach-O"
 
 #: xxwidgets/src/xxwidgets_forms.c:194
 msgid "TUI uses the terminal font; this preference is saved for GUI."
@@ -1454,10 +1487,6 @@ msgstr "Применяется к Hex-видам, открытым после н
 msgid "Choose font"
 msgstr "Выбрать шрифт"
 
-#: xxwidgets/src/xxwidgets_options_pages.c:832
-msgid "Cannot change the context menu. Check permissions and the application path."
-msgstr "Не удалось изменить контекстное меню. Проверьте права доступа и путь к приложению."
-
 #: xxwidgets/src/xxwidgets_options_pages.c:880
 msgid "Scan after open"
 msgstr "Сразу сканировать"
@@ -1473,7 +1502,7 @@ msgstr "Сочетание клавиш"
 
 #: xxwidgets/src/xxwidgets_options_pages.c:1262
 msgid "Change shortcuts..."
-msgstr ""
+msgstr "Изменить сочетания..."
 
 #: xxwidgets/src/xxwidgets_process.c:336
 msgid "Working..."
@@ -1520,7 +1549,7 @@ msgstr "Настройки"
 
 #: xxwidgets/src/xxwidgets_script_panel.c:47
 msgid "Output directory"
-msgstr ""
+msgstr "Каталог для результата"
 
 #: xxwidgets/src/xxwidgets_script_panel.c:164
 msgid "Set"
@@ -1528,11 +1557,11 @@ msgstr "Задать"
 
 #: xxwidgets/src/xxwidgets_script_panel.c:169
 msgid "Store this value (Return)"
-msgstr ""
+msgstr "Сохранить это значение (Return)"
 
 #: xxwidgets/src/xxwidgets_script_panel.c:170
 msgid "Set every setting to its default"
-msgstr ""
+msgstr "Вернуть всем параметрам значения по умолчанию"
 
 #: xxwidgets/src/xxwidgets_search.c:118
 msgid "Check the search settings."
@@ -1617,25 +1646,25 @@ msgstr "%s уже назначено для «%s»."
 
 #: xxwidgets/src/xxwidgets_shortcuts_dialog.c:226
 msgid "Press Cmd, Ctrl or Option with a key, or a function key."
-msgstr ""
+msgstr "Нажмите клавишу вместе с Cmd, Ctrl или Option либо функциональную клавишу."
 
 #: xxwidgets/src/xxwidgets_shortcuts_dialog.c:228
 msgid "Press Ctrl, Alt or Meta with a key, or a function key."
 msgstr "Нажмите Ctrl, Alt или Meta вместе с клавишей либо функциональную клавишу."
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:276
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:313
 msgid "Press the new shortcut"
 msgstr "Нажмите новое сочетание клавиш"
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:277
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:314
 msgid "Clear"
 msgstr "Очистить"
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:280
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:317
 msgid "Reset All"
 msgstr "Сбросить все"
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:341
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:379
 msgid "Shortcuts Editor"
 msgstr "Редактор сочетаний клавиш"
 
@@ -1736,7 +1765,7 @@ msgstr "Не удалось выполнить поиск строк"
 
 #: xxwidgets/src/xxwidgets_strings_dialog.c:606
 msgid "ANSI"
-msgstr ""
+msgstr "ANSI"
 
 #: xxwidgets/src/xxwidgets_strings_dialog.c:607
 msgid "Unicode"
@@ -1756,7 +1785,7 @@ msgstr "Минимальная длина"
 
 #: xxwidgets/src/xxwidgets_strings_dialog.c:612
 msgid "RegExp"
-msgstr ""
+msgstr "RegExp"
 
 #: xxwidgets/src/xxwidgets_strings_dialog.c:748
 msgid "View preview"
@@ -1823,11 +1852,11 @@ msgstr "Переключить"
 
 #: xxwidgets/src/xxwidgets_type_picker.c:188
 msgid "Check shown"
-msgstr ""
+msgstr "Отметить показанные"
 
 #: xxwidgets/src/xxwidgets_type_picker.c:189
 msgid "Uncheck shown"
-msgstr ""
+msgstr "Снять отметки с показанных"
 
 #: xxwidgets/src/backends/xxwidgets_cocoa.m:1438
 msgid "Undo"
@@ -1941,35 +1970,35 @@ msgstr "Шрифт видов дизассемблера"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1263
 msgid "Copy address"
-msgstr ""
+msgstr "Копировать адрес"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1263
 msgid "Copy address range"
-msgstr ""
+msgstr "Копировать диапазон адресов"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1263
 msgid "Copy selection size"
-msgstr ""
+msgstr "Копировать размер выделения"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1504
 msgid "Follow in Hex"
-msgstr ""
+msgstr "Перейти в Hex"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1505
 msgid "Follow in Disasm"
-msgstr ""
+msgstr "Перейти в дизассемблер"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1506
 msgid "Follow in Stack"
-msgstr ""
+msgstr "Перейти в стек"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1507
 msgid "Show stack slot in Hex"
-msgstr ""
+msgstr "Показать ячейку стека в Hex"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1509
 msgid "Find register..."
-msgstr ""
+msgstr "Найти регистр..."
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1509
 msgid "Go to address..."
@@ -1977,19 +2006,19 @@ msgstr "Перейти к адресу..."
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1511
 msgid "Go to PC"
-msgstr ""
+msgstr "Перейти к PC"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1512
 msgid "Go to FP"
-msgstr ""
+msgstr "Перейти к FP"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1513
 msgid "Go to SP"
-msgstr ""
+msgstr "Перейти к SP"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1514
 msgid "Forward"
-msgstr ""
+msgstr "Вперёд"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1515
 msgid "Back"
@@ -1997,43 +2026,43 @@ msgstr "Назад"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1516
 msgid "Find in Hex..."
-msgstr ""
+msgstr "Найти в Hex..."
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1517
 msgid "Next match"
-msgstr ""
+msgstr "Следующее совпадение"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1518
 msgid "Previous match"
-msgstr ""
+msgstr "Предыдущее совпадение"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1519
 msgid "Next changed byte"
-msgstr ""
+msgstr "Следующий изменённый байт"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1520
 msgid "Previous changed byte"
-msgstr ""
+msgstr "Предыдущий изменённый байт"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1521
 msgid "Copy changes"
-msgstr ""
+msgstr "Копировать изменения"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1522
 msgid "Follow operand"
-msgstr ""
+msgstr "Перейти по операнду"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1523
 msgid "Follow operand in Hex"
-msgstr ""
+msgstr "Перейти по операнду в Hex"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1524
 msgid "Follow operand in Disasm"
-msgstr ""
+msgstr "Перейти по операнду в дизассемблер"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1525
 msgid "Copy operand address"
-msgstr ""
+msgstr "Копировать адрес операнда"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1526
 msgid "Edit value..."
@@ -2041,39 +2070,39 @@ msgstr "Изменить значение..."
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1527
 msgid "Increment"
-msgstr ""
+msgstr "Увеличить на 1"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1528
 msgid "Decrement"
-msgstr ""
+msgstr "Уменьшить на 1"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1529
 msgid "Add bookmark"
-msgstr ""
+msgstr "Добавить закладку"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1530
 msgid "Copy module + offset"
-msgstr ""
+msgstr "Копировать модуль + смещение"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1531
 msgid "Run to Cursor"
-msgstr ""
+msgstr "Выполнить до курсора"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1532
 msgid "Toggle breakpoint"
-msgstr ""
+msgstr "Поставить или снять точку останова"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1963
 msgid "Hexadecimal"
-msgstr ""
+msgstr "HEX"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1963
 msgid "Signed decimal"
-msgstr ""
+msgstr "Знаковый"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1963
 msgid "Unsigned decimal"
-msgstr ""
+msgstr "Беззнаковый"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1964
 msgid "Hex bytes"
@@ -2081,215 +2110,215 @@ msgstr "Hex-байты"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1964
 msgid "Hex 16-bit groups"
-msgstr ""
+msgstr "Hex, группы по 16 бит"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1964
 msgid "Hex 32-bit groups"
-msgstr ""
+msgstr "Hex, группы по 32 бита"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1964
 msgid "Hex 64-bit groups"
-msgstr ""
+msgstr "Hex, группы по 64 бита"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1965
 msgid "Float32"
-msgstr ""
+msgstr "Float32"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1965
 msgid "Float64"
-msgstr ""
+msgstr "Float64"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2045
 msgid "Carry"
-msgstr ""
+msgstr "Перенос"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2045
 msgid "Even parity of the low byte"
-msgstr ""
+msgstr "Чётность младшего байта"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2045
 msgid "Auxiliary carry"
-msgstr ""
+msgstr "Вспомогательный перенос"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2046
 msgid "Zero"
-msgstr ""
+msgstr "Ноль"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2046
 msgid "Sign"
-msgstr ""
+msgstr "Знак"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2046
 msgid "Single-step trap"
-msgstr ""
+msgstr "Пошаговое прерывание"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2047
 msgid "Interrupt enable"
-msgstr ""
+msgstr "Прерывания разрешены"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2047
 msgid "String operation direction"
-msgstr ""
+msgstr "Направление строковых операций"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2047
 msgid "Signed overflow"
-msgstr ""
+msgstr "Знаковое переполнение"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2048
 msgid "I/O privilege level"
-msgstr ""
+msgstr "Уровень привилегий ввода-вывода"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2048
 msgid "Nested task"
-msgstr ""
+msgstr "Вложенная задача"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2048
 msgid "Resume"
-msgstr ""
+msgstr "Возобновление"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2049
 msgid "Virtual 8086 mode"
-msgstr ""
+msgstr "Режим виртуального 8086"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2049
 msgid "Alignment check"
-msgstr ""
+msgstr "Проверка выравнивания"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2049
 msgid "Virtual interrupt flag"
-msgstr ""
+msgstr "Флаг виртуальных прерываний"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2050
 msgid "Virtual interrupt pending"
-msgstr ""
+msgstr "Ожидает виртуальное прерывание"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2050
 msgid "Identification"
-msgstr ""
+msgstr "Идентификация"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2051
 msgid "Negative"
-msgstr ""
+msgstr "Отрицательное"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2052
 msgid "Cumulative saturation"
-msgstr ""
+msgstr "Накопленное насыщение"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2052
 msgid "Greater than or equal flags"
-msgstr ""
+msgstr "Флаги «больше или равно»"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2053
 msgid "Asynchronous abort mask"
-msgstr ""
+msgstr "Маска асинхронных сбоев"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2053
 msgid "IRQ mask"
-msgstr ""
+msgstr "Маска IRQ"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2053
 msgid "FIQ mask"
-msgstr ""
+msgstr "Маска FIQ"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2054
 msgid "Thumb state"
-msgstr ""
+msgstr "Состояние Thumb"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2054
 msgid "Processor mode"
-msgstr ""
+msgstr "Режим процессора"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2054
 msgid "Debug exception mask"
-msgstr ""
+msgstr "Маска отладочных исключений"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2055
 msgid "Exception level"
-msgstr ""
+msgstr "Уровень исключений"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2055
 msgid "Stack pointer selection"
-msgstr ""
+msgstr "Выбор указателя стека"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2062
 msgid "T — Trace"
-msgstr ""
+msgstr "T — трассировка"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2063
 msgid "S — Supervisor"
-msgstr ""
+msgstr "S — супервизор"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2064
 msgid "IPL — Interrupt priority mask"
-msgstr ""
+msgstr "IPL — маска приоритета прерываний"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2065
 msgid "X — Extend"
-msgstr ""
+msgstr "X — расширение"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2106
 msgid "Hex high to low, floats low to high"
-msgstr ""
+msgstr "Hex от старших к младшим, float от младших к старшим"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2212
 msgid "Copy line"
-msgstr ""
+msgstr "Копировать строку"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2212
 msgid "Copy bytes"
-msgstr ""
+msgstr "Копировать байты"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2212
 msgid "Copy instruction"
-msgstr ""
+msgstr "Копировать инструкцию"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2212
 msgid "Copy comment"
-msgstr ""
+msgstr "Копировать комментарий"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2213
 msgid "Copy register"
-msgstr ""
+msgstr "Копировать регистр"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2213
 msgid "Copy value"
-msgstr ""
+msgstr "Копировать значение"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2213
 msgid "Copy string"
-msgstr ""
+msgstr "Копировать текст строки"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2220
 msgid "Copy visible listing"
-msgstr ""
+msgstr "Копировать видимый листинг"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2220
 msgid "Copy visible instructions"
-msgstr ""
+msgstr "Копировать видимые инструкции"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2220
 msgid "Copy visible bytes"
-msgstr ""
+msgstr "Копировать видимые байты"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2264
 msgid "Copy all registers"
-msgstr ""
+msgstr "Копировать все регистры"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2264
 msgid "Copy changed registers"
-msgstr ""
+msgstr "Копировать изменённые регистры"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2265
 msgid "Copy all stack words"
-msgstr ""
+msgstr "Копировать все слова стека"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2265
 msgid "Copy changed stack words"
-msgstr ""
+msgstr "Копировать изменённые слова стека"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:2396
 msgid "Copy value details"
-msgstr ""
+msgstr "Копировать сведения о значении"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:4758
 msgid "Up one folder (Backspace)"
@@ -2333,7 +2362,7 @@ msgstr "Проверить обновления"
 
 #: xxwidgets/src/debugger/xxwidgets_debugger_project_dialog.c:317
 msgid "Program"
-msgstr ""
+msgstr "Программа"
 
 #: xxwidgets/src/die_engine/xxwidgets_die_signature_debugger.c:364
 msgid "Start/Continue"
@@ -2608,47 +2637,47 @@ msgstr "Инструкция ARM: Nop"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:93
 msgid "Addresses"
-msgstr ""
+msgstr "Адреса"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:94
 msgid "Instruction bytes"
-msgstr ""
+msgstr "Байты инструкций"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:95
 msgid "Memory offsets"
-msgstr ""
+msgstr "Смещения в памяти"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:96
 msgid "Branch targets"
-msgstr ""
+msgstr "Цели переходов"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:97
 msgid "Comments"
-msgstr ""
+msgstr "Комментарии"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:98
 msgid "Breakpoint marker"
-msgstr ""
+msgstr "Метка точки останова"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:99
 msgid "Data transfer"
-msgstr ""
+msgstr "Пересылка данных"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:100
 msgid "Arithmetic"
-msgstr ""
+msgstr "Арифметика"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:101
 msgid "Logic and shifts"
-msgstr ""
+msgstr "Логика и сдвиги"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:102
 msgid "Compare and test"
-msgstr ""
+msgstr "Сравнение и проверка"
 
 #: xxwidgets/src/disasm/xxwidgets_disasm_options.c:103
 msgid "Instruction prefixes"
-msgstr ""
+msgstr "Префиксы инструкций"
 
 #: xxwidgets/src/entropy/xxwidgets_entropy.c:373
 msgid "Map"
@@ -3031,7 +3060,7 @@ msgstr "Исключить теги"
 
 #: xxwidgets/src/scan/xxwidgets_scan_panel.c:868
 msgid "ms"
-msgstr ""
+msgstr "мс"
 
 #: xxwidgets/src/scan/xxwidgets_scan_panel.c:923
 msgid "Scan report"
