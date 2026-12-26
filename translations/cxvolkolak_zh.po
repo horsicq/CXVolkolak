@@ -7,382 +7,395 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/ui.c:206
+#: src/ui.c:207
 msgid "Required companion file check failed."
 msgstr ""
 
-#: src/ui.c:322
+#: src/ui.c:323
 msgid "Unpack cancelled."
 msgstr ""
 
-#: src/ui.c:322
+#: src/ui.c:323
 msgid "Scan cancelled."
 msgstr "扫描已取消。"
 
-#: src/ui.c:323
+#: src/ui.c:324
 msgid "See the result for details."
 msgstr ""
 
-#: src/ui.c:324
+#: src/ui.c:325
 msgid "Unpack complete."
 msgstr ""
 
-#: src/ui.c:324
+#: src/ui.c:325
 msgid "Scan complete."
-msgstr ""
-
-#: src/ui.c:441
-#, c-format
-msgid "%s → %s (%.1f× larger)"
 msgstr ""
 
 #: src/ui.c:442
 #, c-format
+msgid "%s → %s (%.1f× larger)"
+msgstr ""
+
+#: src/ui.c:443
+#, c-format
 msgid "%s → %s (%.1f%% smaller)"
 msgstr ""
 
-#: src/ui.c:445
+#: src/ui.c:446
 #, c-format
 msgid "%s → a directory"
 msgstr ""
 
-#: src/ui.c:450
+#: src/ui.c:451
 #, c-format
 msgid "%.1f s"
 msgstr ""
 
-#: src/ui.c:451
+#: src/ui.c:452
 msgid "unknown script"
 msgstr ""
 
-#: src/ui.c:452
+#: src/ui.c:453
 msgid "xxdebug emulator adapter"
 msgstr ""
 
-#: src/ui.c:452
+#: src/ui.c:453
 msgid "xxemul emulator"
 msgstr ""
 
-#: src/ui.c:453
+#: src/ui.c:454
 #, c-format
 msgid "%s has been unpacked"
 msgstr ""
 
-#: src/ui.c:456
+#: src/ui.c:457
 msgid "File"
 msgstr "文件"
 
-#: src/ui.c:457
+#: src/ui.c:458
 msgid "Size"
 msgstr "大小"
 
-#: src/ui.c:458
+#: src/ui.c:459
 msgid "Detected"
 msgstr ""
 
-#: src/ui.c:459
+#: src/ui.c:460
 msgid "Unpacker used"
 msgstr ""
 
-#: src/ui.c:460
+#: src/ui.c:461
 msgid "Format"
 msgstr "格式"
 
-#: src/ui.c:461
+#: src/ui.c:462
 msgid "Relocs"
 msgstr "重定位"
 
-#: src/ui.c:462
+#: src/ui.c:463
 msgid "Time"
 msgstr "时间"
 
-#: src/ui.c:463
+#: src/ui.c:464
 msgid "Output"
 msgstr "输出"
 
-#: src/ui.c:468
+#: src/ui.c:469
 msgid "Unpack complete"
 msgstr ""
 
-#: src/ui.c:468
+#: src/ui.c:469
 msgid "OK"
 msgstr "确定"
 
-#: src/ui.c:483
+#: src/ui.c:484
 #, c-format
 msgid "Unpacking %s"
 msgstr ""
 
-#: src/ui.c:522
+#: src/ui.c:523
 msgid "Bugreports:"
 msgstr "错误报告:"
 
-#: src/ui.c:523
+#: src/ui.c:524
 msgid "Website:"
 msgstr "网站:"
 
-#: src/ui.c:524
+#: src/ui.c:525
 msgid "Donate(Paypal):"
 msgstr ""
 
-#: src/ui.c:525
+#: src/ui.c:526
 msgid "Donate(BTC):"
 msgstr ""
 
-#: src/ui.c:526
+#: src/ui.c:527
 msgid "Source code:"
 msgstr "源代码:"
 
-#: src/ui.c:535
+#: src/ui.c:536
 msgid "About CXVolkolak"
 msgstr ""
 
-#: src/ui.c:540
+#: src/ui.c:541
 msgid "Unpacker for packed executables: Detect It Easy finds the packer, an xxdebugscript script unpacks it in the xxemul emulator."
 msgstr ""
 
-#: src/ui.c:570
+#: src/ui.c:571
 msgid "native widgets and dialogs"
 msgstr ""
 
-#: src/ui.c:571
+#: src/ui.c:572
 msgid "signature database"
 msgstr ""
 
-#: src/ui.c:624
+#: src/ui.c:625
 msgid "Scan"
 msgstr "扫描"
 
-#: src/ui.c:625
+#: src/ui.c:626
 msgid "Unpack"
 msgstr "解包"
 
-#: src/ui.c:626
+#: src/ui.c:627
 msgid "Open executable"
 msgstr ""
 
-#: src/ui.c:627
+#: src/ui.c:628
 msgid "Recent files"
 msgstr "最近打开的文件"
 
-#: src/ui.c:628
+#: src/ui.c:629
 msgid "Log"
 msgstr "日志"
 
-#: src/ui.c:629
+#: src/ui.c:630
 msgid "Options"
 msgstr "选项"
 
-#: src/ui.c:630
+#: src/ui.c:631
 msgid "About"
 msgstr "关于"
 
-#: src/ui.c:631
+#: src/ui.c:632
 msgid "Exit"
 msgstr "退出"
 
-#: src/ui.c:677
+#: src/ui.c:678
 msgid "Scan (Ctrl+R)"
 msgstr ""
 
-#: src/ui.c:678
+#: src/ui.c:679
 msgid "Scan and unpack (Ctrl+U)"
 msgstr ""
 
-#: src/ui.c:679
+#: src/ui.c:680
 msgid "Options (Ctrl+O)"
 msgstr ""
 
-#: src/ui.c:680
+#: src/ui.c:681
 msgid "About (F1)"
 msgstr ""
 
-#: src/ui.c:681
+#: src/ui.c:682
 msgid "Exit (Ctrl+Q)"
 msgstr ""
 
-#: src/ui.c:753
+#: src/ui.c:749
+#, c-format
+msgid "Open with %s"
+msgstr "用 %s 打开"
+
+#: src/ui.c:762
 msgid "Emulator"
 msgstr ""
 
-#: src/ui.c:754
+#: src/ui.c:763
 msgid "Use the xxdebug emulator adapter (--debug-emul)"
 msgstr ""
 
-#: src/ui.c:755
+#: src/ui.c:764
 msgid "Unpack script"
 msgstr ""
 
-#: src/ui.c:756
+#: src/ui.c:765
 msgid "Script options (NAME=value;NAME=value)"
 msgstr ""
 
-#: src/ui.c:757
+#: src/ui.c:766
 msgid "Script options override the selected script's defaults."
 msgstr ""
 
-#: src/ui.c:764
+#: src/ui.c:773
 msgid "System"
 msgstr ""
 
-#: src/ui.c:764
+#: src/ui.c:773
 msgid "Light"
 msgstr ""
 
-#: src/ui.c:764
+#: src/ui.c:773
 msgid "Dark"
 msgstr ""
 
-#: src/ui.c:786
+#: src/ui.c:797
 msgid "Stay on top"
-msgstr ""
+msgstr "窗口置顶"
 
-#: src/ui.c:787
+#: src/ui.c:798
 msgid "Remember the window size"
 msgstr ""
 
-#: src/ui.c:789
+#: src/ui.c:800
 msgid "Remember recent files"
 msgstr ""
 
-#: src/ui.c:791
+#: src/ui.c:802
 msgid "Recent files to remember"
 msgstr ""
 
-#: src/ui.c:794
+#: src/ui.c:805
 msgid "Style"
-msgstr ""
+msgstr "样式"
 
-#: src/ui.c:795
+#: src/ui.c:806
 msgid "Language"
 msgstr "语言"
 
-#: src/ui.c:797
+#: src/ui.c:808
 msgid "Language changes apply after restarting."
 msgstr ""
 
-#: src/ui.c:804
+#: src/ui.c:814
+msgid "Add to context menu"
+msgstr "添加到上下文菜单"
+
+#: src/ui.c:824
 msgid "Appearance"
 msgstr "外观"
 
-#: src/ui.c:805
+#: src/ui.c:825
 msgid "Shortcuts"
 msgstr "快捷键"
 
-#: src/ui.c:807
+#: src/ui.c:827
 msgid "Fonts"
 msgstr "字体"
 
-#: src/ui.c:853
+#: src/ui.c:876
+msgid "Cannot change the context menu."
+msgstr "无法更改上下文菜单。"
+
+#: src/ui.c:877
 msgid "Options saved for this session."
 msgstr ""
 
-#: src/ui.c:854
+#: src/ui.c:878
 msgid "Restart CXVolkolak to use the new language."
 msgstr ""
 
-#: src/ui.c:855
+#: src/ui.c:879
 msgid "Options saved."
 msgstr ""
 
-#: src/ui.c:1032
+#: src/ui.c:1056
 msgid "Ready."
 msgstr ""
 
-#: src/ui.c:1078
+#: src/ui.c:1102
 #, c-format
 msgid "Cannot read the script: %s"
 msgstr ""
 
-#: src/ui.c:1078
+#: src/ui.c:1102
 msgid "unknown error"
 msgstr ""
 
-#: src/ui.c:1084
+#: src/ui.c:1108
 msgid "The script's default options cannot be shown."
 msgstr ""
 
-#: src/ui.c:1117
+#: src/ui.c:1141
 msgid "Advanced: choose the script and its settings, then Unpack."
 msgstr ""
 
-#: src/ui.c:1118
+#: src/ui.c:1142
 msgid "No unpack scripts for this file's format."
 msgstr ""
 
-#: src/ui.c:1118
+#: src/ui.c:1142
 msgid "Enter an input file path to list its scripts."
 msgstr ""
 
-#: src/ui.c:1207
+#: src/ui.c:1231
 msgid "Required companion file check"
 msgstr ""
 
-#: src/ui.c:1257
+#: src/ui.c:1281
 msgid "Recent files cleared."
 msgstr ""
 
-#: src/ui.c:1269
+#: src/ui.c:1293
 msgid "Choose the output directory"
 msgstr ""
 
-#: src/ui.c:1285
+#: src/ui.c:1309
 msgid "A path is too long."
 msgstr ""
 
-#: src/ui.c:1290
+#: src/ui.c:1314
 msgid "Enter an input file path."
 msgstr ""
 
-#: src/ui.c:1292
+#: src/ui.c:1316
 msgid "Cannot list the file types."
 msgstr ""
 
-#: src/ui.c:1304
+#: src/ui.c:1328
 msgid "Cannot read the scan settings."
 msgstr ""
 
-#: src/ui.c:1316
+#: src/ui.c:1340
 msgid "Choose a script."
 msgstr ""
 
-#: src/ui.c:1319
+#: src/ui.c:1343
 msgid "The script settings are too long."
 msgstr ""
 
-#: src/ui.c:1343
+#: src/ui.c:1367
 msgid "Unable to start the operation."
 msgstr ""
 
-#: src/ui.c:1344
+#: src/ui.c:1368
 msgid "Scanning and unpacking..."
 msgstr ""
 
-#: src/ui.c:1344
+#: src/ui.c:1368
 msgid "Scanning..."
 msgstr "正在扫描..."
 
-#: src/ui.c:1446
+#: src/ui.c:1470
 msgid "Enter a value, as in the Default column."
 msgstr ""
 
-#: src/ui.c:1447
+#: src/ui.c:1471
 msgid "Setting changed."
 msgstr ""
 
-#: src/ui.c:1884
+#: src/ui.c:1908
 msgid "File type"
 msgstr "文件类型"
 
-#: src/ui.c:1887
+#: src/ui.c:1911
 msgid "Scan as this file type (Automatic: DIE's choice)"
 msgstr ""
 
-#: src/ui.c:1891
+#: src/ui.c:1915
 msgid "Advanced"
 msgstr "高级选项"
 
-#: src/ui.c:1909
+#: src/ui.c:1933
 msgid "Choose the unpack script and its settings"
 msgstr ""
 
@@ -556,11 +569,31 @@ msgstr "未选择"
 msgid "%zu selected"
 msgstr "已选择 %zu 项"
 
-#: xxwidgets/src/xxwidgets_context_options.c:414
-msgid "Enable Explorer context menu"
-msgstr "启用资源管理器上下文菜单"
+#: xxwidgets/src/xxwidgets_context_options.c:328
+msgid "Right-click a file in Explorer. Windows 11 shows it under Show more options."
+msgstr "在资源管理器中右键点击文件。Windows 11 中位于“显示更多选项”下。"
 
-#: xxwidgets/src/xxwidgets_context_options.c:414
+#: xxwidgets/src/xxwidgets_context_options.c:330
+msgid "Right-click a file in Finder and look under Quick Actions or Services."
+msgstr "在 Finder（访达）中右键点击文件，查看“快速操作”或“服务”。"
+
+#: xxwidgets/src/xxwidgets_context_options.c:332
+msgid "Right-click a file in Files (under Scripts), Dolphin, Nemo or Caja."
+msgstr "在“文件”（“脚本”下）、Dolphin、Nemo 或 Caja 中右键点击文件。"
+
+#: xxwidgets/src/xxwidgets_context_options.c:492
+msgid "The program is in the context menu of files."
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_context_options.c:492
+msgid "The program is not in the context menu of files."
+msgstr ""
+
+#: xxwidgets/src/xxwidgets_context_options.c:505
+msgid "Cannot change the context menu. Check permissions and the application path."
+msgstr "无法更改上下文菜单。请检查权限和应用程序路径。"
+
+#: xxwidgets/src/xxwidgets_context_options.c:518
 msgid "Apply"
 msgstr "应用"
 
@@ -1442,10 +1475,6 @@ msgstr "适用于按确定后打开的十六进制视图。"
 msgid "Choose font"
 msgstr "选择字体"
 
-#: xxwidgets/src/xxwidgets_options_pages.c:832
-msgid "Cannot change the context menu. Check permissions and the application path."
-msgstr "无法更改上下文菜单。请检查权限和应用程序路径。"
-
 #: xxwidgets/src/xxwidgets_options_pages.c:880
 msgid "Scan after open"
 msgstr "打开后扫描"
@@ -1609,19 +1638,19 @@ msgstr ""
 msgid "Press Ctrl, Alt or Meta with a key, or a function key."
 msgstr ""
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:276
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:313
 msgid "Press the new shortcut"
 msgstr ""
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:277
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:314
 msgid "Clear"
 msgstr "清除"
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:280
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:317
 msgid "Reset All"
 msgstr ""
 
-#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:341
+#: xxwidgets/src/xxwidgets_shortcuts_dialog.c:379
 msgid "Shortcuts Editor"
 msgstr ""
 
@@ -2047,15 +2076,15 @@ msgstr ""
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1963
 msgid "Hexadecimal"
-msgstr ""
+msgstr "HEX"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1963
 msgid "Signed decimal"
-msgstr ""
+msgstr "有符号"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1963
 msgid "Unsigned decimal"
-msgstr ""
+msgstr "无符号"
 
 #: xxwidgets/src/backends/xxwidgets_gtk.c:1964
 msgid "Hex bytes"

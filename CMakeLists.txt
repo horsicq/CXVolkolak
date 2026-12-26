@@ -377,6 +377,13 @@ if(CXVOLKOLAK_BUILD_TUI OR CXVOLKOLAK_BUILD_GUI)
             MACOSX_BUNDLE_BUNDLE_VERSION "${CXVolkolak_VERSION}")
         cxvolkolak_configure(CXVolkolakGUI)
         list(APPEND _cxv_frontends CXVolkolakGUI)
+        if(WIN32)
+            enable_language(RC)
+            # rc.exe does not report the icon as a dependency.
+            set_property(SOURCE res/windows/cxvolkolak.rc APPEND PROPERTY OBJECT_DEPENDS
+                "${CMAKE_CURRENT_SOURCE_DIR}/res/windows/cxvolkolak.ico")
+            target_sources(CXVolkolakGUI PRIVATE res/windows/cxvolkolak.rc)
+        endif()
         if(BUILD_TESTING AND CXVOLKOLAK_PRIVATE_SAMPLES)
             # Private GUI smoke test. CXVolkolakGUISmoke is a test-only GUI with the
             # driver in ui.c compiled in. It opens the real native window, so it
